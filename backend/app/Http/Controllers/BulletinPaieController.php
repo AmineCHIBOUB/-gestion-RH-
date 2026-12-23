@@ -88,6 +88,13 @@ class BulletinPaieController extends Controller
         if (!$bulletin) {
             return response()->json(['error' => 'Bulletin non trouvé'], 404);
         }
+
+        // Un employé ne télécharge que ses propres bulletins, admin et RH les téléchargent tous.
+        // Réponse 404 et non 403 : on ne révèle pas que le bulletin existe.
+        $user = Auth::user();
+        if (!in_array($user->role, ['admin', 'rh']) && $bulletin->employe?->user_id !== $user->id) {
+            return response()->json(['error' => 'Bulletin non trouvé'], 404);
+        }
     
         // Calculate additional data for PDF
         $salaireBrut = $bulletin->salaire_base + $bulletin->primes + $bulletin->bonus;

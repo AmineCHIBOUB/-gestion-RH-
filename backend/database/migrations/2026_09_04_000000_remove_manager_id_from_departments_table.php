@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::table('departments', function (Blueprint $table) {
             // Drop foreign key constraint first if it exists
-            $table->dropForeign(['manager_id']);
+            // (SQLite, utilisé par les tests, ne gère pas dropForeign)
+            if (Schema::getConnection()->getDriverName() !== 'sqlite') {
+                $table->dropForeign(['manager_id']);
+            }
             // Then drop the column
             $table->dropColumn('manager_id');
         });

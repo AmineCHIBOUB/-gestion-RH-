@@ -27,7 +27,7 @@ class StoreCongeRequest extends FormRequest
     {
         return [
             'employe_id' => 'required|exists:employes,id',
-            'type_conge' => 'required|in:conge_paye,conge_maladie,conge_maternite,conge_paternite,conge_sans_solde,rtt,formation',
+            'type_conge' => 'required|in:' . implode(',', \App\Models\Conge::TYPES),
             'date_debut' => 'required|date|after:today',
             'date_fin' => 'required|date|after:date_debut',
             'motif' => 'required|string|max:1000|min:10',
@@ -190,7 +190,10 @@ class StoreCongeRequest extends FormRequest
     {
         $this->merge([
             'motif' => trim($this->motif),
-            'statut' => $this->statut ?? 'en_attente'
+            // Un employé ne peut pas créer un congé déjà approuvé
+            'statut' => in_array($this->user()?->role, ['admin', 'rh'])
+                ? ($this->statut ?? 'en_attente')
+                : 'en_attente'
         ]);
     }
 

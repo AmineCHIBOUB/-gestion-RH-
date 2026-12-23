@@ -10,6 +10,11 @@ class Conge extends Model
 {
     use HasFactory;
 
+    public const TYPES = [
+        'conge_paye', 'conge_maladie', 'conge_maternite', 'conge_paternite',
+        'conge_sans_solde', 'rtt', 'formation',
+    ];
+
     protected $fillable = [
         'employe_id',
         'type_conge',

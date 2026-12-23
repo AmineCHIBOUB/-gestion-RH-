@@ -29,7 +29,7 @@ class CongeController extends Controller
         $employes = Employe::with('user')->where('statut', 'actif')->get();
         return response()->json([
             'employes' => $employes,
-            'types_conge' => ['conges_payes', 'maladie', 'maternite', 'paternite', 'sans_solde', 'formation'],
+            'types_conge' => Conge::TYPES,
             'statuts' => ['en_attente', 'approuve', 'refuse']
         ]);
     }
@@ -44,12 +44,11 @@ class CongeController extends Controller
             
             $conge = Conge::create($validatedData);
         } catch (\Exception $e) {
-            // For debugging - show the actual error
+            report($e);
+
             return response()->json([
                 'message' => 'Erreur lors de la création de la demande de congé.',
-                'error' => $e->getMessage(),
-                'line' => $e->getLine(),
-                'file' => $e->getFile(),
+                'error' => 'Une erreur interne s\'est produite.',
                 'status' => 'error'
             ], 500);
         }
@@ -80,7 +79,7 @@ class CongeController extends Controller
         return response()->json([
             'conge' => $conge,
             'employes' => $employes,
-            'types_conge' => ['conges_payes', 'maladie', 'maternite', 'paternite', 'sans_solde', 'formation'],
+            'types_conge' => Conge::TYPES,
             'statuts' => ['en_attente', 'approuve', 'refuse']
         ]);
     }
@@ -139,7 +138,7 @@ class CongeController extends Controller
     }
 
     /**
-     * Admin et RH peuvent tout modifier, un employé seulement ses propres congés
+     * Admin et RH peuvent tout modifier, un employé seulement ses propres congés encore en attente
      */
     private function peutModifier(Conge $conge): bool
     {
@@ -149,7 +148,9 @@ class CongeController extends Controller
             return true;
         }
 
-        return $user->employe && $conge->employe_id === $user->employe->id;
+        return $user->employe
+            && $conge->employe_id === $user->employe->id
+            && $conge->statut === 'en_attente';
     }
 
     /**
