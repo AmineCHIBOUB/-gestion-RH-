@@ -10,6 +10,14 @@ use App\Models\Conge;
 
 class UpdateCongeRequest extends FormRequest
 {
+    private ?Conge $congeCourant = null;
+
+    /** La route transmet un identifiant, pas un modèle. */
+    private function conge(): Conge
+    {
+        return $this->congeCourant ??= Conge::findOrFail($this->route('conge'));
+    }
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -23,8 +31,8 @@ class UpdateCongeRequest extends FormRequest
         }
         
         // Un employé peut modifier ses propres congés (seulement si en attente)
-        $conge = $this->route('conge');
-        if ($conge && $conge->employe_id === $user->employe->id && $conge->statut === 'en_attente') {
+        $conge = $this->conge();
+        if ($user->employe && $conge->employe_id === $user->employe->id && $conge->statut === 'en_attente') {
             return true;
         }
         
@@ -36,15 +44,18 @@ class UpdateCongeRequest extends FormRequest
      */
     public function rules(): array
     {
-        $conge = $this->route('conge');
+        $conge = $this->conge();
         
         return [
             'employe_id' => 'sometimes|exists:employes,id',
-            'type_conge' => 'sometimes|in:conge_paye,conge_sans_solde,conge_maladie,conge_maternite,conge_paternite,rtt',
+            'type_conge' => 'sometimes|in:' . implode(',', Conge::TYPES),
             'date_debut' => 'sometimes|date|after_or_equal:today',
             'date_fin' => 'sometimes|date|after_or_equal:date_debut',
             'motif' => 'sometimes|string|max:500',
-            'statut' => 'sometimes|in:en_attente,approuve,refuse'
+            // Seuls admin et RH décident du statut
+            'statut' => in_array($this->user()->role, ['admin', 'rh'])
+                ? 'sometimes|in:en_attente,approuve,refuse'
+                : 'prohibited'
         ];
     }
 
@@ -131,11 +142,11 @@ class UpdateCongeRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $user = $this->user();
-            $conge = $this->route('conge');
+            $conge = $this->conge();
             
             // Vérifier que l'employé peut seulement modifier ses propres congés (sauf admin/RH)
             if (isset($this->employe_id) && !in_array($user->role, ['admin', 'rh'])) {
-                if ($this->employe_id !== $user->employe->id) {
+                if ((int) $this->employe_id !== $user->employe->id) {
                     $validator->errors()->add('employe_id', 'Vous ne pouvez modifier que vos propres congés.');
                 }
             }

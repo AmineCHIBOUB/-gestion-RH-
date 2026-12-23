@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('conges', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('employe_id'); // Suppression de la contrainte
-            $table->enum('type_conge', ['conges_payes', 'maladie', 'maternite', 'paternite', 'sans_solde', 'formation']);
+            $table->string('type_conge', 30);
             $table->date('date_debut');
             $table->date('date_fin');
             $table->integer('nombre_jours');
