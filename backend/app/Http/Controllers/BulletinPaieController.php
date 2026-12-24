@@ -29,21 +29,25 @@ class BulletinPaieController extends Controller
         }
 
         $query = BulletinPaie::where('employe_id', $employe->id)
-            ->orderBy('periode', 'desc');
+            ->when($request->input('annee'), fn ($q, $annee) => $q->where('annee', $annee))
+            ->when($request->input('mois'), fn ($q, $mois) => $q->where('mois', $mois))
+            ->orderByDesc('annee')
+            ->orderByDesc('mois');
 
-        // Filtres optionnels
-        if ($request->has('annee')) {
-            $query->whereYear('periode', $request->annee);
-        }
-        
-        if ($request->has('mois')) {
-            $query->whereMonth('periode', $request->mois);
-        }
-
-        $bulletins = $query->paginate($request->get('per_page', 10));
+        $bulletins = $query->paginate(min(100, max(1, $request->integer('limit', 12))));
 
         return response()->json([
-            'bulletins' => $bulletins->items(),
+            'bulletins' => $bulletins->getCollection()->map(fn (BulletinPaie $bulletin) => [
+                'id' => $bulletin->id,
+                'mois' => $bulletin->mois,
+                'annee' => $bulletin->annee,
+                'periode' => $this->getMoisNom($bulletin->mois) . ' ' . $bulletin->annee,
+                'salaireBrut' => $bulletin->salaire_brut,
+                'salaireNet' => (float) $bulletin->salaire_net,
+                'statut' => $bulletin->statut,
+                'dateGeneration' => $bulletin->date_generation,
+                'fichierPdf' => "/bulletins/$bulletin->id/download"
+            ]),
             'total' => $bulletins->total(),
             'current_page' => $bulletins->currentPage(),
             'last_page' => $bulletins->lastPage()
@@ -97,7 +101,7 @@ class BulletinPaieController extends Controller
         }
     
         // Calculate additional data for PDF
-        $salaireBrut = $bulletin->salaire_base + $bulletin->primes + $bulletin->bonus;
+        $salaireBrut = $bulletin->salaire_brut;
         $totalDeductions = $bulletin->deductions;
     
         // Prepare data for PDF
@@ -121,7 +125,7 @@ class BulletinPaieController extends Controller
             $pdf = PDF::loadView('bulletins.bulletin-pdf', $data);
             $pdf->setPaper('A4', 'portrait');
             
-            $filename = 'bulletin_paie_' . $bulletin->employe->user->nom . '_' . $bulletin->employe->user->prenom . '_' . $bulletin->mois . '_' . $bulletin->annee . '.pdf';
+            $filename = 'bulletin_paie_' . $bulletin->employe->nom . '_' . $bulletin->employe->prenom . '_' . $bulletin->mois . '_' . $bulletin->annee . '.pdf';
             
             return $pdf->download($filename);
             
@@ -149,37 +153,25 @@ class BulletinPaieController extends Controller
 
     /**
      * Obtenir les statistiques annuelles
-     * GET /bulletins/stats-annuelles
+     * GET /bulletins/stats/{annee}
      */
-    public function getStatsAnnuelles(Request $request): JsonResponse
+    public function getStatsAnnuelles(int $annee): JsonResponse
     {
-        $user = Auth::user();
-        $employe = Employe::where('user_id', $user->id)->first();
-        
+        $employe = Employe::where('user_id', Auth::id())->first();
+
         if (!$employe) {
             return response()->json(['error' => 'Employé non trouvé'], 404);
         }
 
-        $annee = $request->get('annee', date('Y'));
-
-        $stats = BulletinPaie::where('employe_id', $employe->id)
-            ->whereYear('periode', $annee)
-            ->selectRaw('
-                COUNT(*) as nombreBulletins,
-                SUM(salaire_brut) as totalBrut,
-                SUM(salaire_net) as totalNet,
-                AVG(salaire_brut) as moyenneBrut,
-                AVG(salaire_net) as moyenneNet
-            ')
-            ->first();
+        $bulletins = BulletinPaie::where('employe_id', $employe->id)->where('annee', $annee)->get();
 
         return response()->json([
             'annee' => $annee,
-            'nombreBulletins' => $stats->nombreBulletins ?? 0,
-            'totalBrut' => $stats->totalBrut ?? 0,
-            'totalNet' => $stats->totalNet ?? 0,
-            'moyenneBrut' => $stats->moyenneBrut ?? 0,
-            'moyenneNet' => $stats->moyenneNet ?? 0
+            'nombreBulletins' => $bulletins->count(),
+            'totalBrut' => round($bulletins->sum('salaire_brut'), 2),
+            'totalNet' => round($bulletins->sum('salaire_net'), 2),
+            'moyenneBrut' => round($bulletins->avg('salaire_brut') ?? 0, 2),
+            'moyenneNet' => round($bulletins->avg('salaire_net') ?? 0, 2)
         ]);
     }
 

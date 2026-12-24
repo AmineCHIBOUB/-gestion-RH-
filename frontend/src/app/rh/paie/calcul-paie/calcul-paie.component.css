@@ -318,18 +318,6 @@ mat-card {
   animation: fadeIn 0.6s ease-out;
 }
 
-/* ===== ÉTATS DE CHARGEMENT ===== */
-.loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px;
-}
-
-.loading mat-spinner {
-  margin-right: 16px;
-}
-
 /* ===== MESSAGES D'ERREUR ===== */
 .mat-mdc-form-field-error {
   color: #f44336;

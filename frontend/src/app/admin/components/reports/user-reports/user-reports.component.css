@@ -21,23 +21,6 @@
   min-height: 100vh;
 }
 
-/* En-tête avec dégradé coloré */
-.header {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--purple-color) 100%);
-  color: white;
-  padding: 2rem;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-  box-shadow: var(--shadow-medium);
-}
-
-.header h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
 /* Carte principale avec fond blanc */
 .user-reports-container mat-card {
   border-radius: 12px;
@@ -285,25 +268,6 @@ mat-card-title {
 .mat-column-actions {
   text-align: center;
   width: 80px;
-}
-
-/* États vides */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 20px;
-  text-align: center;
-  color: var(--mat-text-secondary-color);
-}
-
-.empty-state mat-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
-  opacity: 0.5;
 }
 
 /* Responsive Design */

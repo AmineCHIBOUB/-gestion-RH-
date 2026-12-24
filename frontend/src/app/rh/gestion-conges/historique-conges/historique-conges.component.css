@@ -396,22 +396,6 @@ mat-table {
   }
 }
 
-/* Styles spéciaux pour les statuts */
-.statut-approuve {
-  color: #4caf50;
-  font-weight: 600;
-}
-
-.statut-refuse {
-  color: #f44336;
-  font-weight: 600;
-}
-
-.statut-en-attente {
-  color: #ff9800;
-  font-weight: 600;
-}
-
 /* Indicateurs visuels */
 .mat-sort-header-arrow {
   color: #667eea;

@@ -30,15 +30,15 @@
         <th mat-header-cell *matHeaderCellDef>Permissions</th>
         <td mat-cell *matCellDef="let role">
           <mat-chip-listbox>
-            <mat-chip *ngFor="let permission of role.permissions.slice(0, 3)" 
+            <mat-chip *ngFor="let permission of (role.permissions || []).slice(0, 3)" 
                      color="accent" 
                      selected>
               {{permission.displayName}}
             </mat-chip>
-            <mat-chip *ngIf="role.permissions.length > 3" 
+            <mat-chip *ngIf="(role.permissions || []).length > 3" 
                      color="primary" 
                      selected>
-              +{{role.permissions.length - 3}} autres
+              +{{(role.permissions || []).length - 3}} autres
             </mat-chip>
           </mat-chip-listbox>
         </td>

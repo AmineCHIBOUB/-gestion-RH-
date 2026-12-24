@@ -69,7 +69,9 @@ class AdminController extends Controller
     public function systemHealth(): JsonResponse
     {
         try {
-            // Simulation des métriques système
+            // Charge moyenne sur une minute ; indisponible sous Windows
+            $cpu = function_exists('sys_getloadavg') ? round(sys_getloadavg()[0], 2) : null;
+
             $diskUsage = disk_free_space('/') ? 
                 (1 - disk_free_space('/') / disk_total_space('/')) * 100 : 0;
             
@@ -77,7 +79,7 @@ class AdminController extends Controller
                 (memory_get_usage(true) / (1024 * 1024 * 1024)) * 100 : 0;
 
             return response()->json([
-                'cpu' => rand(20, 80), // Simulation - remplacer par vraie métrique
+                'cpu' => $cpu,
                 'memory' => min(100, $memoryUsage),
                 'storage' => min(100, $diskUsage),
                 'status' => 'healthy'
@@ -325,6 +327,11 @@ class AdminController extends Controller
             $user->update([
                 'is_active' => !$user->is_active
             ]);
+
+            // Un compte désactivé est déconnecté partout, tout de suite
+            if (!$user->is_active) {
+                $user->tokens()->delete();
+            }
 
             $status = $user->is_active ? 'activé' : 'désactivé';
 

@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Supprime les jetons de connexion expirés
+        $schedule->command('sanctum:prune-expired --hours=24')->daily();
     }
 
     /**

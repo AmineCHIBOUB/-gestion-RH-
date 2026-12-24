@@ -42,27 +42,6 @@
   color: white;
 }
 
-.edit-button {
-  background: linear-gradient(135deg, var(--info-color), var(--teal-color));
-  color: white;
-  border-radius: 8px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  min-width: 120px;
-  height: 40px;
-  transition: all 0.3s ease;
-}
-
-.edit-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.edit-button mat-icon {
-  margin-right: 8px;
-}
-
 /* États de chargement et d'erreur avec fond blanc */
 .loading-container {
   display: flex;

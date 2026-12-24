@@ -44,8 +44,13 @@ import { SystemLog, LogFilters } from '../../../interfaces/admin.interfaces';
   styleUrls: ['./system-logs.component.css']
 })
 export class SystemLogsComponent implements OnInit {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  // Le tableau est recréé après chaque chargement : on rebranche pagination et tri à ce moment-là
+  @ViewChild(MatPaginator) set paginator(paginator: MatPaginator) {
+    this.dataSource.paginator = paginator;
+  }
+  @ViewChild(MatSort) set sort(sort: MatSort) {
+    this.dataSource.sort = sort;
+  }
 
   displayedColumns: string[] = ['timestamp', 'level', 'service', 'message', 'details'];
   dataSource = new MatTableDataSource<SystemLog>();
@@ -66,11 +71,6 @@ export class SystemLogsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadSystemLogs();
-  }
-
-  ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
   }
 
   loadSystemLogs(): void {

@@ -109,10 +109,6 @@ mat-card-content {
   min-width: 200px;
 }
 
-.form-row mat-form-field.full-width {
-  flex: 1 1 100%;
-}
-
 /* Styles pour les mat-form-field */
 mat-form-field {
   margin-bottom: 0;

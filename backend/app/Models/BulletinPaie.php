@@ -41,6 +41,12 @@ class BulletinPaie extends Model
         'date_generation' => 'datetime'
     ];
 
+    /** Le brut n'est pas stocké : il se calcule. */
+    public function getSalaireBrutAttribute(): float
+    {
+        return round($this->salaire_base + $this->primes + $this->bonus, 2);
+    }
+
     // Relations
     public function employe(): BelongsTo
     {

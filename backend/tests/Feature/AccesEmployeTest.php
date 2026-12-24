@@ -129,4 +129,45 @@ class AccesEmployeTest extends TestCase
             $this->getJson($url)->assertForbidden();
         }
     }
+
+    public function test_un_employe_se_cree_sans_l_ancien_champ_poste(): void
+    {
+        $employe = Employe::create([
+            'nom' => 'Durand', 'prenom' => 'Léa', 'email' => 'lea@example.com', 'salaire' => 2000,
+            'date_embauche' => '2026-01-01', 'numero_securite_sociale' => 'TEST-1', 'statut' => 'actif',
+        ]);
+
+        $this->assertDatabaseHas('employes', ['id' => $employe->id, 'poste' => null]);
+    }
+
+    public function test_le_rapport_de_paie_additionne_les_bulletins_du_mois(): void
+    {
+        $this->bulletin($this->utilisateur('employe'))->update(['primes' => 150]);
+        $this->bulletin($this->utilisateur('employe'));
+        Sanctum::actingAs($this->utilisateur('rh'));
+
+        $this->getJson('/api/rh/rapports/paie?periode=2026-01')->assertOk()
+            ->assertJsonPath('total_employes', 2)
+            ->assertJsonPath('masse_salariale_brute', 4150)
+            ->assertJsonPath('masse_salariale_nette', 3200);
+        $this->getJson('/api/rh/rapports/paie?periode=2026-02')->assertOk()->assertJsonPath('total_employes', 0);
+        $this->getJson('/api/rh/rapports/paie')->assertOk();
+    }
+
+    public function test_un_employe_consulte_la_liste_et_le_total_de_ses_bulletins(): void
+    {
+        $user = $this->utilisateur('employe');
+        $this->bulletin($user)->update(['primes' => 100]);
+        $this->bulletin($this->utilisateur('employe'));
+        Sanctum::actingAs($user);
+
+        $this->getJson('/api/bulletins/my-bulletins?page=1&limit=12&annee=2026')->assertOk()
+            ->assertJsonCount(1, 'bulletins')
+            ->assertJsonPath('bulletins.0.periode', 'Janvier 2026')
+            ->assertJsonPath('bulletins.0.salaireBrut', 2100);
+        $this->getJson('/api/bulletins/my-bulletins?annee=2025')->assertOk()->assertJsonCount(0, 'bulletins');
+        $this->getJson('/api/bulletins/stats/2026')->assertOk()
+            ->assertJsonPath('nombreBulletins', 1)->assertJsonPath('totalBrut', 2100)->assertJsonPath('moyenneNet', 1600);
+        $this->getJson('/api/bulletins/stats/2025')->assertOk()->assertJsonPath('totalBrut', 0);
+    }
 }

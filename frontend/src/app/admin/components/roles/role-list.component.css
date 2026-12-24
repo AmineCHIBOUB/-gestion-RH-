@@ -43,21 +43,6 @@
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Conteneur de recherche avec fond blanc */
-.search-container {
-  background: var(--background-white);
-  padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: var(--shadow-light);
-  margin-bottom: 2rem;
-  border: 1px solid var(--border-light);
-}
-
-.search-field {
-  width: 100%;
-  max-width: 400px;
-}
-
 /* Container du tableau avec fond blanc */
 .table-container {
   position: relative;
@@ -205,16 +190,6 @@
   color: var(--text-light);
   font-weight: 500;
 }
-
-/* Animations pour les en-têtes */
-/* Supprimez ces animations */
-/* @keyframes headerPulse { ... } */
-/* @keyframes headerGlow { ... } */
-/* @keyframes headerShimmer { ... } */
-
-/* Supprimez aussi les animation-delay pour chaque en-tête */
-/* .roles-table .mat-mdc-header-cell:nth-child(1) { animation-delay: 0s; } */
-/* .roles-table .mat-mdc-header-cell:nth-child(2) { animation-delay: 0.2s; } */
 /* etc... */
 
 .roles-table .mat-mdc-header-cell:nth-child(3) {
@@ -249,61 +224,9 @@
     text-align: center;
   }
   
-  .search-container {
-    padding: 1rem;
-  }
-  
   .roles-table .mat-mdc-cell,
   .roles-table .mat-mdc-header-cell {
     padding: 0.5rem;
     font-size: 0.75rem;
   }
-}
-.role-name {
-  font-weight: 600;
-  color: #2d3748;
-}
-
-.role-description {
-  color: #718096;
-  font-size: 0.875rem;
-}
-
-.permissions-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
-.permission-badge {
-  background: #e2e8f0;
-  color: #4a5568;
-  padding: 0.25rem 0.5rem;
-  border-radius: 12px;
-  font-size: 0.75rem;
-}
-
-.action-buttons {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.btn-edit {
-  background: #4299e1;
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.875rem;
-}
-
-.btn-delete {
-  background: #f56565;
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.875rem;
 }

@@ -40,23 +40,7 @@ Route::middleware('auth:sanctum')->group(function () {
 // // Routes protégées par authentification
 // Route::middleware('auth:sanctum')->group(function () {
     
-//     // Routes réservées aux administrateurs
-//     // Routes pour Admin uniquement
-//     Route::middleware('admin')->group(function () {
-//         // === ROUTES ADMIN NOUVELLES ===
-//         Route::prefix('admin')->group(function () {
-//             // Dashboard et statistiques
-//             Route::get('/dashboard/stats', [AdminController::class, 'dashboardStats']);
-//             Route::get('/system/health', [AdminController::class, 'systemHealth']);
             
-//             // Gestion des utilisateurs
-//             Route::get('/users', [AdminController::class, 'getUsers']);
-//             Route::post('/users', [AdminController::class, 'createUser']);
-//             Route::put('/users/{user}', [AdminController::class, 'updateUser']);
-//             Route::delete('/users/{user}', [AdminController::class, 'deleteUser']);
-//             Route::patch('/users/{user}/toggle-status', [AdminController::class, 'toggleUserStatus']);
-//             Route::patch('/users/{user}/reset-password', [AdminController::class, 'resetUserPassword']);
-//         });
         
 //         // SUPPRIMER CES LIGNES (69-75) :
 
@@ -64,103 +48,20 @@ Route::middleware('auth:sanctum')->group(function () {
 //         // Route::get('employes/statistics', [EmployeController::class, 'statistics']);
 //         // Route::post('employes/bulk-action', [EmployeController::class, 'bulkAction']);
         
-//         // === GESTION DES FACTURES ===
-//         Route::apiResource('factures', FactureController::class);
-//         Route::get('factures/create', [FactureController::class, 'create']); // Données pour formulaire
-//         Route::get('factures/search', [FactureController::class, 'search']);
-//         Route::put('factures/{id}/mark-as-paid', [FactureController::class, 'markAsPaid']);
-//         Route::put('factures/{id}/mark-as-overdue', [FactureController::class, 'markAsOverdue']);
-//         Route::get('factures/statistics', [FactureController::class, 'statistics']); // Statistiques factures
-//         Route::post('factures/bulk-action', [FactureController::class, 'bulkAction']); // Actions en lot
-//         Route::get('factures/export', [FactureController::class, 'export']); // Export PDF/Excel
         
-//         // === GESTION SYSTÈME ===
-//         Route::get('dashboard/admin-stats', [AuthController::class, 'adminDashboardStats']);
-//         Route::get('users', [AuthController::class, 'getAllUsers']);
-//         Route::put('users/{user}/role', [AuthController::class, 'updateUserRole']);
-//     });
     
-//     // Routes pour Admin et RH
-//     Route::middleware('rh')->group(function () {
-//         // === CONSULTATION EMPLOYÉS ===
-//         Route::get('employes', [EmployeController::class, 'index']);
-//         Route::get('employes/search', [EmployeController::class, 'search']);
-//         Route::get('employes/{employe}', [EmployeController::class, 'show']);
-//         Route::get('employes/{employe}/profile', [EmployeController::class, 'profile']); // Profil détaillé
-//         Route::get('employes/{employe}/history', [EmployeController::class, 'history']); // Historique employé
         
-//         // === GESTION DES CONGÉS ===
-//         Route::get('conges', [CongeController::class, 'index']);
-//         Route::get('conges/pending', [CongeController::class, 'pending']);
-//         Route::get('conges/approved', [CongeController::class, 'approved']);
-//         Route::get('conges/rejected', [CongeController::class, 'rejected']);
-//         Route::get('conges/statistics', [CongeController::class, 'statistics']);
-//         Route::put('conges/{id}/approve', [CongeController::class, 'approve']);
-//         Route::put('conges/{id}/reject', [CongeController::class, 'reject']);
-//         Route::get('conges/{conge}', [CongeController::class, 'show']);
-//         Route::get('conges/calendar', [CongeController::class, 'calendar']); // Vue calendrier
         
-//         // === GESTION DES POINTAGES ===
-//         Route::get('pointages', [PointageController::class, 'index']);
-//         Route::get('pointages/rapport', [PointageController::class, 'rapport']);
-//         Route::get('pointages/statistics', [PointageController::class, 'statistics']);
-//         Route::get('pointages/{pointage}', [PointageController::class, 'show']);
-//         Route::get('pointages/export', [PointageController::class, 'export']); // Export rapports
-//         Route::get('pointages/daily-report', [PointageController::class, 'dailyReport']);
-//         Route::get('pointages/monthly-report', [PointageController::class, 'monthlyReport']);
         
-//         // === CONSULTATION DES FICHIERS ===
-//         Route::get('fichiers', [FichierController::class, 'index']);
-//         Route::get('fichiers/{fichier}', [FichierController::class, 'show']);
-//         Route::get('fichiers/employee/{employeId}', [FichierController::class, 'getByEmployee']);
-//         Route::get('fichiers/facture/{factureId}', [FichierController::class, 'getByFacture']);
-//         Route::get('fichiers/search', [FichierController::class, 'search']);
         
 //         // === DASHBOARD RH ===
 //         Route::get('dashboard/rh-stats', [AuthController::class, 'rhDashboardStats']);
 //     });
     
-//     // Routes accessibles à tous les utilisateurs authentifiés (avec vérification propriétaire)
-//     Route::middleware('owner.or.manager')->group(function () {
-//         // === GESTION DES CONGÉS PERSONNELS ===
-//         Route::post('conges', [CongeController::class, 'store']);
-//         Route::put('conges/{conge}', [CongeController::class, 'update']);
-//         Route::delete('conges/{conge}', [CongeController::class, 'destroy']);
-//         Route::get('conges/employee/{employeId}', [CongeController::class, 'getByEmployee']);
-//         Route::get('conges/my-conges', [CongeController::class, 'myConges']); // Mes congés
-//         Route::get('conges/my-balance', [CongeController::class, 'myBalance']); // Solde de congés
         
-//         // === GESTION DES POINTAGES PERSONNELS ===
-//         Route::post('pointages/clock-in', [PointageController::class, 'clockIn']);
-//         Route::post('pointages/clock-out', [PointageController::class, 'clockOut']);
-//         Route::get('pointages/current-status', [PointageController::class, 'currentStatus']); // Statut actuel
-//         Route::get('pointages/employee/{employeId}', [PointageController::class, 'getByEmployee']);
-//         Route::get('pointages/my-pointages', [PointageController::class, 'myPointages']); // Mes pointages
-//         Route::post('pointages', [PointageController::class, 'store']);
-//         Route::put('pointages/{pointage}', [PointageController::class, 'update']);
-//         Route::delete('pointages/{pointage}', [PointageController::class, 'destroy']);
         
-//         // === PROFIL PERSONNEL ===
-//         Route::get('profile', [EmployeController::class, 'myProfile']); // Mon profil
-//         Route::put('profile', [EmployeController::class, 'updateProfile']); // Modifier mon profil
-//     });
     
-//     // === GESTION DES FICHIERS (tous les utilisateurs authentifiés) ===
-//     Route::post('fichiers', [FichierController::class, 'store']);
-//     Route::put('fichiers/{fichier}', [FichierController::class, 'update']);
-//     Route::delete('fichiers/{fichier}', [FichierController::class, 'destroy']);
-//     Route::get('fichiers/{id}/download', [FichierController::class, 'download']);
-//     Route::post('fichiers/upload', [FichierController::class, 'upload']); // Upload multiple
-//     Route::get('fichiers/my-files', [FichierController::class, 'myFiles']); // Mes fichiers
     
-//     // === ROUTES GÉNÉRALES AUTHENTIFIÉES ===
-//     Route::get('/user', function (Request $request) {
-//         return $request->user();
-//     });
-//     Route::get('dashboard/stats', [AuthController::class, 'dashboardStats']); // Statistiques générales
-//     Route::get('notifications', [AuthController::class, 'notifications']); // Notifications
-//     Route::put('notifications/{id}/read', [AuthController::class, 'markNotificationAsRead']);
-// });
 
  // Modifier mon profil
 //     });
@@ -259,9 +160,11 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     
     // Routes pour les logs
     Route::prefix('logs')->group(function () {
-        Route::get('/', [LogController::class, 'index']);
-        Route::get('system', [LogController::class, 'system']);
-        Route::get('audit', [LogController::class, 'audit']);
+        // En POST : les filtres sont envoyés dans le corps de la requête
+        Route::post('system', [LogController::class, 'system']);
+        Route::post('audit', [LogController::class, 'audit']);
+        Route::post('system/export', [LogController::class, 'exportSystem']);
+        Route::post('audit/export', [LogController::class, 'exportAudit']);
     });
     
     // Routes pour les paramètres
@@ -285,7 +188,7 @@ Route::middleware(['auth:sanctum', 'rh'])->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     // Static routes first
     Route::get('/bulletins/my-bulletins', [App\Http\Controllers\BulletinPaieController::class, 'getMesBulletins']);
-    Route::get('/bulletins/years', [App\Http\Controllers\BulletinPaieController::class, 'getAvailableYears']);
+    Route::get('/bulletins/stats/{annee}', [App\Http\Controllers\BulletinPaieController::class, 'getStatsAnnuelles'])->whereNumber('annee');
 
     // Specific dynamic routes before general ones
     Route::get('/bulletins/{id}/download', [App\Http\Controllers\BulletinPaieController::class, 'downloadBulletin']);
@@ -324,7 +227,7 @@ Route::middleware(['auth:sanctum', 'rh'])->prefix('rh')->group(function () {
 
 // Routes d'authentification (publiques)
 Route::prefix('auth')->group(function () {
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::post('/register', [AuthController::class, 'register']);
     
     // Routes protégées par authentification
@@ -337,6 +240,3 @@ Route::prefix('auth')->group(function () {
         Route::get('/has-role/{role}', [AuthController::class, 'hasRole']);
     });
 });
-
-
-

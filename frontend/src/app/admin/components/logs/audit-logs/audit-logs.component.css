@@ -303,21 +303,6 @@ mat-paginator {
   font-size: 16px;
 }
 
-/* États vides */
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  color: #666;
-}
-
-.empty-state mat-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
-  color: #ccc;
-}
-
 /* Responsive design */
 @media (max-width: 1200px) {
   .audit-logs-container {
@@ -429,24 +414,6 @@ mat-select:focus-visible {
   max-width: 300px;
 }
 
-/* Amélioration de l'accessibilité */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Styles pour les dates */
-.timestamp-cell {
-  white-space: nowrap;
-}
-
 /* Amélioration des cartes */
 mat-card {
   transition: box-shadow 0.3s ease;
@@ -478,9 +445,4 @@ button[mat-raised-button]:hover:not(:disabled) {
 /* Styles pour les icônes */
 mat-icon {
   vertical-align: middle;
-}
-
-/* Amélioration du contraste */
-.high-contrast {
-  filter: contrast(1.2);
 }

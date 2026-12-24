@@ -184,25 +184,6 @@ mat-chip:not([color]) {
   margin: 0;
 }
 
-/* États vides */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 20px;
-  text-align: center;
-  color: var(--mat-text-secondary-color);
-}
-
-.empty-state mat-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
-  opacity: 0.5;
-}
-
 /* Responsive Design */
 @media (max-width: 1024px) {
   .activity-reports-container {
@@ -340,15 +321,6 @@ mat-chip:not([color]) {
 .filter-card mat-card-title {
   color: var(--mat-text-color);
   font-weight: 500;
-}
-
-/* Styles pour les états de succès/erreur */
-.status-success {
-  color: #4caf50;
-}
-
-.status-error {
-  color: #f44336;
 }
 
 /* Amélioration des chips */

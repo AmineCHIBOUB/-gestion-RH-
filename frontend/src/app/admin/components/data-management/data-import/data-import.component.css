@@ -331,32 +331,10 @@ mat-error {
 }
 
 /* Zone de glisser-déposer */
-.drop-zone {
-  border: 2px dashed var(--border-light);
-  border-radius: 8px;
-  padding: 40px;
-  text-align: center;
-  background: var(--background-white);
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.drop-zone:hover {
-  border-color: var(--primary-color);
-  background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 100%);
-}
 
 .drop-zone.dragover {
   border-color: var(--primary-color);
   background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-}
-
-.drop-zone mat-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  color: var(--text-light);
-  margin-bottom: 16px;
 }
 
 /* Design responsive */

@@ -79,7 +79,7 @@ export class UserListComponent implements OnInit {
         this.loading = false;
         
         if (error.status === 403 || error.status === 401) {
-          this.authService.logout();
+          this.authService.clearSession();
           this.router.navigate(['/auth/login']);
         }
       }

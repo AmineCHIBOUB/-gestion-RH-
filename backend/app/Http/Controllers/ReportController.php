@@ -109,11 +109,14 @@ class ReportController extends Controller
      */
     public function rapportPaie(Request $request): JsonResponse
     {
-        $periode = $request->get('periode', now()->format('Y-m'));
-        $departmentId = $request->get('department_id');
+        $request->validate(['periode' => 'nullable|date_format:Y-m', 'department_id' => 'nullable|integer']);
+        $periode = $request->input('periode') ?? now()->format('Y-m');
+        $departmentId = $request->input('department_id');
+        [$annee, $mois] = array_map('intval', explode('-', $periode));
 
         $query = BulletinPaie::with(['employe.user', 'employe.department'])
-            ->where('periode', 'like', $periode . '%');
+            ->where('annee', $annee)
+            ->where('mois', $mois);
 
         if ($departmentId) {
             $query->whereHas('employe', function($q) use ($departmentId) {
@@ -129,15 +132,14 @@ class ReportController extends Controller
             'masse_salariale_brute' => $bulletins->sum('salaire_brut'),
             'masse_salariale_nette' => $bulletins->sum('salaire_net'),
             'total_cotisations' => $bulletins->sum('cotisations_sociales'),
-            'total_impots' => $bulletins->sum('impot_sur_revenu'),
-            'repartition_par_department' => $bulletins->groupBy('employe.department.nom')
-                ->map(function($group) {
-                    return [
-                        'nombre_employes' => $group->count(),
-                        'masse_salariale_brute' => $group->sum('salaire_brut'),
-                        'masse_salariale_nette' => $group->sum('salaire_net')
-                    ];
-                })
+            'total_impots' => $bulletins->sum('impots'),
+            'repartition_par_department' => $bulletins
+                ->groupBy(fn ($bulletin) => $bulletin->employe?->department?->name ?? 'Sans département')
+                ->map(fn ($groupe) => [
+                    'nombre_employes' => $groupe->count(),
+                    'masse_salariale_brute' => $groupe->sum('salaire_brut'),
+                    'masse_salariale_nette' => $groupe->sum('salaire_net')
+                ])
         ];
 
         return response()->json($rapport);

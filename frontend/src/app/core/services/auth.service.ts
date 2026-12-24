@@ -83,7 +83,8 @@ export class AuthService {
     this.userSubject.next(authResult.user);
   }
 
-  private clearSession(): void {
+  /** Oublie la session côté navigateur, sans appeler l'API (jeton expiré par exemple). */
+  clearSession(): void {
     localStorage.removeItem(this.tokenKey);
     localStorage.removeItem('user');
     this.userSubject.next(null);

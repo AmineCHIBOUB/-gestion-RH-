@@ -24,27 +24,6 @@
   gap: 20px;
 }
 
-/* En-tête avec dégradé coloré (si présent) */
-.header {
-  background: linear-gradient(135deg, var(--primary-color), var(--purple-color), var(--secondary-color));
-  color: white;
-  padding: 2rem;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-  box-shadow: var(--shadow-medium);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.header h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 700;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  color: white;
-}
-
 /* Carte des statistiques avec style amélioré */
 .stats-card {
   background: var(--background-white);

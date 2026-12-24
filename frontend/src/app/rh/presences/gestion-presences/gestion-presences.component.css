@@ -187,8 +187,6 @@
 .presences-table tr:nth-child(even):hover {
   background-color: #f1f3f4;
 }
-
-/* ===== COLONNES SPÉCIFIQUES ===== */
 /* Colonne Employé */
 .presences-table td:first-child {
   font-weight: 600;
@@ -654,21 +652,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-/* ===== MESSAGES D'ÉTAT ===== */
-.no-data-message {
-  text-align: center;
-  padding: 60px 20px;
-  color: #7f8c8d;
-  font-size: 16px;
-  font-style: italic;
-}
-
-.no-data-message mat-icon {
-  font-size: 48px;
-  margin-bottom: 16px;
-  opacity: 0.5;
 }
 
 /* ===== SCROLLBAR PERSONNALISÉE ===== */

@@ -41,11 +41,6 @@ mat-dialog-content {
   flex: 1;
 }
 
-.half-width {
-  width: calc(50% - 8px);
-  flex: 1;
-}
-
 /* Styles pour les champs Material */
 mat-form-field {
   font-size: 14px;
@@ -116,10 +111,6 @@ mat-error {
   .form-row {
     flex-direction: column;
     gap: 12px;
-  }
-  
-  .half-width {
-    width: 100%;
   }
   
   mat-dialog-actions {

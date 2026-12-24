@@ -344,22 +344,6 @@ mat-chip[color="warn"] {
   color: white !important;
 }
 
-/* Chips pour statuts */
-mat-chip.status-actif {
-  background: linear-gradient(135deg, #a8edea, #fed6e3) !important;
-  color: #2d3748 !important;
-}
-
-mat-chip.status-suspendu {
-  background: linear-gradient(135deg, #ffecd2, #fcb69f) !important;
-  color: #2d3748 !important;
-}
-
-mat-chip.status-expire {
-  background: linear-gradient(135deg, #ff9a9e, #fecfef) !important;
-  color: white !important;
-}
-
 /* ===== MENU D'ACTIONS ===== */
 .mat-menu-panel {
   border-radius: 12px;
