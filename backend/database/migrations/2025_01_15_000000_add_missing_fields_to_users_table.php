@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('first_name')->nullable()->after('name');
             $table->string('last_name')->nullable()->after('first_name');
             $table->string('phone')->nullable()->after('email');
-            $table->boolean('is_active')->default(true)->after('role');
+            $table->boolean('is_active')->default(true); // « role » n'est ajouté que plus tard
             $table->unsignedBigInteger('department_id')->nullable()->after('is_active');
             $table->unsignedBigInteger('post_id')->nullable()->after('department_id');
             
