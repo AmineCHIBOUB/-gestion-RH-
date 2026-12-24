@@ -3,16 +3,14 @@
   <div class="header">
     <div class="header-content">
       <div class="title-section">
-        <h1 class="page-title">
-          <mat-icon>receipt_long</mat-icon>
-          Gestion des Fiches de Paie
+        <h1 class="page-title">Gestion des fiches de paie
         </h1>
         <p class="page-subtitle">Gérez et suivez les fiches de paie de vos employés</p>
       </div>
       <div class="header-actions">
         <button mat-raised-button color="primary" (click)="openForm()" class="action-btn">
           <mat-icon>add</mat-icon>
-          Nouvelle Fiche
+          Nouvelle fiche
         </button>
         <button mat-stroked-button (click)="exporterDonnees()" class="export-btn">
           <mat-icon>download</mat-icon>
@@ -30,7 +28,7 @@
       </div>
       <div class="stat-content">
         <div class="stat-value">{{ statistiques.totalFiches }}</div>
-        <div class="stat-label">Total Fiches</div>
+        <div class="stat-label">Total fiches</div>
       </div>
     </div>
 
@@ -70,7 +68,7 @@
       </div>
       <div class="stat-content">
         <div class="stat-value">{{ formatCurrency(statistiques.masseSalarialeTotale) }}</div>
-        <div class="stat-label">Masse Salariale</div>
+        <div class="stat-label">Masse salariale</div>
       </div>
     </div>
 
@@ -80,7 +78,7 @@
       </div>
       <div class="stat-content">
         <div class="stat-value">{{ formatCurrency(statistiques.moyenneSalaire) }}</div>
-        <div class="stat-label">Salaire Moyen</div>
+        <div class="stat-label">Salaire moyen</div>
       </div>
     </div>
 
@@ -90,7 +88,7 @@
       </div>
       <div class="stat-content">
         <div class="stat-value">{{ formatCurrency(statistiques.totalCotisations) }}</div>
-        <div class="stat-label">Total Cotisations</div>
+        <div class="stat-label">Total cotisations</div>
       </div>
     </div>
 
@@ -234,7 +232,7 @@
         <ng-container matColumnDef="salaireBrut">
           <th mat-header-cell *matHeaderCellDef mat-sort-header="salaireBrut" class="sortable-header">
             <div class="header-content">
-              <span>Salaire Brut</span>
+              <span>Salaire brut</span>
               <mat-icon class="sort-icon">sort</mat-icon>
             </div>
           </th>
@@ -254,7 +252,7 @@
         <ng-container matColumnDef="salaireNet">
           <th mat-header-cell *matHeaderCellDef mat-sort-header="salaireNet" class="sortable-header">
             <div class="header-content">
-              <span>Salaire Net</span>
+              <span>Salaire net</span>
               <mat-icon class="sort-icon">sort</mat-icon>
             </div>
           </th>
@@ -275,7 +273,7 @@
             </div>
           </th>
           <td mat-cell *matCellDef="let fiche" class="status-cell">
-            <div class="status-chip" [style.background-color]="getStatutColor(fiche.statut)">
+            <div class="status-chip" [class]="'statut-' + fiche.statut">
               <mat-icon class="status-icon">
                 {{ fiche.statut === 'brouillon' ? 'edit' : 
                    fiche.statut === 'validee' ? 'check_circle' : 
@@ -290,7 +288,7 @@
         <ng-container matColumnDef="dateGeneration">
           <th mat-header-cell *matHeaderCellDef mat-sort-header="dateGeneration" class="sortable-header">
             <div class="header-content">
-              <span>Date Génération</span>
+              <span>Date génération</span>
               <mat-icon class="sort-icon">sort</mat-icon>
             </div>
           </th>

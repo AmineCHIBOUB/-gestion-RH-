@@ -11,7 +11,7 @@
       </mat-card-title>
       <mat-card-subtitle>
         {{ employe.poste }} - {{ employe.departement }}
-        <mat-chip [color]="getStatutColor(employe.statut)" selected>
+        <mat-chip [class]="'statut-' + employe.statut" selected>
           {{ employe.statut | titlecase }}
         </mat-chip>
       </mat-card-subtitle>
@@ -125,7 +125,7 @@
         <mat-card-content>
           <div class="activity-header">
             <span class="activity-title">{{ conge.typeConge | titlecase }}</span>
-            <mat-chip [color]="getCongeStatutColor(conge.statut)" selected>
+            <mat-chip [class]="'statut-' + conge.statut" selected>
               {{ conge.statut | titlecase }}
             </mat-chip>
           </div>

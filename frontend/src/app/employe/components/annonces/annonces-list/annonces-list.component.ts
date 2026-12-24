@@ -1,3 +1,4 @@
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -19,6 +20,7 @@ import { Annonce, TypeAnnonce, PrioriteAnnonce, AnnonceStats } from '../../../mo
   standalone: true,
   imports: [
     CommonModule,
+    MatCheckboxModule,
     FormsModule,
     MatCardModule,
     MatIconModule,

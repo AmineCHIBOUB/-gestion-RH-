@@ -101,7 +101,7 @@ export class AjustementsPresencesComponent implements OnInit {
       dateDebut: [''],
       dateFin: [''],
       statut: [''],
-      typeAjustement: ['']
+      motif: ['']
     });
     
     this.ajustementForm = this.fb.group({

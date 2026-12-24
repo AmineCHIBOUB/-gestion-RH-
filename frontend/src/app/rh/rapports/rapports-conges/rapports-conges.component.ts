@@ -334,14 +334,14 @@ export class RapportsCongesComponent implements OnInit {
         datasets: [{
           label: 'Congés Demandés',
           data: monthlyData.requested,
-          borderColor: '#3498db',
-          backgroundColor: 'rgba(52, 152, 219, 0.1)',
+          borderColor: '#0E5A70',
+          backgroundColor: 'rgba(14, 90, 112, 0.1)',
           tension: 0.4
         }, {
           label: 'Congés Approuvés',
           data: monthlyData.approved,
-          borderColor: '#27ae60',
-          backgroundColor: 'rgba(39, 174, 96, 0.1)',
+          borderColor: '#2E8B57',
+          backgroundColor: 'rgba(46, 139, 87, 0.1)',
           tension: 0.4
         }]
       },
@@ -372,10 +372,10 @@ export class RapportsCongesComponent implements OnInit {
         datasets: [{
           data: typeData.values,
           backgroundColor: [
-            '#3498db',
-            '#e74c3c',
-            '#f39c12',
-            '#9b59b6',
+            '#0E5A70',
+            '#B3341F',
+            '#C98A00',
+            '#7A5C99',
             '#1abc9c'
           ]
         }]
@@ -402,7 +402,7 @@ export class RapportsCongesComponent implements OnInit {
         datasets: [{
           label: 'Nombre de Congés',
           data: deptData.values,
-          backgroundColor: '#3498db'
+          backgroundColor: '#0E5A70'
         }]
       },
       options: {
@@ -432,7 +432,7 @@ export class RapportsCongesComponent implements OnInit {
         datasets: [{
           label: 'Jours Utilisés',
           data: utilizationData.used,
-          backgroundColor: '#27ae60'
+          backgroundColor: '#2E8B57'
         }, {
           label: 'Jours Restants',
           data: utilizationData.remaining,

@@ -1,13 +1,13 @@
 <div class="gestion-paie-container">
   <!-- En-tête -->
   <div class="header">
-    <h2><i class="fas fa-money-check-alt"></i> Gestion de la Paie</h2>
+    <h2>Gestion de la paie</h2>
     <div class="header-actions">
       <button mat-raised-button color="primary" (click)="calculerToutesLesPaies()">
-        <i class="fas fa-calculator"></i> Calculer Toutes les Paies
+        <span class="material-icons" aria-hidden="true">calculate</span> Calculer toutes les paies
       </button>
       <button mat-raised-button color="accent" (click)="exporterDonnees()">
-        <i class="fas fa-download"></i> Exporter
+        <span class="material-icons" aria-hidden="true">download</span> Exporter
       </button>
     </div>
   </div>
@@ -72,7 +72,7 @@
         </mat-form-field>
 
         <button mat-icon-button (click)="reinitialiserFiltres()" matTooltip="Réinitialiser les filtres">
-          <i class="fas fa-undo"></i>
+          <span class="material-icons" aria-hidden="true">restart_alt</span>
         </button>
       </div>
     </mat-card-content>
@@ -84,11 +84,11 @@
       <mat-card-content>
         <div class="stat-content">
           <div class="stat-icon">
-            <i class="fas fa-euro-sign"></i>
+            <span class="material-icons" aria-hidden="true">euro</span>
           </div>
           <div class="stat-info">
             <h3>{{statistiques.montantTotal | currency:'EUR':'symbol':'1.2-2'}}</h3>
-            <p>Montant Total</p>
+            <p>Montant total</p>
           </div>
         </div>
       </mat-card-content>
@@ -98,7 +98,7 @@
       <mat-card-content>
         <div class="stat-content">
           <div class="stat-icon">
-            <i class="fas fa-users"></i>
+            <span class="material-icons" aria-hidden="true">group</span>
           </div>
           <div class="stat-info">
             <h3>{{statistiques.nombreEmployes}}</h3>
@@ -112,11 +112,11 @@
       <mat-card-content>
         <div class="stat-content">
           <div class="stat-icon">
-            <i class="fas fa-check-circle"></i>
+            <span class="material-icons" aria-hidden="true">check_circle</span>
           </div>
           <div class="stat-info">
             <h3>{{statistiques.paiesValidees}}</h3>
-            <p>Paies Validées</p>
+            <p>Paies validées</p>
           </div>
         </div>
       </mat-card-content>
@@ -126,11 +126,11 @@
       <mat-card-content>
         <div class="stat-content">
           <div class="stat-icon">
-            <i class="fas fa-clock"></i>
+            <span class="material-icons" aria-hidden="true">schedule</span>
           </div>
           <div class="stat-info">
             <h3>{{statistiques.paiesEnAttente}}</h3>
-            <p>En Attente</p>
+            <p>En attente</p>
           </div>
         </div>
       </mat-card-content>
@@ -140,7 +140,7 @@
   <!-- Tableau des éléments de paie -->
   <mat-card class="table-card">
     <mat-card-header>
-      <mat-card-title>Éléments de Paie</mat-card-title>
+      <mat-card-title>Éléments de paie</mat-card-title>
       <div class="table-actions">
         <mat-form-field appearance="outline" class="search-field">
           <mat-label>Rechercher</mat-label>
@@ -205,31 +205,31 @@
                 <button mat-icon-button (click)="calculerPaie(element)" 
                         matTooltip="Calculer" 
                         [disabled]="element.statut === 'paye'">
-                  <i class="fas fa-calculator"></i>
+                  <span class="material-icons" aria-hidden="true">calculate</span>
                 </button>
                 <button mat-icon-button (click)="validerPaie(element)" 
                         matTooltip="Valider" 
                         [disabled]="element.statut !== 'calcule'">
-                  <i class="fas fa-check"></i>
+                  <span class="material-icons" aria-hidden="true">check</span>
                 </button>
                 <button mat-icon-button (click)="genererBulletin(element)" 
                         matTooltip="Générer bulletin" 
                         [disabled]="element.statut === 'brouillon'">
-                  <i class="fas fa-file-pdf"></i>
+                  <span class="material-icons" aria-hidden="true">picture_as_pdf</span>
                 </button>
                 <button mat-icon-button [matMenuTriggerFor]="menuActions">
-                  <i class="fas fa-ellipsis-v"></i>
+                  <span class="material-icons" aria-hidden="true">more_vert</span>
                 </button>
                 <mat-menu #menuActions="matMenu">
                   <button mat-menu-item (click)="modifierElement(element)">
-                    <i class="fas fa-edit"></i> Modifier
+                    <span class="material-icons" aria-hidden="true">edit</span> Modifier
                   </button>
                   <button mat-menu-item (click)="dupliquerElement(element)">
-                    <i class="fas fa-copy"></i> Dupliquer
+                    <span class="material-icons" aria-hidden="true">content_copy</span> Dupliquer
                   </button>
                   <button mat-menu-item (click)="supprimerElement(element)" 
                           [disabled]="element.statut === 'paye'">
-                    <i class="fas fa-trash"></i> Supprimer
+                    <span class="material-icons" aria-hidden="true">delete</span> Supprimer
                   </button>
                 </mat-menu>
               </div>
@@ -242,7 +242,7 @@
 
         <!-- Message si aucune donnée -->
         <div class="no-data" *ngIf="dataSource.data.length === 0">
-          <i class="fas fa-inbox"></i>
+          <span class="material-icons" aria-hidden="true">inbox</span>
           <p>Aucun élément de paie trouvé</p>
         </div>
       </div>

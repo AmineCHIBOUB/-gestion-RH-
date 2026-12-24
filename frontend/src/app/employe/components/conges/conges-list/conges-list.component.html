@@ -1,7 +1,7 @@
 <div class="conges-container">
   <!-- Header -->
   <div class="header">
-    <h1>Mes Congés</h1>
+    <h1>Mes congés</h1>
     <button 
       mat-raised-button 
       color="primary" 
@@ -9,7 +9,7 @@
       [disabled]="loading"
       class="new-demande-button">
       <mat-icon>add</mat-icon>
-      Nouvelle Demande
+      Nouvelle demande
     </button>
   </div>
 
@@ -18,7 +18,7 @@
     <mat-card-header>
       <mat-card-title>
         <mat-icon>account_balance</mat-icon>
-        Solde des Congés {{ selectedAnnee }}
+        Solde des congés {{ selectedAnnee }}
       </mat-card-title>
     </mat-card-header>
     <mat-card-content>
@@ -110,13 +110,13 @@
         <table mat-table [dataSource]="dataSource" matSort class="conges-table">
           <!-- Date Début - ONLY ONE DEFINITION -->
           <ng-container matColumnDef="dateDebut">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Début</th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date début</th>
             <td mat-cell *matCellDef="let conge">{{ conge.date_debut | date:'dd/MM/yyyy' }}</td>
           </ng-container>
           
           <!-- Date Fin - ONLY ONE DEFINITION -->
           <ng-container matColumnDef="dateFin">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Fin</th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date fin</th>
             <td mat-cell *matCellDef="let conge">{{ conge.date_fin | date:'dd/MM/yyyy' }}</td>
           </ng-container>
           
@@ -132,7 +132,7 @@
           
           <!-- Nombre de Jours - ONLY ONE DEFINITION -->
           <ng-container matColumnDef="nbJours">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header>Nb Jours</th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Nb jours</th>
             <td mat-cell *matCellDef="let conge">
               <strong>{{ conge.nombre_jours }}</strong>
             </td>

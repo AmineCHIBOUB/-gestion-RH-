@@ -2,9 +2,7 @@
   <!-- En-tête avec statistiques -->
   <mat-card class="stats-card">
     <mat-card-header>
-      <mat-card-title>
-        <mat-icon>receipt</mat-icon>
-        Mes Bulletins de Paie
+      <mat-card-title>Mes bulletins de paie
       </mat-card-title>
       <mat-card-subtitle>
         Consultez et téléchargez vos bulletins de paie
@@ -16,19 +14,19 @@
       <div class="stats-grid" *ngIf="!loading && statsAnnuelles.nombreBulletins > 0">
         <div class="stat-item">
           <div class="stat-value">{{ statsAnnuelles.totalBrut | currency:'EUR':'symbol':'1.2-2' }}</div>
-          <div class="stat-label">Total Brut</div>
+          <div class="stat-label">Total brut</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ statsAnnuelles.totalNet | currency:'EUR':'symbol':'1.2-2' }}</div>
-          <div class="stat-label">Total Net</div>
+          <div class="stat-label">Total net</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ statsAnnuelles.moyenneBrut | currency:'EUR':'symbol':'1.2-2' }}</div>
-          <div class="stat-label">Moyenne Brut</div>
+          <div class="stat-label">Moyenne brut</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ statsAnnuelles.moyenneNet | currency:'EUR':'symbol':'1.2-2' }}</div>
-          <div class="stat-label">Moyenne Net</div>
+          <div class="stat-label">Moyenne net</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ statsAnnuelles.nombreBulletins }}</div>
@@ -94,7 +92,7 @@
           <!-- Colonne Salaire Brut -->
           <ng-container matColumnDef="salaireBrut">
             <th mat-header-cell *matHeaderCellDef mat-sort-header="salaireBrut">
-              Salaire Brut
+              Salaire brut
             </th>
             <td mat-cell *matCellDef="let bulletin">
               <span class="amount">{{ bulletin.salaireBrut | currency:'EUR':'symbol':'1.2-2' }}</span>
@@ -104,7 +102,7 @@
           <!-- Colonne Salaire Net -->
           <ng-container matColumnDef="salaireNet">
             <th mat-header-cell *matHeaderCellDef mat-sort-header="salaireNet">
-              Salaire Net
+              Salaire net
             </th>
             <td mat-cell *matCellDef="let bulletin">
               <span class="amount net">{{ bulletin.salaireNet | currency:'EUR':'symbol':'1.2-2' }}</span>
@@ -117,7 +115,7 @@
               Statut
             </th>
             <td mat-cell *matCellDef="let bulletin">
-              <mat-chip [color]="getStatutColor(bulletin.statut)">
+              <mat-chip [class]="'statut-' + bulletin.statut">
                 {{ getStatutLabel(bulletin.statut) }}
               </mat-chip>
             </td>

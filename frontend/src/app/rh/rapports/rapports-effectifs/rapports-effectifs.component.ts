@@ -497,7 +497,7 @@ export class RapportsEffectifsComponent implements OnInit, AfterViewInit, OnDest
         label: 'Effectifs',
         data: [45, 48, 52, 49, 53, 55],
         borderColor: 'rgb(75, 192, 192)',
-        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+        backgroundColor: 'rgba(14, 90, 112, 0.2)',
         tension: 0.1
       }]
     };
@@ -514,9 +514,9 @@ export class RapportsEffectifsComponent implements OnInit, AfterViewInit, OnDest
       datasets: [{
         data: Object.values(departmentCounts),
         backgroundColor: [
-          '#FF6384',
-          '#36A2EB',
-          '#FFCE56',
+          '#B3341F',
+          '#0E5A70',
+          '#F7CB45',
           '#4BC0C0'
         ]
       }]
@@ -534,7 +534,7 @@ export class RapportsEffectifsComponent implements OnInit, AfterViewInit, OnDest
       datasets: [{
         label: 'Nombre d\'employés',
         data: Object.values(contractCounts),
-        backgroundColor: '#36A2EB'
+        backgroundColor: '#0E5A70'
       }]
     };
   }
@@ -561,7 +561,7 @@ export class RapportsEffectifsComponent implements OnInit, AfterViewInit, OnDest
       datasets: [{
         label: 'Nombre d\'employés',
         data: Object.values(ageRanges),
-        backgroundColor: '#FFCE56'
+        backgroundColor: '#F7CB45'
       }]
     };
   }

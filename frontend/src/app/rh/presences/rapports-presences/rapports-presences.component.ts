@@ -228,22 +228,22 @@ export class RapportsPresencesComponent implements OnInit {
           {
             label: 'Présents',
             data: data.map(d => d.presents),
-            borderColor: '#4caf50',
-            backgroundColor: 'rgba(76, 175, 80, 0.1)',
+            borderColor: '#2E8B57',
+            backgroundColor: 'rgba(46, 139, 87, 0.1)',
             tension: 0.4
           },
           {
             label: 'Absents',
             data: data.map(d => d.absents),
-            borderColor: '#f44336',
-            backgroundColor: 'rgba(244, 67, 54, 0.1)',
+            borderColor: '#B3341F',
+            backgroundColor: 'rgba(179, 52, 31, 0.1)',
             tension: 0.4
           },
           {
             label: 'En retard',
             data: data.map(d => d.retards),
-            borderColor: '#ff9800',
-            backgroundColor: 'rgba(255, 152, 0, 0.1)',
+            borderColor: '#C98A00',
+            backgroundColor: 'rgba(201, 138, 0, 0.1)',
             tension: 0.4
           }
         ]
@@ -293,7 +293,7 @@ export class RapportsPresencesComponent implements OnInit {
             data.find(d => d.status === 'conge')?.count || 0,
             data.find(d => d.status === 'retard')?.count || 0
           ],
-          backgroundColor: ['#4caf50', '#f44336', '#2196f3', '#ff9800']
+          backgroundColor: ['#2E8B57', '#B3341F', '#0E5A70', '#C98A00']
         }]
       },
       options: {
@@ -329,8 +329,8 @@ export class RapportsPresencesComponent implements OnInit {
         datasets: [{
           label: 'Nombre de retards',
           data: data.map(d => d.retards),
-          backgroundColor: '#ff9800',
-          borderColor: '#f57c00',
+          backgroundColor: '#C98A00',
+          borderColor: '#C98A00',
           borderWidth: 1
         }]
       },

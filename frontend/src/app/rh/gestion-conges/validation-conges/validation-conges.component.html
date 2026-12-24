@@ -1,7 +1,7 @@
 <div class="validation-conges">
   <!-- Header Section -->
   <div class="header">
-    <h1>Gestion des Congés</h1>
+    <h1>Gestion des congés</h1>
     <div class="stats">
       <mat-chip color="primary" selected>
         {{ stats.total }} congé(s) au total
@@ -97,7 +97,7 @@
               <p class="poste">{{ demande.employe?.poste || 'Poste non spécifié' }}</p>
             </div>
           </div>
-          <div class="type-badge" [style.background-color]="getTypeColor(demande.type_conge)">
+          <div class="type-badge">
             {{ getTypeLabel(demande.type_conge) }}
           </div>
         </mat-card-header>

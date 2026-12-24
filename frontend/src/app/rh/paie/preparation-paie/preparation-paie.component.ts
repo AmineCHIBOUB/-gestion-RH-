@@ -64,8 +64,9 @@ interface PreparationPaieExtended extends PreparationPaie {
   styleUrls: ['./preparation-paie.component.css']
 })
 export class PreparationPaieComponent implements OnInit {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  // Rebranchés à chaque fois que le tableau est recréé
+  @ViewChild(MatPaginator) set paginator(paginator: MatPaginator) { this.dataSource.paginator = paginator; }
+  @ViewChild(MatSort) set sort(sort: MatSort) { this.dataSource.sort = sort; }
 
   // Suppression de la déclaration dupliquée de dataSource
   dataSource = new MatTableDataSource<PreparationPaieExtended>([]);

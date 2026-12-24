@@ -1,7 +1,7 @@
 <div class="temps-list-container">
   <!-- En-tête du composant en premier -->
   <div class="header">
-    <h2>Mes Feuilles de Temps</h2>
+    <h2>Mes feuilles de temps</h2>
     <div class="header-actions">
       <button mat-raised-button color="primary" (click)="createNewFeuille()">
         <mat-icon>add</mat-icon>
@@ -98,7 +98,7 @@
 
           <!-- Colonne Total Heures -->
           <ng-container matColumnDef="totalHeures">
-            <th mat-header-cell *matHeaderCellDef>Total Heures</th>
+            <th mat-header-cell *matHeaderCellDef>Total heures</th>
             <td mat-cell *matCellDef="let feuille">{{ feuille.totalHeures }}h</td>
           </ng-container>
 
@@ -106,7 +106,7 @@
           <ng-container matColumnDef="statut">
             <th mat-header-cell *matHeaderCellDef>Statut</th>
             <td mat-cell *matCellDef="let feuille">
-              <mat-chip [color]="getStatutColor(feuille.statut)" selected>
+              <mat-chip [class]="'statut-' + feuille.statut" selected>
                 {{ getStatutLabel(feuille.statut) }}
               </mat-chip>
             </td>

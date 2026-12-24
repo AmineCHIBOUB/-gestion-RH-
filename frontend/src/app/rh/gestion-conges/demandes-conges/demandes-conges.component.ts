@@ -44,8 +44,9 @@ import { DemandeConge, DemandeCongeFilter, StatutConge } from '../../models/dema
   styleUrls: ['./demandes-conges.component.css']
 })
 export class DemandesCongesComponent implements OnInit, AfterViewInit {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  // Rebranchés à chaque fois que le tableau est recréé
+  @ViewChild(MatPaginator) set paginator(paginator: MatPaginator) { this.dataSource.paginator = paginator; }
+  @ViewChild(MatSort) set sort(sort: MatSort) { this.dataSource.sort = sort; }
 
   displayedColumns: string[] = ['employe', 'type', 'dateDebut', 'dateFin', 'duree', 'statut', 'actions'];
   dataSource = new MatTableDataSource<DemandeConge>();
@@ -89,8 +90,6 @@ export class DemandesCongesComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
   }
 
   chargerDemandes(): void {

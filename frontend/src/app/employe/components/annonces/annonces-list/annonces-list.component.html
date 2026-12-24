@@ -1,6 +1,6 @@
 <div class="annonces-container">
   <div class="header">
-    <h2>Annonces et Communications</h2>
+    <h2>Annonces et communications</h2>
     <button mat-raised-button 
             color="primary" 
             (click)="markAllAsRead()"
@@ -105,10 +105,10 @@
             <span class="title-text">{{ annonce.titre }}</span>
             <div class="badges">
               <mat-chip *ngIf="!annonce.lue" color="accent" selected class="unread-badge">
-                Non lu
+                non lu
               </mat-chip>
               <mat-chip *ngIf="isRecent(annonce.datePublication)" color="primary" selected class="recent-badge">
-                Nouveau
+                nouveau
               </mat-chip>
             </div>
           </div>

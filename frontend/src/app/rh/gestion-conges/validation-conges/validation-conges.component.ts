@@ -226,14 +226,14 @@ export class ValidationCongesComponent implements OnInit {
 
   getTypeColor(type: string): string {
     const colors: { [key: string]: string } = {
-      'conge_paye': '#4CAF50',
-      'rtt': '#2196F3',
-      'conge_maladie': '#FF9800',
-      'conge_maternite': '#E91E63',
-      'conge_paternite': '#9C27B0',
+      'conge_paye': '#2E8B57',
+      'rtt': '#0E5A70',
+      'conge_maladie': '#C98A00',
+      'conge_maternite': '#C46A5A',
+      'conge_paternite': '#7A5C99',
       'conge_sans_solde': '#607D8B'
     };
-    return colors[type] || '#757575';
+    return colors[type] || '#4F676F';
   }
 
   getTypeLabel(typeConge: string): string {
@@ -259,10 +259,10 @@ export class ValidationCongesComponent implements OnInit {
 
   getStatutColor(statut: string): string {
     const colors: { [key: string]: string } = {
-      'en_attente': '#FF9800',
-      'approuve': '#4CAF50',
-      'refuse': '#F44336'
+      'en_attente': '#C98A00',
+      'approuve': '#2E8B57',
+      'refuse': '#B3341F'
     };
-    return colors[statut] || '#757575';
+    return colors[statut] || '#4F676F';
   }
 }

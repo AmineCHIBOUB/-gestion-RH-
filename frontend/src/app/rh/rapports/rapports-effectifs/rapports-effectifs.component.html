@@ -1,7 +1,7 @@
 <div class="rapports-effectifs-container">
   <!-- Header -->
   <div class="header">
-    <h2><i class="fas fa-users"></i> Rapports des Effectifs</h2>
+    <h2>Rapports des effectifs</h2>
     <p>Analyse et suivi des effectifs de l'entreprise</p>
   </div>
 
@@ -9,81 +9,81 @@
   <div class="stats-grid">
     <div class="stat-card total">
       <div class="stat-icon">
-        <i class="fas fa-users"></i>
+        <span class="material-icons" aria-hidden="true">group</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalEmployees }}</h3>
-        <p>Total Employés</p>
+        <p>Total employés</p>
       </div>
     </div>
 
     <div class="stat-card active">
       <div class="stat-icon">
-        <i class="fas fa-user-check"></i>
+        <span class="material-icons" aria-hidden="true">how_to_reg</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.activeEmployees }}</h3>
-        <p>Employés Actifs</p>
+        <p>Employés actifs</p>
       </div>
     </div>
 
     <div class="stat-card inactive">
       <div class="stat-icon">
-        <i class="fas fa-user-times"></i>
+        <span class="material-icons" aria-hidden="true">person_off</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.inactiveEmployees }}</h3>
-        <p>Employés Inactifs</p>
+        <p>Employés inactifs</p>
       </div>
     </div>
 
     <div class="stat-card new">
       <div class="stat-icon">
-        <i class="fas fa-user-plus"></i>
+        <span class="material-icons" aria-hidden="true">person_add</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.newEmployees }}</h3>
-        <p>Nouveaux Employés</p>
+        <p>Nouveaux employés</p>
       </div>
     </div>
 
     <div class="stat-card departing">
       <div class="stat-icon">
-        <i class="fas fa-user-minus"></i>
+        <span class="material-icons" aria-hidden="true">person_remove</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.departingEmployees }}</h3>
-        <p>Employés Partants</p>
+        <p>Employés partants</p>
       </div>
     </div>
 
     <div class="stat-card turnover">
       <div class="stat-icon">
-        <i class="fas fa-exchange-alt"></i>
+        <span class="material-icons" aria-hidden="true">swap_horiz</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.turnoverRate }}%</h3>
-        <p>Taux de Rotation</p>
+        <p>Taux de rotation</p>
       </div>
     </div>
 
     <div class="stat-card seniority">
       <div class="stat-icon">
-        <i class="fas fa-calendar-alt"></i>
+        <span class="material-icons" aria-hidden="true">calendar_month</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.averageSeniority }}</h3>
-        <p>Ancienneté Moyenne</p>
+        <p>Ancienneté moyenne</p>
       </div>
     </div>
 
     <div class="stat-card contracts">
       <div class="stat-icon">
-        <i class="fas fa-file-contract"></i>
+        <span class="material-icons" aria-hidden="true">assignment</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.contractTypes }}</h3>
-        <p>Types de Contrats</p>
+        <p>Types de contrats</p>
       </div>
     </div>
   </div>
@@ -132,7 +132,7 @@
 
       <div class="filter-actions">
         <button class="btn btn-secondary" (click)="resetFilters()">
-          <i class="fas fa-undo"></i> Réinitialiser
+          <span class="material-icons" aria-hidden="true">restart_alt</span> Réinitialiser
         </button>
       </div>
     </div>
@@ -144,7 +144,7 @@
       <!-- Evolution Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-line"></i> Évolution des Effectifs</h3>
+          <h3><span class="material-icons" aria-hidden="true">show_chart</span> Évolution des effectifs</h3>
         </div>
         <div class="chart-container">
           <canvas #evolutionChart></canvas>
@@ -154,7 +154,7 @@
       <!-- Departments Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-pie"></i> Répartition par Département</h3>
+          <h3><span class="material-icons" aria-hidden="true">pie_chart</span> Répartition par département</h3>
         </div>
         <div class="chart-container">
           <canvas #departmentsChart></canvas>
@@ -164,7 +164,7 @@
       <!-- Contracts Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-bar"></i> Types de Contrats</h3>
+          <h3><span class="material-icons" aria-hidden="true">bar_chart</span> Types de contrats</h3>
         </div>
         <div class="chart-container">
           <canvas #contractsChart></canvas>
@@ -174,7 +174,7 @@
       <!-- Age Distribution Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-area"></i> Répartition par Âge</h3>
+          <h3><span class="material-icons" aria-hidden="true">area_chart</span> Répartition par âge</h3>
         </div>
         <div class="chart-container">
           <canvas #ageChart></canvas>
@@ -186,23 +186,23 @@
   <!-- Export Actions -->
   <div class="export-actions">
     <button class="btn btn-primary" (click)="exportToPDF()">
-      <i class="fas fa-file-pdf"></i> Exporter PDF
+      <span class="material-icons" aria-hidden="true">picture_as_pdf</span> Exporter PDF
     </button>
     <button class="btn btn-success" (click)="exportToExcel()">
-      <i class="fas fa-file-excel"></i> Exporter Excel
+      <span class="material-icons" aria-hidden="true">grid_on</span> Exporter Excel
     </button>
     <button class="btn btn-info" (click)="printReport()">
-      <i class="fas fa-print"></i> Imprimer
+      <span class="material-icons" aria-hidden="true">print</span> Imprimer
     </button>
   </div>
 
   <!-- Detailed Table -->
   <div class="table-section">
     <div class="table-header">
-      <h3><i class="fas fa-table"></i> Détails des Effectifs</h3>
+      <h3><span class="material-icons" aria-hidden="true">table_chart</span> Détails des effectifs</h3>
       <div class="table-actions">
         <div class="search-box">
-          <i class="fas fa-search"></i>
+          <span class="material-icons" aria-hidden="true">search</span>
           <input type="text" placeholder="Rechercher..." [(ngModel)]="searchTerm" (input)="filterData()">
         </div>
       </div>
@@ -214,43 +214,35 @@
           <tr>
             <th (click)="sortData('employee')" class="sortable">
               Employé
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'employee' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'employee' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'employee' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'employee' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('department')" class="sortable">
               Département
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'department' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'department' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'department' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'department' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('position')" class="sortable">
               Poste
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'position' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'position' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'position' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'position' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('contractType')" class="sortable">
-              Type Contrat
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'contractType' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'contractType' && sortDirection === 'desc'"></i>
+              Type contrat
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'contractType' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'contractType' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('startDate')" class="sortable">
-              Date d'Embauche
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'startDate' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'startDate' && sortDirection === 'desc'"></i>
+              Date d'embauche
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'startDate' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'startDate' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('seniority')" class="sortable">
               Ancienneté
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'seniority' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'seniority' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'seniority' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'seniority' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('age')" class="sortable">
               Âge
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'age' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'age' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'age' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'age' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('status')" class="sortable">
               Statut
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'status' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'status' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'status' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'status' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
           </tr>
         </thead>
@@ -294,7 +286,7 @@
       </div>
       <div class="pagination">
         <button class="btn btn-sm" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
-          <i class="fas fa-chevron-left"></i>
+          <span class="material-icons" aria-hidden="true">chevron_left</span>
         </button>
         <button *ngFor="let page of getPageNumbers()" 
                 class="btn btn-sm" 
@@ -303,7 +295,7 @@
           {{ page }}
         </button>
         <button class="btn btn-sm" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
-          <i class="fas fa-chevron-right"></i>
+          <span class="material-icons" aria-hidden="true">chevron_right</span>
         </button>
       </div>
     </div>

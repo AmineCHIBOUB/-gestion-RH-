@@ -1,36 +1,3 @@
-.profil-edit-container {
-  padding: 20px;
-  max-width: 1000px;
-  margin: 0 auto;
-  background-color: #f5f5f5;
-  min-height: 100vh;
-}
-
-/* En-tête */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  background: white;
-  padding: 20px 24px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.header h1 {
-  margin: 0;
-  color: #333;
-  font-weight: 500;
-  font-size: 28px;
-}
-
-.actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
 .cancel-button {
   min-width: 100px;
   height: 40px;
@@ -40,212 +7,33 @@
   min-width: 140px;
   height: 40px;
 }
-
-.save-button mat-icon {
-  margin-right: 8px;
-}
-
-/* États de chargement et d'erreur */
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 20px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.loading-container p {
-  margin-top: 16px;
-  color: #666;
-  font-size: 16px;
-}
-
-.error-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  border-left: 4px solid #f44336;
-}
-
-.error-container mat-icon {
-  font-size: 48px;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
-}
-
-.error-container p {
-  margin: 0 0 20px 0;
-  color: #666;
-  font-size: 16px;
-  text-align: center;
-}
-
-.error-container button {
-  min-width: 120px;
-}
-
-/* Grille de formulaire */
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
-  margin-top: 16px;
-}
-
-.form-grid .full-width {
-  grid-column: 1 / -1;
-}
-
-/* Messages d'erreur */
 mat-error {
-  font-size: 12px;
   margin-top: 4px;
 }
-
-/* Responsive Design */
 @media (max-width: 768px) {
-  .profil-edit-container {
-    padding: 10px;
-  }
-  
-  .header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    padding: 16px;
-  }
-  
-  .header h1 {
-    text-align: center;
-    font-size: 24px;
-  }
-  
-  .actions {
-    justify-content: center;
-    width: 100%;
-  }
-  
+
   .cancel-button,
   .save-button {
     flex: 1;
     max-width: 150px;
   }
-  
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
 }
 
 @media (max-width: 480px) {
-  .header {
-    padding: 12px;
-  }
-  
-  .header h1 {
-    font-size: 20px;
-  }
-  
-  .actions {
-    flex-direction: column;
-    gap: 8px;
-  }
-  
+
   .cancel-button,
   .save-button {
     width: 100%;
     max-width: none;
   }
 }
-
-/* Focus states */
-
-.cancel-button:focus,
-.save-button:focus {
-  outline: 2px solid #2196f3;
-  outline-offset: 2px;
-}
-
-/* Styles d'impression */
-@media print {
-  .profil-edit-container {
-    background: white;
-    padding: 0;
-  }
-  
-  .header {
-    border-bottom: 2px solid #333;
-    box-shadow: none;
-  }
-  
-  .actions {
-    display: none;
-  }
-}
-
-/* Amélioration des composants Material */
-:host ::ng-deep .mat-card {
-  border-radius: 8px;
-}
-
-:host ::ng-deep .mat-card-header-text {
-  margin: 0;
-}
-
-:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
-  border-radius: 8px;
-}
-
-:host ::ng-deep .mat-button .mat-icon,
-:host ::ng-deep .mat-raised-button .mat-icon {
-  margin-right: 8px;
-}
-
-/* Hover effect pour les boutons */
-.save-button:hover:not([disabled]) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-}
-
-.cancel-button:hover:not([disabled]) {
-  background-color: #f5f5f5;
-}
-
-.error-container button:hover {
-  transform: translateY(-1px);
-}
-
-/* État désactivé pour les boutons */
 .save-button[disabled] {
-  opacity: 0.6;
   cursor: not-allowed;
 }
 
 .cancel-button[disabled] {
-  opacity: 0.6;
   cursor: not-allowed;
 }
-
-/* Styles pour les champs de texte */
 textarea {
   resize: vertical;
-  min-height: 80px;
-}
-
-/* Validation visuelle */
-.profil-form mat-form-field.ng-invalid.ng-touched {
-  border-left: 3px solid #f44336;
-}
-
-.profil-form mat-form-field.ng-valid.ng-touched {
-  border-left: 3px solid #4caf50;
 }

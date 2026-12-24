@@ -82,6 +82,9 @@ export class DataImportComponent implements OnInit {
       format: ['', Validators.required], // Propriété manquante
       skipFirstRow: [true],
       validateData: [true],
+      hasHeaders: [true],
+      skipDuplicates: [true],
+      errorHandling: ['skip'],
       updateExisting: [false],
       createMissing: [true],
       batchSize: [100, [Validators.min(1), Validators.max(1000)]]

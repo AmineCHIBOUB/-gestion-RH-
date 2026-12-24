@@ -111,13 +111,13 @@ export class CalendrierCongesComponent implements OnInit {
   getEventColor(statut: StatutConge): any {
     switch (statut) {
       case 'approuve':
-        return { primary: '#28a745', secondary: '#d4edda' };
+        return { primary: '#2E8B57', secondary: '#d4edda' };
       case 'en_attente':
-        return { primary: '#ffc107', secondary: '#fff3cd' };
+        return { primary: '#F7CB45', secondary: '#fff3cd' };
       case 'refuse':
-        return { primary: '#dc3545', secondary: '#f8d7da' };
+        return { primary: '#B3341F', secondary: '#f8d7da' };
       default:
-        return { primary: '#6c757d', secondary: '#e2e3e5' };
+        return { primary: '#4F676F', secondary: '#e2e3e5' };
     }
   }
   

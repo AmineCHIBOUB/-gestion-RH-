@@ -70,12 +70,15 @@ class UserSeeder extends Seeder
             ['name' => 'Département de démonstration', 'statut' => 'actif']
         );
 
+        $noms = [['Camille', 'Roussel'], ['Yanis', 'Benali'], ['Inès', 'Carvalho'], ['Hugo', 'Marchand'], ['Awa', 'Diop'], ['Louise', 'Perrin']];
+
         foreach (User::where('role', 'employe')->where('email', 'like', '%@employe.com')->orderBy('id')->get() as $i => $user) {
             $numero = $i + 1;
+            [$prenom, $nom] = $noms[$i % count($noms)];
             Employe::firstOrCreate(['email' => $user->email], [
                 'user_id' => $user->id,
-                'nom' => "Démo $numero",
-                'prenom' => 'Employé',
+                'nom' => $nom,
+                'prenom' => $prenom,
                 'department_id' => $departement->id,
                 'salaire' => 2000 + 100 * $numero,
                 'date_embauche' => '2024-01-15',

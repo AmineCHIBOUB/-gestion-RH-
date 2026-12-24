@@ -409,15 +409,15 @@ export class SuiviCandidatsComponent implements OnInit {
   }
   
   getStatutColor(statut: string | undefined): string {
-    if (!statut) return '#9e9e9e';
+    if (!statut) return '#7F959D';
     const colors: { [key: string]: string } = {
-      'nouveau': '#2196f3',
-      'en_cours': '#ff9800',
-      'entretien': '#9c27b0',
-      'accepte': '#4caf50',
-      'rejete': '#f44336'
+      'nouveau': '#0E5A70',
+      'en_cours': '#C98A00',
+      'entretien': '#7A5C99',
+      'accepte': '#2E8B57',
+      'rejete': '#B3341F'
     };
-    return colors[statut] || '#9e9e9e';
+    return colors[statut] || '#7F959D';
   }
   
   getStatutIcon(statut: string | undefined): string {

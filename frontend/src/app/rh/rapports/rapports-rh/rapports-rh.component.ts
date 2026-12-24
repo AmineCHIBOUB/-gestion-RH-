@@ -234,8 +234,8 @@ export class RapportsRhComponent implements OnInit, OnDestroy {
             datasets: [{
               label: 'Effectifs',
               data: this.rapportData.effectifs || [120, 125, 130, 128, 135, 140, 138, 142, 145, 148, 150, 152],
-              borderColor: '#007bff',
-              backgroundColor: 'rgba(0, 123, 255, 0.1)',
+              borderColor: '#0E5A70',
+              backgroundColor: 'rgba(14, 90, 112, 0.1)',
               tension: 0.4
             }]
           },
@@ -271,11 +271,11 @@ export class RapportsRhComponent implements OnInit, OnDestroy {
               label: 'Nombre d\'employés',
               data: this.rapportData.repartitionAge || [25, 45, 35, 30, 15],
               backgroundColor: [
-                '#007bff',
-                '#28a745',
-                '#ffc107',
-                '#dc3545',
-                '#6c757d'
+                '#0E5A70',
+                '#2E8B57',
+                '#F7CB45',
+                '#B3341F',
+                '#4F676F'
               ]
             }]
           },
@@ -310,11 +310,11 @@ export class RapportsRhComponent implements OnInit, OnDestroy {
             datasets: [{
               data: this.rapportData.departements?.map((d: any) => d.effectif) || [40, 25, 15, 20, 35],
               backgroundColor: [
-                '#007bff',
-                '#28a745',
-                '#ffc107',
-                '#dc3545',
-                '#6c757d'
+                '#0E5A70',
+                '#2E8B57',
+                '#F7CB45',
+                '#B3341F',
+                '#4F676F'
               ]
             }]
           },
@@ -347,8 +347,8 @@ export class RapportsRhComponent implements OnInit, OnDestroy {
             datasets: [{
               label: 'Taux de turnover (%)',
               data: this.rapportData.turnover || [2.5, 3.1, 2.8, 3.5, 4.2, 3.8, 4.1, 3.6, 3.2, 2.9, 3.4, 3.7],
-              borderColor: '#dc3545',
-              backgroundColor: 'rgba(220, 53, 69, 0.1)',
+              borderColor: '#B3341F',
+              backgroundColor: 'rgba(179, 52, 31, 0.1)',
               tension: 0.4
             }]
           },

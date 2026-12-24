@@ -1,7 +1,7 @@
 <div class="rapports-conges-container">
   <!-- Header -->
   <div class="header">
-    <h2><mat-icon>event_available</mat-icon> Rapports de Congés</h2>
+    <h2>Rapports de congés</h2>
     <p class="subtitle">Analyse et suivi des congés des employés</p>
   </div>
 
@@ -13,7 +13,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalConges }}</h3>
-        <p>Total Congés</p>
+        <p>Total congés</p>
       </div>
     </div>
     <div class="stat-card approved">
@@ -22,7 +22,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.congesApprouves }}</h3>
-        <p>Congés Approuvés</p>
+        <p>Congés approuvés</p>
       </div>
     </div>
     <div class="stat-card pending">
@@ -31,7 +31,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.congesEnAttente }}</h3>
-        <p>En Attente</p>
+        <p>En attente</p>
       </div>
     </div>
     <div class="stat-card rejected">
@@ -40,7 +40,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.congesRejetes }}</h3>
-        <p>Congés Rejetés</p>
+        <p>Congés rejetés</p>
       </div>
     </div>
     <div class="stat-card days">
@@ -49,7 +49,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalJoursConges }}</h3>
-        <p>Total Jours</p>
+        <p>Total jours</p>
       </div>
     </div>
     <div class="stat-card average">
@@ -58,7 +58,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.moyenneCongesParEmploye }}</h3>
-        <p>Moyenne par Employé</p>
+        <p>Moyenne par employé</p>
       </div>
     </div>
     <div class="stat-card utilization">
@@ -67,7 +67,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.tauxUtilisationConges }}%</h3>
-        <p>Taux d'Utilisation</p>
+        <p>Taux d'utilisation</p>
       </div>
     </div>
   </div>
@@ -76,11 +76,11 @@
   <div class="filters-section">
     <div class="filters-grid">
       <div class="filter-group">
-        <label for="startDate">Date de Début</label>
+        <label for="startDate">Date de début</label>
         <input type="date" id="startDate" [(ngModel)]="filters.startDate" (change)="onFilterChange()">
       </div>
       <div class="filter-group">
-        <label for="endDate">Date de Fin</label>
+        <label for="endDate">Date de fin</label>
         <input type="date" id="endDate" [(ngModel)]="filters.endDate" (change)="onFilterChange()">
       </div>
       <div class="filter-group">
@@ -98,13 +98,13 @@
         </select>
       </div>
       <div class="filter-group">
-        <label for="type">Type de Congé</label>
+        <label for="type">Type de congé</label>
         <select id="type" [(ngModel)]="filters.type" (change)="onFilterChange()">
           <option value="">Tous les types</option>
-          <option value="conge_paye">Congé Payé</option>
-          <option value="conge_maladie">Congé Maladie</option>
-          <option value="conge_maternite">Congé Maternité</option>
-          <option value="conge_formation">Congé Formation</option>
+          <option value="conge_paye">Congé payé</option>
+          <option value="conge_maladie">Congé maladie</option>
+          <option value="conge_maternite">Congé maternité</option>
+          <option value="conge_formation">Congé formation</option>
           <option value="rtt">RTT</option>
         </select>
       </div>
@@ -113,7 +113,7 @@
         <select id="status" [(ngModel)]="filters.status" (change)="onFilterChange()">
           <option value="">Tous les statuts</option>
           <option value="approuve">Approuvé</option>
-          <option value="en_attente">En Attente</option>
+          <option value="en_attente">En attente</option>
           <option value="rejete">Rejeté</option>
         </select>
       </div>
@@ -131,7 +131,7 @@
       <!-- Evolution Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><mat-icon>trending_up</mat-icon> Évolution des Congés</h3>
+          <h3><mat-icon>trending_up</mat-icon> Évolution des congés</h3>
         </div>
         <div class="chart-content">
           <canvas #evolutionChart></canvas>
@@ -141,7 +141,7 @@
       <!-- Types Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><mat-icon>pie_chart</mat-icon> Répartition par Type</h3>
+          <h3><mat-icon>pie_chart</mat-icon> Répartition par type</h3>
         </div>
         <div class="chart-content">
           <canvas #typesChart></canvas>
@@ -151,7 +151,7 @@
       <!-- Departments Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-bar-chart"></i> Congés par Département</h3>
+          <h3><span class="material-icons" aria-hidden="true">bar_chart</span> Congés par département</h3>
         </div>
         <div class="chart-content">
           <canvas #departmentsChart></canvas>
@@ -161,7 +161,7 @@
       <!-- Utilization Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-area"></i> Utilisation des Congés</h3>
+          <h3><span class="material-icons" aria-hidden="true">area_chart</span> Utilisation des congés</h3>
         </div>
         <div class="chart-content">
           <canvas #utilizationChart></canvas>
@@ -174,13 +174,13 @@
   <div class="export-section">
     <div class="export-actions">
       <button type="button" class="btn btn-primary" (click)="exportToPDF()">
-        <i class="fas fa-file-pdf"></i> Exporter PDF
+        <span class="material-icons" aria-hidden="true">picture_as_pdf</span> Exporter PDF
       </button>
       <button type="button" class="btn btn-success" (click)="exportToExcel()">
-        <i class="fas fa-file-excel"></i> Exporter Excel
+        <span class="material-icons" aria-hidden="true">grid_on</span> Exporter Excel
       </button>
       <button type="button" class="btn btn-info" (click)="printReport()">
-        <i class="fas fa-print"></i> Imprimer
+        <span class="material-icons" aria-hidden="true">print</span> Imprimer
       </button>
     </div>
   </div>
@@ -188,10 +188,10 @@
   <!-- Detailed Table -->
   <div class="table-section">
     <div class="table-header">
-      <h3><i class="fas fa-table"></i> Détail des Congés</h3>
+      <h3><span class="material-icons" aria-hidden="true">table_chart</span> Détail des congés</h3>
       <div class="table-actions">
         <div class="search-box">
-          <i class="fas fa-search"></i>
+          <span class="material-icons" aria-hidden="true">search</span>
           <input type="text" placeholder="Rechercher..." [(ngModel)]="searchTerm" (input)="onSearch()">
         </div>
       </div>
@@ -203,40 +203,33 @@
           <tr>
             <th (click)="sort('employee')" [class.sorted]="sortField === 'employee'">
               Employé
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'employee' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'employee' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'employee' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'employee' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('department')" [class.sorted]="sortField === 'department'">
               Département
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'department' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'department' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'department' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'department' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('type')" [class.sorted]="sortField === 'type'">
               Type
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'type' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'type' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'type' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'type' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('startDate')" [class.sorted]="sortField === 'startDate'">
-              Date Début
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'startDate' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'startDate' && sortDirection === 'desc'"></i>
+              Date début
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'startDate' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'startDate' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('endDate')" [class.sorted]="sortField === 'endDate'">
-              Date Fin
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'endDate' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'endDate' && sortDirection === 'desc'"></i>
+              Date fin
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'endDate' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'endDate' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('duration')" [class.sorted]="sortField === 'duration'">
               Durée (jours)
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'duration' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'duration' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'duration' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'duration' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('status')" [class.sorted]="sortField === 'status'">
               Statut
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'status' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'status' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'status' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'status' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
-            <th>Date Demande</th>
+            <th>Date demande</th>
             <th>Approuvé par</th>
             <th>Commentaire</th>
           </tr>
@@ -260,10 +253,6 @@
             <td>{{ conge.duration }}</td>
             <td>
               <span class="status-badge" [class]="'status-' + conge.status">
-                <i class="fas" 
-                   [class.fa-check]="conge.status === 'approuve'" 
-                   [class.fa-clock]="conge.status === 'en_attente'"
-                   [class.fa-times]="conge.status === 'rejete'"></i>
                 {{ getStatusLabel(conge.status) }}
               </span>
             </td>
@@ -282,7 +271,7 @@
       </div>
       <div class="pagination">
         <button [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
-          <i class="fas fa-chevron-left"></i>
+          <span class="material-icons" aria-hidden="true">chevron_left</span>
         </button>
         <button *ngFor="let page of getPageNumbers()" 
                 [class.active]="page === currentPage" 
@@ -290,7 +279,7 @@
           {{ page }}
         </button>
         <button [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
-          <i class="fas fa-chevron-right"></i>
+          <span class="material-icons" aria-hidden="true">chevron_right</span>
         </button>
       </div>
     </div>
@@ -298,7 +287,7 @@
 
   <!-- Loading Spinner -->
   <div class="loading-spinner" *ngIf="loading">
-    <i class="fas fa-spinner fa-spin"></i>
+    <span class="material-icons" aria-hidden="true">hourglass_empty</span>
     <p>Chargement des données...</p>
   </div>
 </div>

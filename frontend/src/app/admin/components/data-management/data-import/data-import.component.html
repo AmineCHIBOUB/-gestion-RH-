@@ -1,7 +1,7 @@
 <div class="data-import-container">
   <!-- En-tête avec gradient coloré -->
   <div class="header">
-    <h2>Import de Données</h2>
+    <h2>Import de données</h2>
     <div class="header-actions">
       <button mat-raised-button (click)="resetImport()" [disabled]="importing">
         <mat-icon>refresh</mat-icon>
@@ -12,7 +12,7 @@
 
   <mat-card class="import-card">
     <mat-card-header>
-      <mat-card-title>Configuration de l'Import</mat-card-title>
+      <mat-card-title>Configuration de l'import</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <form [formGroup]="importForm" (ngSubmit)="startImport()">
@@ -68,7 +68,7 @@
         <mat-divider></mat-divider>
 
         <div class="options-section">
-          <h3>Options d'Import</h3>
+          <h3>Options d'import</h3>
           
           <div class="form-row">
             <mat-checkbox formControlName="hasHeaders">Le fichier contient des en-têtes</mat-checkbox>
@@ -116,7 +116,7 @@
   <!-- Progress Section -->
   <mat-card *ngIf="importing || importResult" class="progress-card">
     <mat-card-header>
-      <mat-card-title>Progression de l'Import</mat-card-title>
+      <mat-card-title>Progression de l'import</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <div *ngIf="importing" class="progress-section">

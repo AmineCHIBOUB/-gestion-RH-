@@ -1,7 +1,7 @@
 <div class="suivi-presences-container">
   <mat-card>
     <mat-card-header>
-      <mat-card-title>Suivi des Présences</mat-card-title>
+      <mat-card-title>Suivi des présences</mat-card-title>
       <mat-card-subtitle>Gestion et suivi des présences des employés</mat-card-subtitle>
     </mat-card-header>
     
@@ -190,7 +190,7 @@
       </div>
       
       <!-- Aucun résultat -->
-      <div *ngIf="!loading && filteredPresences.length === 0" class="no-data">
+      <div *ngIf="!loading && !filteredPresences?.length" class="no-data">
         <mat-icon>schedule</mat-icon>
         <h3>Aucune présence trouvée</h3>
         <p>Aucune présence ne correspond aux critères de recherche.</p>

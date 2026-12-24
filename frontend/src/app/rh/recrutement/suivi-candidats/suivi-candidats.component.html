@@ -2,16 +2,14 @@
   <!-- En-tête -->
   <div class="header">
     <div class="title-section">
-      <h1>
-        <mat-icon>people</mat-icon>
-        Suivi des Candidats
+      <h1>Suivi des candidats
       </h1>
       <p class="subtitle">Gérez et suivez vos candidats tout au long du processus de recrutement</p>
     </div>
     <div class="actions">
       <button mat-raised-button color="primary" (click)="openForm()">
         <mat-icon>add</mat-icon>
-        Nouveau Candidat
+        Nouveau candidat
       </button>
       <button mat-stroked-button (click)="exportData()">
         <mat-icon>download</mat-icon>
@@ -30,7 +28,7 @@
           </div>
           <div class="stat-info">
             <h3>{{ stats.total }}</h3>
-            <p>Total Candidats</p>
+            <p>Total candidats</p>
           </div>
         </div>
       </mat-card-content>
@@ -58,7 +56,7 @@
           </div>
           <div class="stat-info">
             <h3>{{ stats.enCours }}</h3>
-            <p>En Cours</p>
+            <p>En cours</p>
           </div>
         </div>
       </mat-card-content>
@@ -114,7 +112,7 @@
           </div>
           <div class="stat-info">
             <h3>{{ stats.tauxConversion }}%</h3>
-            <p>Taux de Conversion</p>
+            <p>Taux de conversion</p>
           </div>
         </div>
       </mat-card-content>
@@ -128,7 +126,7 @@
           </div>
           <div class="stat-info">
             <h3>{{ stats.tempsTraitementMoyen }}j</h3>
-            <p>Temps Moyen</p>
+            <p>Temps moyen</p>
           </div>
         </div>
       </mat-card-content>
@@ -217,7 +215,7 @@
     <mat-card-header>
       <mat-card-title>
         <mat-icon>list</mat-icon>
-        Liste des Candidats ({{ totalItems }})
+        Liste des candidats ({{ totalItems }})
       </mat-card-title>
     </mat-card-header>
     <mat-card-content>
@@ -258,7 +256,7 @@
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Statut</th>
             <td mat-cell *matCellDef="let candidat">
               <mat-chip-set>
-                <mat-chip [style.background-color]="getStatutColor(candidat.statut)">
+                <mat-chip [class]="'statut-' + candidat.statut">
                   <mat-chip-avatar>
                     <mat-icon>{{ getStatutIcon(candidat.statut) }}</mat-icon>
                   </mat-chip-avatar>
@@ -277,7 +275,7 @@
 
           <!-- Colonne Date de postulation -->
           <ng-container matColumnDef="datePostulation">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Postulation</th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date postulation</th>
             <td mat-cell *matCellDef="let candidat">
               {{ candidat.datePostulation | date:'dd/MM/yyyy' }}
             </td>

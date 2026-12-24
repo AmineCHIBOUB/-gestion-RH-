@@ -1,3 +1,4 @@
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -26,6 +27,7 @@ import { ImportResult, ImportError } from '../../models/presence.model';
   standalone: true,
   imports: [
     CommonModule,
+    MatCheckboxModule,
     FormsModule,
     ReactiveFormsModule,
     MatCardModule,

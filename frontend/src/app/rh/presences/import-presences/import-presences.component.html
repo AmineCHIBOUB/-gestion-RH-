@@ -1,15 +1,15 @@
 <div class="import-presences-container">
   <!-- En-tête -->
   <div class="header">
-    <h2>Import de Présences</h2>
+    <h2>Import de présences</h2>
     <div class="header-actions">
       <button mat-button (click)="downloadTemplate()">
         <mat-icon>download</mat-icon>
-        Télécharger Template
+        Télécharger template
       </button>
       <button mat-button (click)="resetImport()" *ngIf="importResult">
         <mat-icon>refresh</mat-icon>
-        Nouvel Import
+        Nouvel import
       </button>
     </div>
   </div>
@@ -17,7 +17,7 @@
   <!-- Configuration d'import -->
   <mat-card class="config-card" *ngIf="!importResult">
     <mat-card-header>
-      <mat-card-title>Configuration d'Import</mat-card-title>
+      <mat-card-title>Configuration d'import</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <form [formGroup]="importForm">
@@ -90,7 +90,7 @@
   <!-- Upload de fichier -->
   <mat-card class="upload-card" *ngIf="!importResult && importForm.get('type')?.value !== 'pointeuse'">
     <mat-card-header>
-      <mat-card-title>Sélection du Fichier</mat-card-title>
+      <mat-card-title>Sélection du fichier</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <div class="upload-zone" [class.has-file]="selectedFile">
@@ -114,7 +114,7 @@
   <!-- Prévisualisation -->
   <mat-card class="preview-card" *ngIf="showPreview && !importResult">
     <mat-card-header>
-      <mat-card-title>Prévisualisation et Mapping des Colonnes</mat-card-title>
+      <mat-card-title>Prévisualisation et mapping des colonnes</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <!-- Mapping des colonnes -->
@@ -153,7 +153,7 @@
       <div class="preview-actions">
         <button mat-raised-button color="primary" (click)="importData()" [disabled]="isLoading">
           <mat-icon>upload</mat-icon>
-          Lancer l'Import
+          Lancer l'import
         </button>
         <button mat-button (click)="showPreview = false">
           Modifier la configuration
@@ -165,7 +165,7 @@
   <!-- Import pointeuse -->
   <mat-card class="pointeuse-card" *ngIf="!importResult && importForm.get('type')?.value === 'pointeuse'">
     <mat-card-header>
-      <mat-card-title>Import depuis la Pointeuse</mat-card-title>
+      <mat-card-title>Import depuis la pointeuse</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <div class="pointeuse-info">
@@ -174,7 +174,7 @@
       </div>
       <button mat-raised-button color="primary" (click)="importFromPointeuse()" [disabled]="isLoading || !importForm.get('periode')?.value">
         <mat-icon>sync</mat-icon>
-        Importer depuis la Pointeuse
+        Importer depuis la pointeuse
       </button>
     </mat-card-content>
   </mat-card>
@@ -186,7 +186,7 @@
         <mat-icon [color]="importResult.success ? 'primary' : 'warn'">
           {{ importResult.success ? 'check_circle' : 'warning' }}
         </mat-icon>
-        Résultats de l'Import
+        Résultats de l'import
       </mat-card-title>
     </mat-card-header>
     <mat-card-content>

@@ -305,7 +305,7 @@ export class RapportsPaieComponent implements OnInit, OnDestroy, AfterViewInit {
               label: 'Masse salariale (€)',
               data: data,
               borderColor: 'rgb(75, 192, 192)',
-              backgroundColor: 'rgba(75, 192, 192, 0.2)',
+              backgroundColor: 'rgba(14, 90, 112, 0.2)',
               tension: 0.1
             }]
           },
@@ -347,7 +347,7 @@ export class RapportsPaieComponent implements OnInit, OnDestroy, AfterViewInit {
         // Données mock pour les départements
         const labels = ['IT', 'Marketing', 'RH', 'Finance'];
         const data = [35, 25, 20, 20];
-        const colors = ['#007bff', '#28a745', '#ffc107', '#dc3545'];
+        const colors = ['#0E5A70', '#2E8B57', '#F7CB45', '#B3341F'];
         
         this.departementsChart = new Chart(ctx, {
           type: 'pie' as ChartType,
@@ -386,7 +386,7 @@ export class RapportsPaieComponent implements OnInit, OnDestroy, AfterViewInit {
         // Données mock pour les catégories
         const labels = ['Salaire de base', 'Primes', 'Heures sup.', 'Avantages'];
         const data = [65, 20, 10, 5];
-        const colors = ['#007bff', '#28a745', '#ffc107', '#17a2b8'];
+        const colors = ['#0E5A70', '#2E8B57', '#F7CB45', '#17a2b8'];
         
         this.categoriesChart = new Chart(ctx, {
           type: 'doughnut' as ChartType,
@@ -425,7 +425,7 @@ export class RapportsPaieComponent implements OnInit, OnDestroy, AfterViewInit {
         // Données mock pour les charges
         const labels = ['Charges patronales', 'Charges salariales'];
         const data = [22, 23]; // Pourcentages
-        const colors = ['#dc3545', '#fd7e14'];
+        const colors = ['#B3341F', '#C98A00'];
         
         this.chargesChart = new Chart(ctx, {
           type: 'bar' as ChartType,

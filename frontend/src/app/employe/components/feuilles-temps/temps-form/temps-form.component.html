@@ -46,11 +46,10 @@
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>Année</mat-label>
-            <mat-input type="number" 
+            <input matInput type="number" 
                        formControlName="annee"
                        [disabled]="isEditMode"
                        (change)="onPeriodChange()">
-            </mat-input>
           </mat-form-field>
           <div class="total-hours">
             <span class="label">Total heures :</span>

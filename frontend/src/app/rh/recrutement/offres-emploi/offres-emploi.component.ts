@@ -160,6 +160,9 @@ export class OffresEmploiComponent implements OnInit {
     this.offreForm = this.createForm();
     this.searchForm = this.fb.group({
       recherche: [''],
+      searchTerm: [''],
+      niveauExperience: [''],
+      typeEmploi: [''],
       departement: [''],
       typeContrat: [''],
       statut: [''],
@@ -194,6 +197,15 @@ export class OffresEmploiComponent implements OnInit {
       dateExpiration: [null, Validators.required],
       lieu: ['', Validators.required],
       tempsPlein: [true],
+      typeEmploi: [''],
+      niveauExperience: [''],
+      niveauEtude: [''],
+      salaireMin: [null],
+      salaireMax: [null],
+      dateLimite: [null],
+      responsable: [''],
+      competencesRequises: [''],
+      avantages: [''],
       responsableRH: ['', Validators.required]
     });
   }
@@ -491,7 +503,7 @@ export class OffresEmploiComponent implements OnInit {
             this.stats.offresSuspendues,
             this.stats.offresPourvues
           ],
-          backgroundColor: ['#4CAF50', '#FF9800', '#F44336', '#9E9E9E']
+          backgroundColor: ['#2E8B57', '#C98A00', '#B3341F', '#7F959D']
         }]
       };
       
@@ -525,7 +537,7 @@ export class OffresEmploiComponent implements OnInit {
           data: departements.map(dept => 
             this.offres.filter(o => o.departement === dept).length
           ),
-          backgroundColor: '#2196F3'
+          backgroundColor: '#0E5A70'
         }]
       };
       
@@ -558,8 +570,8 @@ export class OffresEmploiComponent implements OnInit {
         datasets: [{
           label: 'Offres publiées',
           data: [12, 19, 15, 25, 22, 18],
-          borderColor: '#4CAF50',
-          backgroundColor: 'rgba(76, 175, 80, 0.1)',
+          borderColor: '#2E8B57',
+          backgroundColor: 'rgba(46, 139, 87, 0.1)',
           tension: 0.4
         }]
       };
@@ -592,7 +604,7 @@ export class OffresEmploiComponent implements OnInit {
         datasets: [{
           label: 'Candidatures',
           data: offresAvecCandidatures.map(o => o.nombreCandidatures || 0),
-          backgroundColor: '#FF9800'
+          backgroundColor: '#C98A00'
         }]
       };
       

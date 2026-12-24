@@ -144,14 +144,14 @@ export class RapportsAbsencesComponent implements OnInit {
           datasets: [{
             label: 'Nombre d\'absences',
             data: this.evolutionAbsences.map(item => item.nombreAbsences),
-            borderColor: '#2196f3',
-            backgroundColor: 'rgba(33, 150, 243, 0.1)',
+            borderColor: '#0E5A70',
+            backgroundColor: 'rgba(14, 90, 112, 0.1)',
             tension: 0.4
           }, {
             label: 'Taux d\'absentéisme (%)',
             data: this.evolutionAbsences.map(item => item.tauxAbsenteisme),
-            borderColor: '#ff9800',
-            backgroundColor: 'rgba(255, 152, 0, 0.1)',
+            borderColor: '#C98A00',
+            backgroundColor: 'rgba(201, 138, 0, 0.1)',
             tension: 0.4,
             yAxisID: 'y1'
           }]
@@ -192,8 +192,8 @@ export class RapportsAbsencesComponent implements OnInit {
           datasets: [{
             data: this.absencesParMotif.map(item => item.nombreAbsences),
             backgroundColor: [
-              '#2196f3', '#4caf50', '#ff9800', '#f44336',
-              '#9c27b0', '#00bcd4', '#ffeb3b', '#795548'
+              '#0E5A70', '#2E8B57', '#C98A00', '#B3341F',
+              '#7A5C99', '#00bcd4', '#F7CB45', '#8A6D4F'
             ]
           }]
         },
@@ -223,7 +223,7 @@ export class RapportsAbsencesComponent implements OnInit {
           datasets: [{
             label: 'Nombre d\'absences',
             data: this.rapportData.absencesParDepartement.map((item: any) => item.nombreAbsences),
-            backgroundColor: '#2196f3'
+            backgroundColor: '#0E5A70'
           }]
         },
         options: {
@@ -256,7 +256,7 @@ export class RapportsAbsencesComponent implements OnInit {
           datasets: [{
             label: 'Taux d\'absentéisme (%)',
             data: topEmployes.map(item => item.tauxAbsenteisme),
-            backgroundColor: '#ff9800'
+            backgroundColor: '#C98A00'
           }]
         },
         options: {

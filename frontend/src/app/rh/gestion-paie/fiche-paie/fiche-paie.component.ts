@@ -420,12 +420,12 @@ export class FichePaieComponent implements OnInit {
   // Utilitaires
   getStatutColor(statut: string): string {
     const colors = {
-      'brouillon': '#ff9800',
-      'validee': '#4caf50',
-      'envoyee': '#2196f3',
-      'archivee': '#9e9e9e'
+      'brouillon': '#C98A00',
+      'validee': '#2E8B57',
+      'envoyee': '#0E5A70',
+      'archivee': '#7F959D'
     };
-    return colors[statut as keyof typeof colors] || '#9e9e9e';
+    return colors[statut as keyof typeof colors] || '#7F959D';
   }
 
   formatCurrency(amount: number): string {

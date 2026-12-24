@@ -159,7 +159,8 @@ export class NouvelleDemandeComponent implements OnInit {
     this.loading = true;
     this.congeService.getSoldeConges().subscribe({
       next: (solde) => {
-        this.soldeConges = solde;
+        // L'API ne suit que les congés payés, pas encore les RTT
+        this.soldeConges = { congesPayes: { restant: solde.solde_restant } } as SoldeConges;
         this.loading = false;
       },
       error: (error) => {

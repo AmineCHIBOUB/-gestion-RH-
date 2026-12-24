@@ -49,8 +49,9 @@ import { Employe } from '../../models/employe.model';
   styleUrls: ['./bulletins-paie.component.css']
 })
 export class BulletinsPaieComponent implements OnInit, AfterViewInit {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  // Rebranchés à chaque fois que le tableau est recréé
+  @ViewChild(MatPaginator) set paginator(paginator: MatPaginator) { this.dataSource.paginator = paginator; }
+  @ViewChild(MatSort) set sort(sort: MatSort) { this.dataSource.sort = sort; }
 
   dataSource = new MatTableDataSource<BulletinPaie>();
   colonnesAffichees: string[] = ['employe', 'periode', 'salaireBrut', 'salaireNet', 'statut', 'dateGeneration', 'actions'];
@@ -105,8 +106,6 @@ export class BulletinsPaieComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
   }
 
   private initialiserAnnees(): void {
@@ -326,9 +325,9 @@ export class BulletinsPaieComponent implements OnInit, AfterViewInit {
   getStatutColor(statut: StatutBulletin): string {
     const couleurs: { [key in StatutBulletin]: string } = {
       [StatutBulletin.BROUILLON]: '#666',
-      [StatutBulletin.GENERE]: '#f57c00',
+      [StatutBulletin.GENERE]: '#C98A00',
       [StatutBulletin.ENVOYE]: '#388e3c',
-      [StatutBulletin.ACCUSE]: '#4caf50'
+      [StatutBulletin.ACCUSE]: '#2E8B57'
     };
     return couleurs[statut] || '#666';
   }

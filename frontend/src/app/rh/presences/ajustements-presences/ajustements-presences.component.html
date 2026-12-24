@@ -1,10 +1,10 @@
 <div class="ajustements-container">
   <!-- En-tête -->
   <div class="header">
-    <h2>Ajustements de Présences</h2>
+    <h2>Ajustements de présences</h2>
     <button mat-raised-button color="primary" (click)="openForm()">
       <mat-icon>add</mat-icon>
-      Nouvel Ajustement
+      Nouvel ajustement
     </button>
   </div>
 
@@ -13,14 +13,14 @@
     <mat-card class="stat-card">
       <mat-card-content>
         <div class="stat-value">{{ stats.totalAjustements }}</div>
-        <div class="stat-label">Total Ajustements</div>
+        <div class="stat-label">Total ajustements</div>
       </mat-card-content>
     </mat-card>
 
     <mat-card class="stat-card pending">
       <mat-card-content>
         <div class="stat-value">{{ stats.ajustementsEnAttente }}</div>
-        <div class="stat-label">En Attente</div>
+        <div class="stat-label">En attente</div>
       </mat-card-content>
     </mat-card>
 
@@ -41,7 +41,7 @@
     <mat-card class="stat-card">
       <mat-card-content>
         <div class="stat-value">{{ stats.totalHeuresAjustees }}h</div>
-        <div class="stat-label">Heures Ajustées</div>
+        <div class="stat-label">Heures ajustées</div>
       </mat-card-content>
     </mat-card>
   </div>
@@ -136,7 +136,7 @@
 
           <!-- Colonne Heure Originale -->
           <ng-container matColumnDef="heureOriginale">
-            <th mat-header-cell *matHeaderCellDef>Heure Originale</th>
+            <th mat-header-cell *matHeaderCellDef>Heure originale</th>
             <td mat-cell *matCellDef="let ajustement">
               <div class="time-info">
                 <div>{{ ajustement.heureEntreeOriginale || 'N/A' }} - {{ ajustement.heureSortieOriginale || 'N/A' }}</div>
@@ -146,7 +146,7 @@
 
           <!-- Colonne Heure Ajustée -->
           <ng-container matColumnDef="heureAjustee">
-            <th mat-header-cell *matHeaderCellDef>Heure Ajustée</th>
+            <th mat-header-cell *matHeaderCellDef>Heure ajustée</th>
             <td mat-cell *matCellDef="let ajustement">
               <div class="time-info adjusted">
                 <div>{{ ajustement.heureEntreeAjustee }} - {{ ajustement.heureSortieAjustee }}</div>
@@ -166,7 +166,7 @@
           <ng-container matColumnDef="statut">
             <th mat-header-cell *matHeaderCellDef>Statut</th>
             <td mat-cell *matCellDef="let ajustement">
-              <mat-chip [style.background-color]="getStatutColor(ajustement.statut)" class="status-chip">
+              <mat-chip [class]="'statut-' + ajustement.statut" class="status-chip">
                 {{ ajustement.statut | titlecase }}
               </mat-chip>
             </td>

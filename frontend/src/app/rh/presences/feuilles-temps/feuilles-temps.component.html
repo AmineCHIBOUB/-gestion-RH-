@@ -1,11 +1,11 @@
 <div class="feuilles-temps-container">
   <!-- En-tête -->
   <div class="header">
-    <h2>Feuilles de Temps</h2>
+    <h2>Feuilles de temps</h2>
     <div class="header-actions">
       <button mat-raised-button color="primary" (click)="openForm()">
         <mat-icon>add</mat-icon>
-        Nouvelle Feuille
+        Nouvelle feuille
       </button>
       <button mat-button (click)="exportFeuilles()">
         <mat-icon>download</mat-icon>
@@ -19,14 +19,14 @@
     <mat-card class="stat-card">
       <mat-card-content>
         <div class="stat-value">{{ stats.totalFeuilles }}</div>
-        <div class="stat-label">Total Feuilles</div>
+        <div class="stat-label">Total feuilles</div>
       </mat-card-content>
     </mat-card>
 
     <mat-card class="stat-card pending">
       <mat-card-content>
         <div class="stat-value">{{ stats.feuillesEnAttente }}</div>
-        <div class="stat-label">En Attente</div>
+        <div class="stat-label">En attente</div>
       </mat-card-content>
     </mat-card>
 
@@ -47,14 +47,14 @@
     <mat-card class="stat-card">
       <mat-card-content>
         <div class="stat-value">{{ stats.totalHeures }}h</div>
-        <div class="stat-label">Total Heures</div>
+        <div class="stat-label">Total heures</div>
       </mat-card-content>
     </mat-card>
 
     <mat-card class="stat-card">
       <mat-card-content>
         <div class="stat-value">{{ stats.moyenneHeuresParJour }}h</div>
-        <div class="stat-label">Moyenne/Jour</div>
+        <div class="stat-label">Moyenne/jour</div>
       </mat-card-content>
     </mat-card>
   </div>
@@ -142,7 +142,7 @@
 
           <!-- Colonne Total Heures -->
           <ng-container matColumnDef="totalHeures">
-            <th mat-header-cell *matHeaderCellDef>Total Heures</th>
+            <th mat-header-cell *matHeaderCellDef>Total heures</th>
             <td mat-cell *matCellDef="let feuille">
               <div class="hours-info total">
                 {{ feuille.totalHeures }}h
@@ -152,7 +152,7 @@
 
           <!-- Colonne Heures Normales -->
           <ng-container matColumnDef="heuresNormales">
-            <th mat-header-cell *matHeaderCellDef>H. Normales</th>
+            <th mat-header-cell *matHeaderCellDef>H. normales</th>
             <td mat-cell *matCellDef="let feuille">
               <div class="hours-info normal">
                 {{ feuille.heuresNormales }}h
@@ -162,7 +162,7 @@
 
           <!-- Colonne Heures Supplémentaires -->
           <ng-container matColumnDef="heuresSupplementaires">
-            <th mat-header-cell *matHeaderCellDef>H. Sup.</th>
+            <th mat-header-cell *matHeaderCellDef>H. sup.</th>
             <td mat-cell *matCellDef="let feuille">
               <div class="hours-info overtime">
                 {{ feuille.heuresSupplementaires }}h
@@ -174,7 +174,7 @@
           <ng-container matColumnDef="statut">
             <th mat-header-cell *matHeaderCellDef>Statut</th>
             <td mat-cell *matCellDef="let feuille">
-              <mat-chip [style.background-color]="getStatutColor(feuille.statut)" class="status-chip">
+              <mat-chip [class]="'statut-' + feuille.statut" class="status-chip">
                 {{ getStatutLabel(feuille.statut) }}
               </mat-chip>
             </td>

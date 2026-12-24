@@ -1,7 +1,7 @@
 <div class="rapports-paie-container">
   <!-- Header -->
   <div class="header">
-    <h2><i class="fas fa-money-check-alt"></i> Rapports de Paie</h2>
+    <h2>Rapports de paie</h2>
     <p>Analyse et suivi de la masse salariale</p>
   </div>
 
@@ -9,81 +9,81 @@
   <div class="stats-grid">
     <div class="stat-card total-payroll">
       <div class="stat-icon">
-        <i class="fas fa-money-check-alt"></i>
+        <span class="material-icons" aria-hidden="true">payments</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalPayroll | currency:'EUR':'symbol':'1.0-0' }}</h3>
-        <p>Masse Salariale Totale</p>
+        <p>Masse salariale totale</p>
       </div>
     </div>
 
     <div class="stat-card employees">
       <div class="stat-icon">
-        <i class="fas fa-users"></i>
+        <span class="material-icons" aria-hidden="true">group</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalEmployees }}</h3>
-        <p>Employés Payés</p>
+        <p>Employés payés</p>
       </div>
     </div>
 
     <div class="stat-card average-salary">
       <div class="stat-icon">
-        <i class="fas fa-calculator"></i>
+        <span class="material-icons" aria-hidden="true">calculate</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.averageSalary | currency:'EUR':'symbol':'1.0-0' }}</h3>
-        <p>Salaire Moyen</p>
+        <p>Salaire moyen</p>
       </div>
     </div>
 
     <div class="stat-card charges">
       <div class="stat-icon">
-        <i class="fas fa-percentage"></i>
+        <span class="material-icons" aria-hidden="true">percent</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalCharges | currency:'EUR':'symbol':'1.0-0' }}</h3>
-        <p>Total Charges</p>
+        <p>Total charges</p>
       </div>
     </div>
 
     <div class="stat-card net-total">
       <div class="stat-icon">
-        <i class="fas fa-hand-holding-usd"></i>
+        <span class="material-icons" aria-hidden="true">volunteer_activism</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalNet | currency:'EUR':'symbol':'1.0-0' }}</h3>
-        <p>Total Net</p>
+        <p>Total net</p>
       </div>
     </div>
 
     <div class="stat-card gross-total">
       <div class="stat-icon">
-        <i class="fas fa-coins"></i>
+        <span class="material-icons" aria-hidden="true">savings</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalGross | currency:'EUR':'symbol':'1.0-0' }}</h3>
-        <p>Total Brut</p>
+        <p>Total brut</p>
       </div>
     </div>
 
     <div class="stat-card charges-rate">
       <div class="stat-icon">
-        <i class="fas fa-chart-pie"></i>
+        <span class="material-icons" aria-hidden="true">pie_chart</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.chargesRate | number:'1.1-1' }}%</h3>
-        <p>Taux de Charges</p>
+        <p>Taux de charges</p>
       </div>
     </div>
 
     <div class="stat-card payroll-cost">
       <div class="stat-icon">
-        <i class="fas fa-receipt"></i>
+        <span class="material-icons" aria-hidden="true">receipt</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.payrollCost | currency:'EUR':'symbol':'1.0-0' }}</h3>
-        <p>Coût Total Paie</p>
+        <p>Coût total paie</p>
       </div>
     </div>
   </div>
@@ -126,7 +126,7 @@
 
       <div class="filter-actions">
         <button class="btn btn-secondary" (click)="resetFilters()">
-          <i class="fas fa-undo"></i> Réinitialiser
+          <span class="material-icons" aria-hidden="true">restart_alt</span> Réinitialiser
         </button>
       </div>
     </div>
@@ -138,7 +138,7 @@
       <!-- Evolution Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-line"></i> Évolution de la Masse Salariale</h3>
+          <h3><span class="material-icons" aria-hidden="true">show_chart</span> Évolution de la masse salariale</h3>
         </div>
         <div class="chart-container">
           <canvas #evolutionChart></canvas>
@@ -148,7 +148,7 @@
       <!-- Departments Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-pie"></i> Répartition par Département</h3>
+          <h3><span class="material-icons" aria-hidden="true">pie_chart</span> Répartition par département</h3>
         </div>
         <div class="chart-container">
           <canvas #departmentsChart></canvas>
@@ -158,7 +158,7 @@
       <!-- Categories Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-bar"></i> Catégories de Paie</h3>
+          <h3><span class="material-icons" aria-hidden="true">bar_chart</span> Catégories de paie</h3>
         </div>
         <div class="chart-container">
           <canvas #categoriesChart></canvas>
@@ -168,7 +168,7 @@
       <!-- Charges Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-chart-pie"></i> Répartition des Charges</h3>
+          <h3><span class="material-icons" aria-hidden="true">pie_chart</span> Répartition des charges</h3>
         </div>
         <div class="chart-container">
           <canvas #chargesChart></canvas>
@@ -180,23 +180,23 @@
   <!-- Export Actions -->
   <div class="export-actions">
     <button class="btn btn-primary" (click)="exportToPDF()">
-      <i class="fas fa-file-pdf"></i> Exporter PDF
+      <span class="material-icons" aria-hidden="true">picture_as_pdf</span> Exporter PDF
     </button>
     <button class="btn btn-success" (click)="exportToExcel()">
-      <i class="fas fa-file-excel"></i> Exporter Excel
+      <span class="material-icons" aria-hidden="true">grid_on</span> Exporter Excel
     </button>
     <button class="btn btn-info" (click)="printReport()">
-      <i class="fas fa-print"></i> Imprimer
+      <span class="material-icons" aria-hidden="true">print</span> Imprimer
     </button>
   </div>
 
   <!-- Detailed Table -->
   <div class="table-section">
     <div class="table-header">
-      <h3><i class="fas fa-table"></i> Détails des Paies</h3>
+      <h3><span class="material-icons" aria-hidden="true">table_chart</span> Détails des paies</h3>
       <div class="table-actions">
         <div class="search-box">
-          <i class="fas fa-search"></i>
+          <span class="material-icons" aria-hidden="true">search</span>
           <input type="text" placeholder="Rechercher..." [(ngModel)]="searchTerm" (input)="filterData()">
         </div>
       </div>
@@ -208,43 +208,35 @@
           <tr>
             <th (click)="sortData('employee')" class="sortable">
               Employé
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'employee' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'employee' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'employee' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'employee' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('department')" class="sortable">
               Département
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'department' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'department' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'department' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'department' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('period')" class="sortable">
               Période
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'period' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'period' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'period' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'period' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('grossSalary')" class="sortable">
-              Salaire Brut
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'grossSalary' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'grossSalary' && sortDirection === 'desc'"></i>
+              Salaire brut
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'grossSalary' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'grossSalary' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('charges')" class="sortable">
               Charges
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'charges' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'charges' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'charges' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'charges' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('netSalary')" class="sortable">
-              Salaire Net
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'netSalary' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'netSalary' && sortDirection === 'desc'"></i>
+              Salaire net
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'netSalary' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'netSalary' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('bonuses')" class="sortable">
               Primes
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'bonuses' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'bonuses' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'bonuses' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'bonuses' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('status')" class="sortable">
               Statut
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'status' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'status' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'status' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'status' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
           </tr>
         </thead>
@@ -279,7 +271,7 @@
       </div>
       <div class="pagination">
         <button class="btn btn-sm" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
-          <i class="fas fa-chevron-left"></i>
+          <span class="material-icons" aria-hidden="true">chevron_left</span>
         </button>
         <button *ngFor="let page of getPageNumbers()" 
                 class="btn btn-sm" 
@@ -288,7 +280,7 @@
           {{ page }}
         </button>
         <button class="btn btn-sm" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
-          <i class="fas fa-chevron-right"></i>
+          <span class="material-icons" aria-hidden="true">chevron_right</span>
         </button>
       </div>
     </div>

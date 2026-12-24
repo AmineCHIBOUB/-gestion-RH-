@@ -1,9 +1,7 @@
 <div class="gestion-postes-container">
   <mat-card class="header-card">
     <mat-card-header>
-      <mat-card-title>
-        <mat-icon>work</mat-icon>
-        Gestion des Postes
+      <mat-card-title>Gestion des postes
       </mat-card-title>
       <mat-card-subtitle>Création et gestion des offres d'emploi</mat-card-subtitle>
     </mat-card-header>
@@ -12,7 +10,7 @@
   <!-- Formulaire d'ajout/modification -->
   <mat-card class="form-card" *ngIf="showForm">
     <mat-card-header>
-      <mat-card-title>{{isEditing ? 'Modifier' : 'Ajouter'}} un Poste</mat-card-title>
+      <mat-card-title>{{isEditing ? 'Modifier' : 'Ajouter'}} un poste</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <form [formGroup]="posteForm" (ngSubmit)="onSubmit()">
@@ -171,7 +169,7 @@
       <div class="actions-row">
         <button mat-raised-button color="primary" (click)="showAddForm()">
           <mat-icon>add</mat-icon>
-          Nouveau Poste
+          Nouveau poste
         </button>
         
         <button mat-stroked-button (click)="exportPostes()">
@@ -185,7 +183,7 @@
   <!-- Tableau des postes -->
   <mat-card class="table-card">
     <mat-card-header>
-      <mat-card-title>Liste des Postes</mat-card-title>
+      <mat-card-title>Liste des postes</mat-card-title>
       <div class="header-actions">
         <mat-form-field appearance="outline" class="search-field">
           <mat-label>Rechercher</mat-label>

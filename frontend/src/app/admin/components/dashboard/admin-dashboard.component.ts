@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -8,6 +8,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatListModule } from '@angular/material/list';
+import { MosaiqueComponent } from '../../../shared/mosaique/mosaique.component';
+import { FriseMoisComponent } from '../../../shared/frise-mois/frise-mois.component';
 import { AdminService } from '../../services/admin.service';
 import { environment } from '../../../../environments/environment';
 
@@ -36,11 +38,11 @@ interface DashboardStats {
     MatProgressBarModule,
     MatBadgeModule,
     MatListModule,
-    DatePipe
+    DatePipe,
+    FriseMoisComponent,
+    MosaiqueComponent
   ],
-  templateUrl: './admin-dashboard.component.html',
-  styleUrls: ['./admin-dashboard.component.css'],
-  encapsulation: ViewEncapsulation.None
+  templateUrl: './admin-dashboard.component.html'
 })
 export class AdminDashboardComponent implements OnInit {
   private apiUrl = `${environment.apiUrl || 'http://localhost:8000/api'}/admin`;
@@ -70,21 +72,21 @@ export class AdminDashboardComponent implements OnInit {
     {
       title: 'Gérer les utilisateurs',
       description: 'Ajouter, modifier ou supprimer des utilisateurs',
-      icon: 'people',
+      icon: 'group',
       route: '/admin/users',
       color: 'primary'
     },
     {
       title: 'Départements',
       description: 'Organiser la structure de l\'entreprise',
-      icon: 'business',
+      icon: 'domain',
       route: '/admin/departments',
       color: 'warn'
     },
     {
-      title: 'Gestion des Postes',
+      title: 'Postes',
       description: 'Gérer les postes et offres d\'emploi',
-      icon: 'work',
+      icon: 'work_outline',
       route: '/admin/posts',
       color: 'accent'
     }

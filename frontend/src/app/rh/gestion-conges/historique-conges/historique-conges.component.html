@@ -1,7 +1,7 @@
 <div class="historique-conges-container">
   <mat-card>
     <mat-card-header>
-      <mat-card-title>Historique des Congés</mat-card-title>
+      <mat-card-title>Historique des congés</mat-card-title>
       <mat-card-subtitle>Consultation de l'historique des demandes de congés</mat-card-subtitle>
     </mat-card-header>
     
@@ -108,8 +108,8 @@
           <ng-container matColumnDef="statut">
             <mat-header-cell *matHeaderCellDef mat-sort-header>Statut</mat-header-cell>
             <mat-cell *matCellDef="let conge">
-              <mat-chip [color]="getStatutColor(conge.statut)" selected>
-                {{conge.statut}}
+              <mat-chip [class]="'statut-' + conge.statut" selected>
+                {{conge.statutLabel}}
               </mat-chip>
             </mat-cell>
           </ng-container>

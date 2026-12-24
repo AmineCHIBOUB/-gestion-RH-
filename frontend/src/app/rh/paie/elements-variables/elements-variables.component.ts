@@ -1,3 +1,4 @@
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -27,6 +28,7 @@ import { Employe } from '../../models/employe.model';
   standalone: true,
   imports: [
     CommonModule,
+    MatCheckboxModule,
     ReactiveFormsModule,
     MatCardModule,
     MatTableModule,
@@ -48,8 +50,9 @@ import { Employe } from '../../models/employe.model';
   styleUrls: ['./elements-variables.component.css']
 })
 export class ElementsVariablesComponent implements OnInit {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  // Rebranchés à chaque fois que le tableau est recréé
+  @ViewChild(MatPaginator) set paginator(paginator: MatPaginator) { this.dataSource.paginator = paginator; }
+  @ViewChild(MatSort) set sort(sort: MatSort) { this.dataSource.sort = sort; }
   @ViewChild('elementDialog') elementDialog!: TemplateRef<any>;
 
   displayedColumns: string[] = ['employe', 'type', 'libelle', 'montant', 'periode', 'statut', 'actions'];

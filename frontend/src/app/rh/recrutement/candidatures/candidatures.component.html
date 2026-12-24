@@ -1,7 +1,7 @@
 <div class="candidatures-container">
   <!-- Header -->
   <div class="header">
-    <h2><i class="fas fa-user-tie"></i> Gestion des Candidatures</h2>
+    <h2>Gestion des candidatures</h2>
     <p>Suivi et gestion des candidatures reçues</p>
   </div>
 
@@ -9,17 +9,17 @@
   <div class="stats-grid">
     <div class="stat-card total">
       <div class="stat-icon">
-        <i class="fas fa-users"></i>
+        <span class="material-icons" aria-hidden="true">group</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalCandidatures }}</h3>
-        <p>Total Candidatures</p>
+        <p>Total candidatures</p>
       </div>
     </div>
 
     <div class="stat-card new">
       <div class="stat-icon">
-        <i class="fas fa-user-plus"></i>
+        <span class="material-icons" aria-hidden="true">person_add</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.newCandidatures }}</h3>
@@ -29,17 +29,17 @@
 
     <div class="stat-card review">
       <div class="stat-icon">
-        <i class="fas fa-eye"></i>
+        <span class="material-icons" aria-hidden="true">visibility</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.inReview }}</h3>
-        <p>En Examen</p>
+        <p>En examen</p>
       </div>
     </div>
 
     <div class="stat-card interviewed">
       <div class="stat-icon">
-        <i class="fas fa-comments"></i>
+        <span class="material-icons" aria-hidden="true">forum</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.interviewed }}</h3>
@@ -49,7 +49,7 @@
 
     <div class="stat-card accepted">
       <div class="stat-icon">
-        <i class="fas fa-check-circle"></i>
+        <span class="material-icons" aria-hidden="true">check_circle</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.accepted }}</h3>
@@ -59,7 +59,7 @@
 
     <div class="stat-card rejected">
       <div class="stat-icon">
-        <i class="fas fa-times-circle"></i>
+        <span class="material-icons" aria-hidden="true">cancel</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.rejected }}</h3>
@@ -69,11 +69,11 @@
 
     <div class="stat-card conversion">
       <div class="stat-icon">
-        <i class="fas fa-percentage"></i>
+        <span class="material-icons" aria-hidden="true">percent</span>
       </div>
       <div class="stat-content">
         <h3>{{ statistics.conversionRate | number:'1.1-1' }}%</h3>
-        <p>Taux de Conversion</p>
+        <p>Taux de conversion</p>
       </div>
     </div>
   </div>
@@ -121,7 +121,7 @@
 
       <div class="filter-actions">
         <button class="btn btn-secondary" (click)="resetFilters()">
-          <i class="fas fa-undo"></i> Réinitialiser
+          <span class="material-icons" aria-hidden="true">restart_alt</span> Réinitialiser
         </button>
       </div>
     </div>
@@ -130,20 +130,20 @@
   <!-- Actions -->
   <div class="actions-section">
     <button class="btn btn-primary" (click)="openModal('add')">
-      <i class="fas fa-plus"></i> Ajouter Candidature
+      <span class="material-icons" aria-hidden="true">add</span> Ajouter candidature
     </button>
     <button class="btn btn-success" (click)="exportData()">
-      <i class="fas fa-download"></i> Exporter
+      <span class="material-icons" aria-hidden="true">download</span> Exporter
     </button>
   </div>
 
   <!-- Table -->
   <div class="table-section">
     <div class="table-header">
-      <h3><i class="fas fa-table"></i> Liste des Candidatures</h3>
+      <h3><span class="material-icons" aria-hidden="true">table_chart</span> Liste des candidatures</h3>
       <div class="table-actions">
         <div class="search-box">
-          <i class="fas fa-search"></i>
+          <span class="material-icons" aria-hidden="true">search</span>
           <input type="text" placeholder="Rechercher..." [(ngModel)]="searchTerm" (input)="filterData()">
         </div>
       </div>
@@ -155,33 +155,27 @@
           <tr>
             <th (click)="sortData('candidateName')" class="sortable">
               Candidat
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'candidateName' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'candidateName' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'candidateName' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'candidateName' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('position')" class="sortable">
               Poste
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'position' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'position' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'position' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'position' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('source')" class="sortable">
               Source
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'source' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'source' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'source' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'source' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('applicationDate')" class="sortable">
-              Date de Candidature
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'applicationDate' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'applicationDate' && sortDirection === 'desc'"></i>
+              Date de candidature
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'applicationDate' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'applicationDate' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('experience')" class="sortable">
               Expérience
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'experience' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'experience' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'experience' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'experience' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sortData('status')" class="sortable">
               Statut
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'status' && sortDirection === 'asc'"
-                 [class.fa-sort-down]="sortField === 'status' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'status' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'status' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th>Actions</th>
           </tr>
@@ -211,16 +205,16 @@
             <td>
               <div class="action-buttons">
                 <button class="btn btn-sm btn-info" (click)="openModal('view', candidature)" title="Voir">
-                  <i class="fas fa-eye"></i>
+                  <span class="material-icons" aria-hidden="true">visibility</span>
                 </button>
                 <button class="btn btn-sm btn-warning" (click)="openModal('edit', candidature)" title="Modifier">
-                  <i class="fas fa-edit"></i>
+                  <span class="material-icons" aria-hidden="true">edit</span>
                 </button>
                 <button class="btn btn-sm btn-success" (click)="downloadCV(candidature)" title="Télécharger CV">
-                  <i class="fas fa-file-pdf"></i>
+                  <span class="material-icons" aria-hidden="true">picture_as_pdf</span>
                 </button>
                 <button class="btn btn-sm btn-danger" (click)="deleteCandidature(candidature.id)" title="Supprimer">
-                  <i class="fas fa-trash"></i>
+                  <span class="material-icons" aria-hidden="true">delete</span>
                 </button>
               </div>
             </td>
@@ -236,7 +230,7 @@
       </div>
       <div class="pagination">
         <button class="btn btn-sm" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
-          <i class="fas fa-chevron-left"></i>
+          <span class="material-icons" aria-hidden="true">chevron_left</span>
         </button>
         <button *ngFor="let page of getPageNumbers()" 
                 class="btn btn-sm" 
@@ -245,7 +239,7 @@
           {{ page }}
         </button>
         <button class="btn btn-sm" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
-          <i class="fas fa-chevron-right"></i>
+          <span class="material-icons" aria-hidden="true">chevron_right</span>
         </button>
       </div>
     </div>
@@ -256,11 +250,11 @@
     <div class="modal-content" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>
-          <i class="fas fa-user-tie"></i>
-          {{ modalMode === 'add' ? 'Ajouter' : modalMode === 'edit' ? 'Modifier' : 'Voir' }} Candidature
+          <span class="material-icons" aria-hidden="true">badge</span>
+          {{ modalMode === 'add' ? 'Ajouter' : modalMode === 'edit' ? 'Modifier' : 'Voir' }} candidature
         </h3>
         <button class="close-btn" (click)="closeModal()">
-          <i class="fas fa-times"></i>
+          <span class="material-icons" aria-hidden="true">close</span>
         </button>
       </div>
       <div class="modal-body">

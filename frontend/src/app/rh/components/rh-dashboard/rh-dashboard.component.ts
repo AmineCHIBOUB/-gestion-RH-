@@ -6,6 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatListModule } from '@angular/material/list';
+import { MosaiqueComponent } from '../../../shared/mosaique/mosaique.component';
+import { FriseMoisComponent } from '../../../shared/frise-mois/frise-mois.component';
 import { EmployeService } from '../../services/employe.service';
 import { CongeService } from '../../services/conge.service';
 import { PointageService } from '../../services/pointage.service'; // Changed from PresenceService
@@ -23,10 +25,11 @@ import { forkJoin } from 'rxjs';
     MatIconModule,
     MatButtonModule,
     MatProgressSpinnerModule,
-    MatListModule
+    MatListModule,
+    FriseMoisComponent,
+    MosaiqueComponent
   ],
-  templateUrl: './rh-dashboard.component.html',
-  styleUrls: ['./rh-dashboard.component.css']
+  templateUrl: './rh-dashboard.component.html'
 })
 export class RhDashboardComponent implements OnInit {
   statistiques = {
@@ -63,7 +66,7 @@ export class RhDashboardComponent implements OnInit {
     
     forkJoin({
       employes: this.employeService.getEmployes(),
-      congesEnAttente: this.congeService.getDemandes({ statut: 'en_attente' }),
+      congesEnAttente: this.congeService.getCongesPending(),
       pointagesAujourdhui: this.pointageService.getPointagesByDate(today) // Changed to use pointage
     }).subscribe({
       next: (data) => {

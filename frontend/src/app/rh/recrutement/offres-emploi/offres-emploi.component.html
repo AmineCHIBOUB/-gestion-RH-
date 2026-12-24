@@ -1,11 +1,11 @@
 <div class="offres-emploi-container">
   <!-- En-tête -->
   <div class="header">
-    <h1>Gestion des Offres d'Emploi</h1>
+    <h1>Gestion des offres d'emploi</h1>
     <div class="header-actions">
       <button mat-raised-button color="primary" (click)="openForm()">
         <mat-icon>add</mat-icon>
-        Nouvelle Offre
+        Nouvelle offre
       </button>
       <button mat-stroked-button (click)="exportOffres()">
         <mat-icon>download</mat-icon>
@@ -22,7 +22,7 @@
           <mat-icon class="stat-icon primary">work</mat-icon>
           <div class="stat-info">
             <h3>{{ stats.totalOffres }}</h3>
-            <p>Total Offres</p>
+            <p>Total offres</p>
           </div>
         </div>
       </mat-card-content>
@@ -34,7 +34,7 @@
           <mat-icon class="stat-icon success">check_circle</mat-icon>
           <div class="stat-info">
             <h3>{{ stats.offresActives }}</h3>
-            <p>Offres Actives</p>
+            <p>Offres actives</p>
           </div>
         </div>
       </mat-card-content>
@@ -46,7 +46,7 @@
           <mat-icon class="stat-icon warning">pause_circle</mat-icon>
           <div class="stat-info">
             <h3>{{ stats.offresSuspendues }}</h3>
-            <p>Offres Suspendues</p>
+            <p>Offres suspendues</p>
           </div>
         </div>
       </mat-card-content>
@@ -58,7 +58,7 @@
           <mat-icon class="stat-icon error">cancel</mat-icon>
           <div class="stat-info">
             <h3>{{ stats.offresFermees }}</h3>
-            <p>Offres Fermées</p>
+            <p>Offres fermées</p>
           </div>
         </div>
       </mat-card-content>
@@ -70,7 +70,7 @@
           <mat-icon class="stat-icon info">people</mat-icon>
           <div class="stat-info">
             <h3>{{ stats.totalCandidatures }}</h3>
-            <p>Total Candidatures</p>
+            <p>Total candidatures</p>
           </div>
         </div>
       </mat-card-content>
@@ -82,7 +82,7 @@
           <mat-icon class="stat-icon accent">trending_up</mat-icon>
           <div class="stat-info">
             <h3>{{ stats.moyenneCandidaturesParOffre }}</h3>
-            <p>Moy. Candidatures/Offre</p>
+            <p>Moy. candidatures/offre</p>
           </div>
         </div>
       </mat-card-content>
@@ -114,7 +114,7 @@
           </mat-form-field>
 
           <mat-form-field appearance="outline">
-            <mat-label>Type de Contrat</mat-label>
+            <mat-label>Type de contrat</mat-label>
             <mat-select formControlName="typeContrat">
               <mat-option value="">Tous</mat-option>
               <mat-option *ngFor="let type of typesContrat" [value]="type">
@@ -134,7 +134,7 @@
           </mat-form-field>
 
           <mat-form-field appearance="outline">
-            <mat-label>Niveau d'Expérience</mat-label>
+            <mat-label>Niveau d'expérience</mat-label>
             <mat-select formControlName="niveauExperience">
               <mat-option value="">Tous</mat-option>
               <mat-option *ngFor="let niveau of niveauxExperience" [value]="niveau">
@@ -144,7 +144,7 @@
           </mat-form-field>
 
           <mat-form-field appearance="outline">
-            <mat-label>Type d'Emploi</mat-label>
+            <mat-label>Type d'emploi</mat-label>
             <mat-select formControlName="typeEmploi">
               <mat-option value="">Tous</mat-option>
               <mat-option *ngFor="let type of typesEmploi" [value]="type">
@@ -165,7 +165,7 @@
   <!-- Tableau des offres -->
   <mat-card class="table-card">
     <mat-card-header>
-      <mat-card-title>Liste des Offres ({{ totalItems }})</mat-card-title>
+      <mat-card-title>Liste des offres ({{ totalItems }})</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       <div class="table-container">
@@ -206,7 +206,7 @@
           <ng-container matColumnDef="statut">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Statut</th>
             <td mat-cell *matCellDef="let offre">
-              <mat-chip [color]="getStatutColor(offre.statut)" selected>
+              <mat-chip [class]="'statut-' + offre.statut" selected>
                 <mat-icon matChipAvatar>{{ getStatutIcon(offre.statut) }}</mat-icon>
                 {{ offre.statut | titlecase }}
               </mat-chip>
@@ -234,7 +234,7 @@
 
           <!-- Colonne Date Limite -->
           <ng-container matColumnDef="dateLimite">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Limite</th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Date limite</th>
             <td mat-cell *matCellDef="let offre">
               <div class="date-limite" [class.expired]="isOffreExpired(offre.dateLimite)">
                 {{ offre.dateLimite | date:'dd/MM/yyyy' }}

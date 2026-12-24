@@ -1,0 +1,34 @@
+<svg [attr.viewBox]="'0 0 ' + colonnes * 100 + ' ' + lignes * 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg *ngFor="let t of tuiles" [attr.x]="t.x" [attr.y]="t.y" width="100.4" height="100.4" viewBox="0 0 100 100">
+    <rect width="101" height="101" [attr.fill]="t.fond" />
+
+    <ng-container *ngIf="estPortrait(t)">
+      <!-- Cheveux derrière la tête -->
+      <path *ngIf="t.motif === 'carre'" d="M27 45a23 23 0 0 1 46 0v23H27z" [attr.fill]="t.cheveux" />
+      <circle *ngIf="t.motif === 'boucles'" cx="50" cy="40" r="28" [attr.fill]="t.cheveux" />
+      <circle *ngIf="t.motif === 'chignon'" cx="50" cy="17" r="10" [attr.fill]="t.cheveux" />
+      <path *ngIf="t.motif === 'voile'" d="M22 74V46a28 28 0 0 1 56 0v28z" [attr.fill]="t.cheveux" />
+
+      <path d="M12 101a38 34 0 0 1 76 0z" [attr.fill]="t.vetement" />
+      <path d="M42 56h16v14a8 8 0 0 1-16 0z" [attr.fill]="t.peau" />
+      <path d="M42 60h16v3a12 10 0 0 1-16 3z" fill="#0a3443" fill-opacity=".16" />
+      <circle cx="50" cy="45" r="18" [attr.fill]="t.peau" />
+
+      <!-- Cheveux devant -->
+      <path *ngIf="t.motif !== 'voile' && t.motif !== 'boucles'" d="M31 45a19 19 0 0 1 38 0c-8 0-15-3-20-9-4 5-10 9-18 9z" [attr.fill]="t.cheveux" />
+      <path *ngIf="t.motif === 'boucles'" d="M32 42a18 18 0 0 1 36 0c-6-7-30-7-36 0z" [attr.fill]="t.cheveux" />
+      <path *ngIf="t.motif === 'voile'" d="M30 47a20 20 0 0 1 40 0c-7-10-33-10-40 0z" [attr.fill]="t.cheveux" />
+      <g *ngIf="t.motif === 'lunettes'" fill="none" stroke="#0a3443" stroke-width="2.2"><circle cx="42.5" cy="48" r="5.5" /><circle cx="57.5" cy="48" r="5.5" /><path d="M48 48h4" /></g>
+    </ng-container>
+
+    <ng-container [ngSwitch]="t.motif">
+      <g *ngSwitchCase="'soleil'"><circle cx="50" cy="52" r="24" fill="#f7cb45" /><path d="M0 66q12.500-9 25 0t25 0 25 0 25 0v35H0z" fill="#ec8063" /><path d="M0 80q12.500-9 25 0t25 0 25 0 25 0v21H0z" fill="#fbeecb" /></g>
+      <g *ngSwitchCase="'horloge'"><circle cx="50" cy="50" r="32" fill="#0a3443" /><circle cx="50" cy="50" r="25" fill="#fbeecb" /><path d="M50 34v17l11 7" fill="none" stroke="#ec8063" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g *ngSwitchCase="'fiche'"><path d="M26 16h36l14 14v56H26z" fill="#fff" /><path d="M62 16v14h14z" fill="#9fd3e0" /><path d="M35 42h30M35 52h30M35 62h16" stroke="#17697f" stroke-width="4" stroke-linecap="round" /><circle cx="66" cy="72" r="12" fill="#ec8063" /><path d="M60.500 72.500l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g *ngSwitchCase="'tasse'"><path d="M66 46h7a11 11 0 0 1 0 22h-7" fill="none" stroke="#17697f" stroke-width="7" /><path d="M24 40h46v24a20 20 0 0 1-20 20h-6a20 20 0 0 1-20-20z" fill="#17697f" /><path d="M38 30q-6-7 0-14M54 30q-6-7 0-14" fill="none" stroke="#ec8063" stroke-width="4" stroke-linecap="round" /></g>
+      <g *ngSwitchCase="'calendrier'"><rect x="20" y="24" width="60" height="56" rx="6" fill="#fff" /><path d="M20 30a6 6 0 0 1 6-6h48a6 6 0 0 1 6 6v11H20z" fill="#0a3443" /><path d="M35 17v13M65 17v13" stroke="#f7cb45" stroke-width="6" stroke-linecap="round" /><path d="M37 60l9 9 17-18" fill="none" stroke="#17697f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g *ngSwitchCase="'plante'"><path d="M50 66V30" stroke="#17697f" stroke-width="5" /><path d="M50 50C28 50 22 34 22 24c18 0 28 10 28 26zM50 42c0-18 12-26 28-26 0 16-10 26-28 26z" fill="#2f8a5f" /><path d="M32 64h36l-5 22H37z" fill="#ec8063" /></g>
+      <g *ngSwitchCase="'piece'"><circle cx="50" cy="50" r="30" fill="#f7cb45" /><circle cx="50" cy="50" r="23" fill="none" stroke="#0a3443" stroke-width="2.500" /><path d="M60 40a13 13 0 1 0 0 20M34 46h18M34 54h16" fill="none" stroke="#0a3443" stroke-width="4.500" stroke-linecap="round" /></g>
+    </ng-container>
+  </svg>
+</svg>

@@ -1,7 +1,7 @@
 <div class="rapports-absences-container">
   <!-- Header -->
   <div class="header">
-    <h2><mat-icon>bar_chart</mat-icon> Rapports d'Absences</h2>
+    <h2>Rapports d'absences</h2>
     <p class="subtitle">Analyse et suivi des absences des employés</p>
   </div>
 
@@ -13,7 +13,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalAbsences }}</h3>
-        <p>Total Absences</p>
+        <p>Total absences</p>
       </div>
     </div>
     <div class="stat-card rate">
@@ -22,7 +22,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.absenteeismRate }}%</h3>
-        <p>Taux d'Absentéisme</p>
+        <p>Taux d'absentéisme</p>
       </div>
     </div>
     <div class="stat-card average">
@@ -31,7 +31,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.averageAbsencesPerEmployee }}</h3>
-        <p>Moyenne par Employé</p>
+        <p>Moyenne par employé</p>
       </div>
     </div>
     <div class="stat-card days">
@@ -40,7 +40,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.totalAbsenceDays }}</h3>
-        <p>Total Jours d'Absence</p>
+        <p>Total jours d'absence</p>
       </div>
     </div>
     <div class="stat-card justified">
@@ -49,7 +49,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.justifiedAbsences }}</h3>
-        <p>Absences Justifiées</p>
+        <p>Absences justifiées</p>
       </div>
     </div>
     <div class="stat-card unjustified">
@@ -58,7 +58,7 @@
       </div>
       <div class="stat-content">
         <h3>{{ statistics.unjustifiedAbsences }}</h3>
-        <p>Absences Non Justifiées</p>
+        <p>Absences non justifiées</p>
       </div>
     </div>
   </div>
@@ -67,11 +67,11 @@
   <div class="filters-section">
     <div class="filters-grid">
       <div class="filter-group">
-        <label for="startDate">Date de Début</label>
+        <label for="startDate">Date de début</label>
         <input type="date" id="startDate" [(ngModel)]="filters.startDate" (change)="onFilterChange()">
       </div>
       <div class="filter-group">
-        <label for="endDate">Date de Fin</label>
+        <label for="endDate">Date de fin</label>
         <input type="date" id="endDate" [(ngModel)]="filters.endDate" (change)="onFilterChange()">
       </div>
       <div class="filter-group">
@@ -113,7 +113,7 @@
       <!-- Evolution Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><mat-icon>trending_up</mat-icon> Évolution des Absences</h3>
+          <h3><mat-icon>trending_up</mat-icon> Évolution des absences</h3>
         </div>
         <div class="chart-content">
           <canvas #evolutionChart></canvas>
@@ -123,7 +123,7 @@
       <!-- Reasons Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-pie-chart"></i> Répartition par Motif</h3>
+          <h3><span class="material-icons" aria-hidden="true">pie_chart</span> Répartition par motif</h3>
         </div>
         <div class="chart-content">
           <canvas #reasonsChart></canvas>
@@ -133,7 +133,7 @@
       <!-- Departments Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-bar-chart"></i> Absences par Département</h3>
+          <h3><span class="material-icons" aria-hidden="true">bar_chart</span> Absences par département</h3>
         </div>
         <div class="chart-content">
           <canvas #departmentsChart></canvas>
@@ -143,7 +143,7 @@
       <!-- Absenteeism Rate Chart -->
       <div class="chart-card">
         <div class="chart-header">
-          <h3><i class="fas fa-area-chart"></i> Taux d'Absentéisme par Employé</h3>
+          <h3><span class="material-icons" aria-hidden="true">area_chart</span> Taux d'absentéisme par employé</h3>
         </div>
         <div class="chart-content">
           <canvas #absenteeismRateChart></canvas>
@@ -156,13 +156,13 @@
   <div class="export-section">
     <div class="export-actions">
       <button type="button" class="btn btn-primary" (click)="exportToPDF()">
-        <i class="fas fa-file-pdf"></i> Exporter PDF
+        <span class="material-icons" aria-hidden="true">picture_as_pdf</span> Exporter PDF
       </button>
       <button type="button" class="btn btn-success" (click)="exportToExcel()">
-        <i class="fas fa-file-excel"></i> Exporter Excel
+        <span class="material-icons" aria-hidden="true">grid_on</span> Exporter Excel
       </button>
       <button type="button" class="btn btn-info" (click)="printReport()">
-        <i class="fas fa-print"></i> Imprimer
+        <span class="material-icons" aria-hidden="true">print</span> Imprimer
       </button>
     </div>
   </div>
@@ -170,10 +170,10 @@
   <!-- Detailed Table -->
   <div class="table-section">
     <div class="table-header">
-      <h3><i class="fas fa-table"></i> Détail des Absences</h3>
+      <h3><span class="material-icons" aria-hidden="true">table_chart</span> Détail des absences</h3>
       <div class="table-actions">
         <div class="search-box">
-          <i class="fas fa-search"></i>
+          <span class="material-icons" aria-hidden="true">search</span>
           <input type="text" placeholder="Rechercher..." [(ngModel)]="searchTerm" (input)="onSearch()">
         </div>
       </div>
@@ -185,33 +185,27 @@
           <tr>
             <th (click)="sort('employee')" [class.sorted]="sortField === 'employee'">
               Employé
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'employee' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'employee' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'employee' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'employee' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('department')" [class.sorted]="sortField === 'department'">
               Département
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'department' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'department' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'department' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'department' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('startDate')" [class.sorted]="sortField === 'startDate'">
-              Date Début
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'startDate' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'startDate' && sortDirection === 'desc'"></i>
+              Date début
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'startDate' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'startDate' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('endDate')" [class.sorted]="sortField === 'endDate'">
-              Date Fin
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'endDate' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'endDate' && sortDirection === 'desc'"></i>
+              Date fin
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'endDate' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'endDate' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('duration')" [class.sorted]="sortField === 'duration'">
               Durée (jours)
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'duration' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'duration' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'duration' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'duration' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th (click)="sort('reason')" [class.sorted]="sortField === 'reason'">
               Motif
-              <i class="fas fa-sort" [class.fa-sort-up]="sortField === 'reason' && sortDirection === 'asc'" 
-                 [class.fa-sort-down]="sortField === 'reason' && sortDirection === 'desc'"></i>
+              <span class="material-icons" aria-hidden="true">{{ sortField === 'reason' && sortDirection === 'asc' ? 'arrow_upward' : (sortField === 'reason' && sortDirection === 'desc') ? 'arrow_downward' : 'unfold_more' }}</span>
             </th>
             <th>Justifiée</th>
             <th>Commentaire</th>
@@ -236,7 +230,7 @@
             </td>
             <td>
               <span class="status-badge" [class]="absence.justified ? 'justified' : 'unjustified'">
-                <i class="fas" [class.fa-check]="absence.justified" [class.fa-times]="!absence.justified"></i>
+                <span class="material-icons" aria-hidden="true">{{ absence.justified ? 'check' : 'close' }}</span>
                 {{ absence.justified ? 'Oui' : 'Non' }}
               </span>
             </td>
@@ -253,7 +247,7 @@
       </div>
       <div class="pagination">
         <button [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
-          <i class="fas fa-chevron-left"></i>
+          <span class="material-icons" aria-hidden="true">chevron_left</span>
         </button>
         <button *ngFor="let page of getPageNumbers()" 
                 [class.active]="page === currentPage" 
@@ -261,7 +255,7 @@
           {{ page }}
         </button>
         <button [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
-          <i class="fas fa-chevron-right"></i>
+          <span class="material-icons" aria-hidden="true">chevron_right</span>
         </button>
       </div>
     </div>
@@ -269,7 +263,7 @@
 
   <!-- Loading Spinner -->
   <div class="loading-spinner" *ngIf="loading">
-    <i class="fas fa-spinner fa-spin"></i>
+    <span class="material-icons" aria-hidden="true">hourglass_empty</span>
     <p>Chargement des données...</p>
   </div>
 </div>

@@ -1,9 +1,9 @@
 <div class="post-management-container">
   <div class="header">
-    <h2>Gestion des Postes</h2>
+    <h2>Gestion des postes</h2>
     <button mat-raised-button color="primary" (click)="openPostForm()">
       <mat-icon>add</mat-icon>
-      Nouveau Poste
+      Nouveau poste
     </button>
   </div>
 
@@ -22,7 +22,7 @@
   <div class="table-container" *ngIf="!loading">
     <table mat-table [dataSource]="posts" class="posts-table">
       <ng-container matColumnDef="titre">
-        <th mat-header-cell *matHeaderCellDef>Titre du Poste</th>
+        <th mat-header-cell *matHeaderCellDef>Titre du poste</th>
         <td mat-cell *matCellDef="let post">
           <strong>{{post.titre}}</strong>
           <br>

@@ -1,113 +1,41 @@
 <div class="rh-dashboard">
-  <div class="dashboard-header">
-    <h1>Tableau de Bord RH</h1>
-    <p>Vue d'ensemble des ressources humaines</p>
+  <div class="bandeau">
+    <div class="bandeau-texte">
+      <h1>Tableau de bord</h1>
+      <a mat-flat-button color="primary" routerLink="/rh/pointage"><mat-icon>how_to_reg</mat-icon>Faire le pointage</a>
+    </div>
+    <app-mosaique [colonnes]="6" [lignes]="1" [depart]="4" />
   </div>
 
-  <div class="stats-grid" *ngIf="!loading">
-    <mat-card class="stat-card employes">
-      <mat-card-content>
-        <div class="stat-content">
-          <div class="stat-number">{{ statistiques.totalEmployes }}</div>
-          <div class="stat-label">Employés Total</div>
-          <div class="stat-sublabel">{{ statistiques.employesActifs }} actifs</div>
-        </div>
-        <mat-icon>people</mat-icon>
-      </mat-card-content>
-    </mat-card>
+  <app-frise-mois />
 
-    <mat-card class="stat-card conges">
-      <mat-card-content>
-        <div class="stat-content">
-          <div class="stat-number">{{ statistiques.demandesCongesEnAttente }}</div>
-          <div class="stat-label">Congés en Attente</div>
-          <div class="stat-sublabel">À valider</div>
-        </div>
-        <mat-icon>event_available</mat-icon>
-      </mat-card-content>
-    </mat-card>
+  <div *ngIf="loading" class="loading-container"><mat-spinner diameter="36" /><p>Chargement des chiffres…</p></div>
 
-    <mat-card class="stat-card presences">
-      <mat-card-content>
-        <div class="stat-content">
-          <div class="stat-number">{{ statistiques.pointagesAujourdhui }}</div>
-          <div class="stat-label">Présences Aujourd'hui</div>
-          <div class="stat-sublabel">Enregistrées</div>
-        </div>
-        <mat-icon>access_time</mat-icon>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="stat-card paie">
-      <mat-card-content>
-        <div class="stat-content">
-          <div class="stat-number">{{ statistiques.bulletinsPaieGeneres }}</div>
-          <div class="stat-label">Bulletins de Paie</div>
-          <div class="stat-sublabel">Ce mois</div>
-        </div>
-        <mat-icon>receipt</mat-icon>
-      </mat-card-content>
-    </mat-card>
-  </div>
-
-  <div class="dashboard-content" *ngIf="!loading">
-    <div class="left-column">
-      <!-- Actions rapides -->
-      <mat-card class="quick-actions-card">
-        <mat-card-header>
-          <mat-card-title>Actions Rapides</mat-card-title>
-          <mat-card-subtitle>Accès direct aux fonctionnalités principales</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <div class="quick-actions-grid">
-            <mat-card class="action-card" (click)="naviguerVers('/rh/employes')">
-              <mat-card-content>
-                <mat-icon>person_add</mat-icon>
-                <div class="action-content">
-                  <h3>Employé</h3>
-                  <p>Voir la liste des employés</p>
-                </div>
-              </mat-card-content>
-            </mat-card>
-            <mat-card class="action-card" (click)="naviguerVers('/rh/conges/validation')">
-              <mat-card-content>
-                <mat-icon>event_available</mat-icon>
-                <div class="action-content">
-                  <h3>Valider Congés</h3>
-                  <p>Valider les demandes de congés</p>
-                </div>
-              </mat-card-content>
-            </mat-card>
-
-            <!-- Change this line -->
-            <mat-card class="action-card" (click)="naviguerVers('/rh/gestion-paie/calcul-paie')">
-              <mat-card-content>
-                <mat-icon>receipt_long</mat-icon>
-                <div class="action-content">
-                  <h3>Gestion Bulletins</h3>
-                  <p>Gérer et générer les bulletins de paie</p>
-                </div>
-              </mat-card-content>
-            </mat-card>
-            <mat-card class="action-card" (click)="naviguerVers('/rh/pointage')">
-              <mat-card-content>
-                <mat-icon>access_time</mat-icon>
-                <div class="action-content">
-                  <h3>Pointage</h3>
-                  <p>Gérer le pointage quotidien des employés</p>
-                </div>
-              </mat-card-content>
-            </mat-card>
-          </div>
-        </mat-card-content>
-      </mat-card>
+  <ng-container *ngIf="!loading">
+    <div class="stats-grid">
+      <a class="chiffre" routerLink="/rh/conges/validation" [class.a-faire]="statistiques.demandesCongesEnAttente"><mat-icon>beach_access</mat-icon><b>{{ statistiques.demandesCongesEnAttente }}</b> {{ statistiques.demandesCongesEnAttente > 1 ? 'congés à valider' : 'congé à valider' }}</a>
+      <a class="chiffre" routerLink="/rh/pointage"><mat-icon>how_to_reg</mat-icon><b>{{ statistiques.pointagesAujourdhui }} sur {{ statistiques.employesActifs }}</b> pointés aujourd’hui</a>
+      <a class="chiffre" routerLink="/rh/employes"><mat-icon>group</mat-icon><b>{{ statistiques.totalEmployes }}</b> {{ statistiques.totalEmployes > 1 ? 'employés' : 'employé' }}
+        <small>{{ statistiques.employesActifs }} actifs</small></a>
     </div>
 
-
-  </div>
-
-  <div class="loading-container" *ngIf="loading">
-    <mat-spinner></mat-spinner>
-    <p>Chargement des données...</p>
-  </div>
+    <div class="colonnes">
+      <section>
+        <h2>Congés à valider</h2>
+        <ul class="lignes" *ngIf="congesAValider.length; else aucun">
+          <li *ngFor="let c of congesAValider; index as i"><i class="initiales ton-{{ i % 5 }}" aria-hidden="true">{{ c.employe?.prenom?.[0] }}{{ c.employe?.nom?.[0] }}</i><span>{{ c.employe?.prenom }} {{ c.employe?.nom }}<small>{{ c.type }}</small></span><small>du {{ c.date_debut | date:'d MMM' }} au {{ c.date_fin | date:'d MMM' }}</small></li>
+        </ul>
+        <ng-template #aucun><p class="vide">Aucune demande n’attend votre réponse.</p></ng-template>
+        <a routerLink="/rh/conges/validation">Ouvrir les demandes</a>
+      </section>
+      <section>
+        <h2>Raccourcis</h2>
+        <ul class="lignes">
+          <li><a routerLink="/rh/employes/nouveau"><mat-icon>person_add</mat-icon><span>Ajouter un employé<small>Créer sa fiche et son compte</small></span></a></li>
+          <li><a routerLink="/rh/gestion-paie/calcul-paie"><mat-icon>payments</mat-icon><span>Générer les bulletins<small>Calculer la paie du mois</small></span></a></li>
+          <li><a routerLink="/rh/conges/calendrier"><mat-icon>calendar_month</mat-icon><span>Calendrier des congés<small>Voir qui est absent, et quand</small></span></a></li>
+        </ul>
+      </section>
+    </div>
+  </ng-container>
 </div>

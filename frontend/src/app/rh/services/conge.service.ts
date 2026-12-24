@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { 
   DemandeConge, 
@@ -9,6 +10,27 @@ import {
   CongeFilter, 
   SoldeConge 
 } from '../models/demande-conge.model';
+
+const TYPES: Record<string, string> = {
+  conge_paye: 'Congé payé', conge_maladie: 'Maladie', conge_maternite: 'Maternité', conge_paternite: 'Paternité',
+  conge_sans_solde: 'Sans solde', rtt: 'RTT', formation: 'Formation'
+};
+
+const STATUTS: Record<string, string> = { en_attente: 'En attente', approuve: 'Approuvé', refuse: 'Refusé' };
+
+/** Complète la réponse de l'API avec les noms de champs utilisés par les écrans. */
+const versEcran = (c: any) => ({
+  ...c,
+  type: TYPES[c.type_conge] ?? c.type_conge,
+  typeConge: TYPES[c.type_conge] ?? c.type_conge,
+  statutLabel: STATUTS[c.statut] ?? c.statut,
+  dateDebut: c.date_debut,
+  dateFin: c.date_fin,
+  nbJours: c.nombre_jours,
+  nombreJours: c.nombre_jours,
+  dateDemande: c.date_demande ?? c.created_at,
+  validePar: c.approbateur && { nom: c.approbateur.name, prenom: '' }
+});
 
 @Injectable({
   providedIn: 'root'
@@ -29,12 +51,12 @@ export class CongeService {
         }
       });
     }
-    return this.http.get<any>(`${this.apiUrl}`, { params });
+    return this.http.get<any[]>(`${this.apiUrl}`, { params }).pipe(map(conges => conges.map(versEcran)));
   }
   
   // Get pending congés (matches Laravel route: /admin/conges/pending)
   getCongesPending(): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/pending`);
+    return this.http.get<any[]>(`${this.apiUrl}/pending`).pipe(map(conges => conges.map(versEcran)));
   }
   
   // Get approved congés (matches Laravel route: /admin/conges/approved)
