@@ -22,11 +22,11 @@ class JournalAudit
         $action = self::ACTIONS[$request->method()] ?? null;
         $user = $request->user();
         // Consultations envoyées en POST : rien n'est modifié
-        $lecture = $request->is('api/admin/logs/*', 'api/admin/reports/*', 'api/rh/rapports/*');
+        $lecture = $request->is('api/admin/logs/*');
         // Connexion et déconnexion sont tracées par AuthController
         $session = $request->is('api/auth/login', 'api/auth/register', 'api/auth/logout');
 
-        if ($action && $user && !$lecture && !$session && $response->isSuccessful()) {
+        if ($action && $user && !$lecture && !$session && !$request->boolean('essai') && $response->isSuccessful()) {
             try {
                 $segments = array_values(array_diff($request->segments(), ['api', 'admin', 'rh']));
                 AuditLog::enregistrer($request, $user, $action, $segments[0] ?? 'api', $request->method() . ' /' . $request->path());

@@ -5,7 +5,7 @@
     <title>Bulletin de Paie</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'DejaVu Sans', Arial, sans-serif;
             font-size: 12px;
             margin: 0;
             padding: 20px;
@@ -49,103 +49,57 @@
         }
     </style>
 </head>
+@php($euros = fn ($v) => number_format((float) $v, 2, ',', ' ') . ' €')
 <body>
     <div class="header">
-        <h1>BULLETIN DE PAIE</h1>
+        <h1>Bulletin de paie</h1>
         <h2>{{ $periode['mois_nom'] }} {{ $periode['annee'] }}</h2>
+        @if($bulletin->statut === 'brouillon')<strong>Brouillon, non validé</strong>@endif
     </div>
 
     <div class="company-info">
-        <strong>Entreprise:</strong> Votre Entreprise<br>
-        <strong>Adresse:</strong> Adresse de l'entreprise<br>
-        <strong>SIRET:</strong> 123 456 789 00012
+        <strong>{{ $entreprise['nom'] }}</strong><br>
+        {{ $entreprise['adresse'] }}<br>
+        {{ $entreprise['telephone'] }} {{ $entreprise['email'] }}
     </div>
 
     <div class="employee-info">
-        <h3>Informations Employé</h3>
-        <strong>Nom:</strong> {{ $user->nom }} {{ $user->prenom }}<br>
-        <strong>Email:</strong> {{ $user->email }}<br>
-        <strong>Poste:</strong> {{ $post->titre ?? 'N/A' }}<br>
-        <strong>Département:</strong> {{ $department->name ?? 'N/A' }}<br>
-        <strong>Période:</strong> {{ $periode['mois_nom'] }} {{ $periode['annee'] }}
+        <strong>{{ $employe->prenom }} {{ $employe->nom }}</strong><br>
+        {{ $employe->email }}<br>
+        Poste : {{ $post->titre ?? $employe->poste ?? 'non renseigné' }}<br>
+        Département : {{ $department->name ?? 'non renseigné' }}
     </div>
 
     <table class="salary-table">
-        <thead>
-            <tr>
-                <th>Désignation</th>
-                <th>Base</th>
-                <th>Taux</th>
-                <th>Montant</th>
-            </tr>
-        </thead>
+        <thead><tr><th>Désignation</th><th>Montant</th></tr></thead>
         <tbody>
-            <tr>
-                <td>Salaire de base</td>
-                <td>{{ $bulletin->heures_travaillees }}h</td>
-                <td>-</td>
-                <td>{{ number_format($bulletin->salaire_base, 2) }} €</td>
-            </tr>
+            <tr><td>Salaire de base</td><td>{{ $euros($bulletin->salaire_base) }}</td></tr>
+            @if($bulletin->retenue_absence > 0)
+            <tr><td>Absences non payées</td><td>-{{ $euros($bulletin->retenue_absence) }}</td></tr>
+            @endif
             @if($bulletin->primes > 0)
-            <tr>
-                <td>Primes</td>
-                <td>-</td>
-                <td>-</td>
-                <td>{{ number_format($bulletin->primes, 2) }} €</td>
-            </tr>
+            <tr><td>Primes et heures supplémentaires</td><td>{{ $euros($bulletin->primes) }}</td></tr>
             @endif
             @if($bulletin->bonus > 0)
-            <tr>
-                <td>Bonus</td>
-                <td>-</td>
-                <td>-</td>
-                <td>{{ number_format($bulletin->bonus, 2) }} €</td>
-            </tr>
+            <tr><td>Bonus</td><td>{{ $euros($bulletin->bonus) }}</td></tr>
             @endif
-            <tr class="total-row">
-                <td><strong>Salaire Brut</strong></td>
-                <td>-</td>
-                <td>-</td>
-                <td><strong>{{ number_format($salaire_brut, 2) }} €</strong></td>
-            </tr>
-            <tr>
-                <td>Cotisations sociales</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-{{ number_format($bulletin->cotisations_sociales, 2) }} €</td>
-            </tr>
-            <tr>
-                <td>Impôts</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-{{ number_format($bulletin->impots, 2) }} €</td>
-            </tr>
+            <tr class="total-row"><td>Salaire brut</td><td>{{ $euros($salaire_brut) }}</td></tr>
+            <tr><td>Cotisations sociales</td><td>-{{ $euros($bulletin->cotisations_sociales) }}</td></tr>
+            <tr><td>Impôt sur le revenu</td><td>-{{ $euros($bulletin->impots) }}</td></tr>
             @if($bulletin->deductions > 0)
-            <tr>
-                <td>Autres déductions</td>
-                <td>-</td>
-                <td>-</td>
-                <td>-{{ number_format($bulletin->deductions, 2) }} €</td>
-            </tr>
+            <tr><td>Autres déductions</td><td>-{{ $euros($bulletin->deductions) }}</td></tr>
             @endif
-            <tr class="total-row">
-                <td><strong>Total Déductions</strong></td>
-                <td>-</td>
-                <td>-</td>
-                <td><strong>-{{ number_format($total_deductions, 2) }} €</strong></td>
-            </tr>
-            <tr class="total-row" style="background-color: #e8f5e8;">
-                <td><strong>SALAIRE NET</strong></td>
-                <td>-</td>
-                <td>-</td>
-                <td><strong>{{ number_format($bulletin->salaire_net, 2) }} €</strong></td>
-            </tr>
+            <tr class="total-row"><td>Total des retenues</td><td>-{{ $euros($total_deductions) }}</td></tr>
+            @if($bulletin->remboursements > 0)
+            <tr><td>Remboursements</td><td>{{ $euros($bulletin->remboursements) }}</td></tr>
+            @endif
+            <tr class="total-row"><td>Net à payer</td><td>{{ $euros($bulletin->salaire_net) }}</td></tr>
         </tbody>
     </table>
+    <p>Heures du mois : {{ number_format($bulletin->heures_travaillees, 2, ',', ' ') }} h</p>
 
     <div class="footer">
-        <p>Bulletin généré le {{ date('d/m/Y à H:i') }}</p>
-        <p>Ce document est confidentiel et ne doit pas être divulgué à des tiers.</p>
+        <p>Calcul simplifié, sans valeur légale. Édité le {{ now('Europe/Paris')->format('d/m/Y') }}.</p>
     </div>
 </body>
 </html>

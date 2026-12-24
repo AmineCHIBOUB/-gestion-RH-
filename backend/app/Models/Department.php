@@ -43,4 +43,9 @@ class Department extends Model
     {
         return $this->hasMany(Post::class);
     }
+
+    public function employes(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Employe::class);
+    }
 }

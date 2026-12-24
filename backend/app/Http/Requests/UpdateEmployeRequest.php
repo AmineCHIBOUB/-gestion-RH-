@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use App\Models\Employe;
 use Illuminate\Validation\Rule;
 
 class UpdateEmployeRequest extends FormRequest
@@ -25,35 +26,21 @@ class UpdateEmployeRequest extends FormRequest
      */
     public function rules(): array
     {
-        $employeId = $this->route('employe');
-        
+        $employe = Employe::find($this->route('employe'));
+
         return [
             'nom' => 'sometimes|required|string|max:255|regex:/^[a-zA-ZÀ-ÿ\s\-\']+$/',
             'prenom' => 'sometimes|required|string|max:255|regex:/^[a-zA-ZÀ-ÿ\s\-\']+$/',
-            'email' => [
-                'sometimes',
-                'required',
-                'email:rfc,dns',
-                'max:255',
-                Rule::unique('employes', 'email')->ignore($employeId)
-            ],
-            'telephone' => 'sometimes|required|string|max:20|regex:/^[0-9+\-\s\.\(\)]+$/',
-            'adresse' => 'sometimes|required|string|max:500',
-            'poste' => 'sometimes|required|string|max:255|in:Développeur,Designer,Manager,RH,Comptable,Commercial,Stagiaire,Consultant',
+            'email' => ['sometimes', 'required', 'email', 'max:255', Rule::unique('employes')->ignore($employe?->id), Rule::unique('users')->ignore($employe?->user_id)],
+            'telephone' => 'sometimes|nullable|string|max:20|regex:/^[0-9+\-\s\.\(\)]+$/',
+            'adresse' => 'sometimes|nullable|string|max:500',
+            'post_id' => 'sometimes|nullable|exists:posts,id',
+            'department_id' => 'sometimes|nullable|exists:departments,id',
             'salaire' => 'sometimes|required|numeric|min:1000|max:200000',
             'date_embauche' => 'sometimes|required|date|before_or_equal:today|after:1900-01-01',
-            'numero_securite_sociale' => [
-                'sometimes',
-                'required',
-                'string',
-                'size:15',
-                'regex:/^[0-9]{15}$/',
-                Rule::unique('employes', 'numero_securite_sociale')->ignore($employeId)
-            ],
-            'statut' => 'sometimes|nullable|in:actif,inactif,conge',
-            'user_name' => 'sometimes|required|string|max:255|min:2',
-            'user_password' => 'sometimes|nullable|string|min:8|max:255|confirmed',
-            'user_password_confirmation' => 'sometimes|nullable|string'
+            'numero_securite_sociale' => ['sometimes', 'required', 'string', 'regex:/^[0-9]{13,15}$/', Rule::unique('employes')->ignore($employe?->id)],
+            'statut' => 'sometimes|required|in:actif,inactif,suspendu',
+            'user_name' => 'sometimes|nullable|string|max:255|min:2',
         ];
     }
 

@@ -64,34 +64,6 @@ class AuthController extends Controller
     }
 
     /**
-     * Inscription d'un nouvel utilisateur
-     */
-    public function register(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
-
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            // L'inscription publique crée toujours un employé, les autres rôles sont attribués par un admin
-            'role' => 'employe',
-        ]);
-
-        AuditLog::enregistrer($request, $user, 'CREATE', 'auth', 'Inscription');
-
-        return response()->json([
-            'message' => 'Inscription réussie',
-            'user' => $user,
-            'token' => $user->createToken('auth-token')->plainTextToken
-        ], 201);
-    }
-
-    /**
      * Obtenir les informations de l'utilisateur connecté
      */
     public function user(Request $request)

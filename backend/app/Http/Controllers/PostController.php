@@ -90,6 +90,7 @@ class PostController extends Controller
      */
     public function destroy(Post $post): JsonResponse
     {
+        abort_if(\App\Models\Employe::where('post_id', $post->id)->exists(), 422, 'Ce poste est occupé : changez d’abord le poste des employés concernés.');
         $post->delete();
 
         return response()->json([

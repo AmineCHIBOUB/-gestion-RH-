@@ -25,6 +25,8 @@ class BulletinPaie extends Model
         'cotisations_sociales',
         'impots',
         'salaire_net',
+        'retenue_absence',
+        'remboursements',
         'statut',
         'date_generation'
     ];
@@ -44,7 +46,7 @@ class BulletinPaie extends Model
     /** Le brut n'est pas stocké : il se calcule. */
     public function getSalaireBrutAttribute(): float
     {
-        return round($this->salaire_base + $this->primes + $this->bonus, 2);
+        return round($this->salaire_base - $this->retenue_absence + $this->primes + $this->bonus, 2);
     }
 
     // Relations

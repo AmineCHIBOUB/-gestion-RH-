@@ -47,4 +47,12 @@ class Notification extends Model
     {
         $this->update(['read_at' => now()]);
     }
+
+    /** Prévient un utilisateur. $lien : page de l'interface à ouvrir. */
+    public static function envoyer(?int $userId, string $titre, string $message, string $lien): void
+    {
+        if ($userId) {
+            self::create(['user_id' => $userId, 'title' => $titre, 'message' => $message, 'type' => 'info', 'data' => ['lien' => $lien]]);
+        }
+    }
 }

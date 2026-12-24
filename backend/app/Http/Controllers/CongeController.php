@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Conge;
+use App\Models\Notification;
+use App\Models\Parametre;
 use App\Models\Employe;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
@@ -160,10 +162,14 @@ class CongeController extends Controller
     {
         $conge = Conge::findOrFail($id);
         
+        abort_unless($conge->statut === 'en_attente', 422, 'Cette demande a déjà reçu une réponse.');
+
         $conge->update([
             'statut' => 'approuve',
             'approuve_par' => Auth::id()
         ]);
+
+        Notification::envoyer($conge->employe->user_id, 'Congé approuvé', "Votre congé du {$conge->date_debut->format('d/m/Y')} a été approuvé.", '/employe/conges');
 
         return response()->json([
             'message' => 'Congé approuvé avec succès',
@@ -178,10 +184,14 @@ class CongeController extends Controller
     {
         $conge = Conge::findOrFail($id);
         
+        abort_unless($conge->statut === 'en_attente', 422, 'Cette demande a déjà reçu une réponse.');
+
         $conge->update([
             'statut' => 'refuse',
             'approuve_par' => Auth::id()
         ]);
+
+        Notification::envoyer($conge->employe->user_id, 'Congé refusé', "Votre congé du {$conge->date_debut->format('d/m/Y')} a été refusé.", '/employe/conges');
 
         return response()->json([
             'message' => 'Congé refusé',
@@ -230,13 +240,15 @@ public function myConges()
         }
         
         // Calculer le solde de congés
-        $soldeInitial = 25; // 25 jours par défaut par an
+        $soldeInitial = (int) Parametre::lire('entreprise')['jours_conges'];
         $congesApprouves = Conge::where('employe_id', $employe->id)
+            ->where('type_conge', 'conge_paye')
             ->where('statut', 'approuve')
             ->whereYear('date_debut', date('Y'))
             ->sum('nombre_jours');
             
         $congesEnAttente = Conge::where('employe_id', $employe->id)
+            ->where('type_conge', 'conge_paye')
             ->where('statut', 'en_attente')
             ->whereYear('date_debut', date('Y'))
             ->sum('nombre_jours');
