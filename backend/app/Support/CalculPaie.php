@@ -85,7 +85,7 @@ class CalculPaie
             ->whereDate('date_debut', '<=', $fin)->whereDate('date_fin', '>=', $debut)->get();
         foreach ($conges as $conge) {
             for ($jour = $conge->date_debut->copy()->max($debut); $jour <= $conge->date_fin && $jour <= $fin; $jour = $jour->copy()->addDay()) {
-                if (!$jour->isWeekend()) {
+                if (JoursOuvres::estOuvre($jour)) {
                     if ($conge->type_conge === 'conge_sans_solde') {
                         $sansSolde[$jour->format('Y-m-d')] = true;
                     } else {

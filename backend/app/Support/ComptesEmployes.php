@@ -19,7 +19,7 @@ class ComptesEmployes
     {
         $motDePasse = Str::password(14, symbols: false);
         $user = User::create([
-            'name' => $d['user_name'] ?? "{$d['prenom']} {$d['nom']}",
+            'name' => ($d['user_name'] ?? '') ?: "{$d['prenom']} {$d['nom']}",
             'first_name' => $d['prenom'], 'last_name' => $d['nom'], 'email' => $d['email'], 'phone' => $d['telephone'] ?? null,
             'password' => Hash::make($motDePasse), 'role' => 'employe',
             'department_id' => $d['department_id'], 'post_id' => $d['post_id'],

@@ -19,7 +19,7 @@ class CongeController extends Controller
      */
     public function index()
     {
-        $conges = Conge::with(['employe', 'approbateur'])->orderBy('created_at', 'desc')->get();
+        $conges = Conge::with(['employe.post:id,titre', 'approbateur:id,name'])->orderBy('date_debut', 'desc')->get();
         return response()->json($conges);
     }
 

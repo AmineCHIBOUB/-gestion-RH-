@@ -39,3 +39,5 @@ form > button { height: 50px; font-size: 1rem; }
   app-frise-mois { display: none; }
   .acces { place-items: start center; padding: 32px 24px; }
 }
+
+.demo { display: grid; gap: 8px; margin-top: 8px; padding: 16px; border-radius: var(--rayon); background: var(--petrole-pale); }

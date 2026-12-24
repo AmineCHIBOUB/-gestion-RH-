@@ -1,34 +1,15 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { ActivatedRouteSnapshot, CanActivateFn, Router } from '@angular/router';
 import { map, take } from 'rxjs/operators';
+import { AuthService } from '../services/auth.service';
 
-export const RoleGuard: CanActivateFn = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
-  const authService = inject(AuthService);
+/** Confort d'affichage : c'est l'API qui protège réellement les données. */
+export const RoleGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
   const router = inject(Router);
-  
-  const requiredRoles = route.data?.['roles'] as string[];
-  
-  if (!requiredRoles || requiredRoles.length === 0) {
-    return true;
-  }
+  const roles = route.data['roles'] as string[];
 
-  return authService.user$.pipe(
+  return inject(AuthService).user$.pipe(
     take(1),
-    map(user => {
-      if (!user) {
-        router.navigate(['/auth/login']);
-        return false;
-      }
-
-      const hasRequiredRole = requiredRoles.includes(user.role);
-
-      if (!hasRequiredRole) {
-        router.navigate(['/unauthorized']);
-        return false;
-      }
-
-      return true;
-    })
+    map(user => !user ? router.parseUrl('/login') : roles.includes(user.role) || router.parseUrl(`/${user.role}`))
   );
 };

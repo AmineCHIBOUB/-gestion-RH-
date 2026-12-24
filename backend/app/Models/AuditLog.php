@@ -20,7 +20,7 @@ class AuditLog extends Model
             'action' => $action,
             'resource' => mb_substr($resource, 0, 50),
             'details' => $details === null ? null : mb_substr($details, 0, 255),
-            'ip_address' => $request->ip(),
+            'ip_address' => config('app.demo') ? null : $request->ip(), // pas d'adresse de visiteur conservée en démo
         ]);
     }
 }

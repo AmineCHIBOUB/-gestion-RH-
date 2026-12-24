@@ -12,7 +12,6 @@ import { MatSelectModule } from '@angular/material/select'; // Module manquant p
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCardModule } from '@angular/material/card';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { LogService } from '../../../services/log.service';
@@ -35,7 +34,6 @@ import { AuditLog, AuditFilters } from '../../../interfaces/admin.interfaces';
     MatProgressSpinnerModule,
     MatCardModule,
     MatDatepickerModule,
-    MatNativeDateModule,
     MatChipsModule
   ],
   templateUrl: './audit-logs.component.html',

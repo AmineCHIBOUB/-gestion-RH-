@@ -18,6 +18,7 @@ use App\Models\Pointage;
 use App\Models\Post;
 use App\Models\User;
 use App\Support\CalculPaie;
+use App\Support\JoursOuvres;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
@@ -72,7 +73,7 @@ class DemoSeeder extends Seeder
             [2, 2, 5, 'conge_paye', 'approuve', 'Séjour à la montagne'], [4, 1, 3, 'formation', 'approuve', 'Formation relation client'], [0, 4, 5, 'conge_paye', 'en_attente', 'Vacances'],
             [5, 3, 1, 'rtt', 'en_attente', 'Rendez-vous personnel'], [1, 5, 4, 'conge_paye', 'en_attente', 'Vacances scolaires'], [3, 0, 2, 'conge_paye', 'refuse', 'Demande tardive']] as [$i, $semaine, $jours, $type, $statut, $motif]) {
             $debut = $lundi->copy()->addWeeks($semaine);
-            Conge::create(['employe_id' => $employes[$i]->id, 'type_conge' => $type, 'date_debut' => $debut, 'date_fin' => $debut->copy()->addDays($jours - 1), 'nombre_jours' => $jours,
+            Conge::create(['employe_id' => $employes[$i]->id, 'type_conge' => $type, 'date_debut' => $debut, 'date_fin' => $debut->copy()->addDays($jours - 1), 'nombre_jours' => JoursOuvres::compter($debut, $debut->copy()->addDays($jours - 1)),
                 'motif' => $motif, 'statut' => $statut, 'date_demande' => $debut->copy()->subWeeks(4)->min(now()), 'approuve_par' => $statut === 'en_attente' ? null : $rh->id]);
         }
     }
@@ -83,7 +84,7 @@ class DemoSeeder extends Seeder
         foreach ($employes as $i => $e) {
             $conges = Conge::where('employe_id', $e->id)->where('statut', 'approuve')->get();
             for ($jour = now()->subWeeks(12)->startOfWeek(); $jour < today(); $jour = $jour->copy()->addDay()) {
-                if ($jour->isWeekend()) {
+                if (!JoursOuvres::estOuvre($jour)) {
                     continue;
                 }
                 $hasard = mt_rand(1, 100);
@@ -174,6 +175,6 @@ class DemoSeeder extends Seeder
         foreach ($employes as $e) {
             Notification::envoyer($e->user_id, 'Bienvenue', 'Vos bulletins, vos congés et vos documents sont ici.', '/employe/dashboard');
         }
-        Notification::envoyer($rh->id, 'Demandes de congé', 'Trois demandes attendent votre réponse.', '/rh/conges/validation');
+        Notification::envoyer($rh->id, 'Demandes de congé', 'Trois demandes attendent votre réponse.', '/rh/conges');
     }
 }

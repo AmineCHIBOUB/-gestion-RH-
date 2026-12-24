@@ -19,12 +19,18 @@ use App\Http\Controllers\RecrutementController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::pattern('id', '[0-9]+');
 
 // --- Public ---------------------------------------------------------------
 Route::get('health', fn () => response()->json(['status' => 'OK', 'timestamp' => now()]));
+Route::get('demo', fn () => ['mot_de_passe' => config('app.demo') ? 'password123' : null, 'comptes' => config('app.demo') ? [
+    ['role' => 'Administrateur', 'email' => 'admin@admin.com'],
+    ['role' => 'Ressources humaines', 'email' => 'rh@rh.com'],
+    ['role' => 'Employé', 'email' => 'employe@employe.com'],
+] : []]);
 // Pas d'inscription libre : les comptes sont créés par les RH ou l'administrateur
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 
@@ -154,13 +160,11 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::controller(AdminController::class)->group(function () {
         Route::get('dashboard/stats', 'dashboardStats');
         Route::get('system/health', 'systemHealth');
-        Route::get('users', 'getUsers');
-        Route::post('users', 'createUser');
-        Route::put('users/{user}', 'updateUser');
-        Route::delete('users/{user}', 'deleteUser');
-        Route::patch('users/{user}/toggle-status', 'toggleUserStatus');
-        Route::patch('users/{user}/reset-password', 'resetUserPassword');
     });
+
+    Route::apiResource('users', UserController::class)->except('show');
+    Route::patch('users/{user}/toggle-status', [UserController::class, 'basculer']);
+    Route::patch('users/{user}/reset-password', [UserController::class, 'reinitialiserMotDePasse']);
 
     Route::get('roles', [RoleController::class, 'index']);
     Route::get('rapports/{nom}', [ReportController::class, 'admin']);
@@ -180,3 +184,5 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('donnees/import', [DonneesController::class, 'importer']);
     Route::get('donnees/export/{type}', [DonneesController::class, 'exporter']);
 });
+
+Route::any('{adresse}', fn () => response()->json(['message' => 'Adresse inconnue.'], 404))->where('adresse', '.*');

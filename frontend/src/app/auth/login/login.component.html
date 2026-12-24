@@ -33,6 +33,11 @@
       <button mat-flat-button color="primary" type="submit" [disabled]="isLoading">
         {{ isLoading ? 'Connexion…' : 'Se connecter' }}
       </button>
+
+      <div class="demo" *ngIf="demo.comptes.length">
+        <p><strong>Démonstration</strong> : entreprise fictive, remise à zéro régulièrement. Ne saisissez aucune vraie donnée.</p>
+        <button type="button" class="btn" *ngFor="let c of demo.comptes" [disabled]="isLoading" (click)="essayer(c.email)">{{ c.role }}</button>
+      </div>
     </form>
   </section>
 </main>

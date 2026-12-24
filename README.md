@@ -5,48 +5,52 @@ Application web de gestion des ressources humaines : dossiers des employés, con
 ## Fonctionnalités
 
 **Espace employé**
-- Consultation et modification de son profil
-- Demandes de congé, suivi et solde de congés
-- Pointage et feuilles de temps
-- Consultation et téléchargement de ses bulletins de paie (PDF)
+- Demandes de congé, avec calcul des jours travaillés (week-ends et jours fériés exclus) et solde
+- Feuilles de temps par semaine, envoyées aux RH pour validation
+- Bulletins de paie en PDF, documents personnels et partagés, annonces, notifications
 
 **Espace RH**
-- Gestion des dossiers employés et des pièces jointes
-- Validation ou refus des demandes de congé, calendrier des absences
-- Suivi des présences et rapports (présences, congés, paie)
-- Génération des bulletins de paie et export Excel
+- Dossiers des employés et leurs documents
+- Validation des congés et des feuilles de temps, calendrier des absences
+- Pointage de la journée, registre des présences, import CSV
+- Paie du mois : éléments variables, calcul, vérification, validation, export
+- Recrutement : offres, candidatures suivies par étape, CV et entretiens
+- Rapports (effectifs, congés, présences, absences, paie), exportables en CSV
 
 **Espace administrateur**
-- Gestion des utilisateurs, des rôles et des permissions
-- Départements et postes
-- Paramètres généraux et paramètres de paie
-- Journaux d'activité et d'audit
+- Comptes et rôles, départements et postes
+- Paramètres de l'entreprise et taux de paie, import et export des données
+- Rapports d'usage et de coûts, journal des actions et journal système
 
 **Sécurité**
-- Authentification par jeton (Laravel Sanctum)
-- Contrôle d'accès par rôle sur l'API : administrateur, RH, employé
-- Un employé ne peut modifier ou annuler que ses propres demandes de congé
+- Jetons Laravel Sanctum, limités dans le temps et révoqués à la désactivation d'un compte
+- Droits vérifiés par l'API à chaque requête : un employé n'accède qu'à ses propres données
+- Fichiers stockés hors du dossier public ; mots de passe provisoires aléatoires, affichés une seule fois
+
+La paie est un **calcul simplifié** (un taux de cotisations, un taux d'impôt). Elle ne remplace pas un logiciel de paie déclaré.
 
 ## Stack technique
 
 | Partie | Technologies |
 |---|---|
-| Backend | PHP 8.1, Laravel 10, API REST, Laravel Sanctum, DomPDF, Laravel Excel |
-| Frontend | Angular 20, TypeScript |
-| Base de données | MySQL |
+| API | PHP 8.1+, Laravel 10, Sanctum, DomPDF |
+| Interface | Angular 20, TypeScript, Angular Material, Chart.js |
+| Base de données | MySQL ou MariaDB (SQLite pour les tests et la démonstration) |
+| Tests | PHPUnit |
 
 ## Structure
 
 ```
 backend/    API Laravel
 frontend/   Application Angular
+deploiement/ Fichiers utilisés par l'image Docker
 ```
 
 ## Installation
 
 ### Prérequis
 
-PHP 8.1+, Composer, Node.js 20+, Angular CLI, MySQL.
+PHP 8.1+, Composer, Node.js 20+, MySQL ou MariaDB.
 
 ### Backend
 
@@ -61,7 +65,6 @@ Dans `.env`, configurer la base de données MySQL (`DB_DATABASE`, `DB_USERNAME`,
 
 ```bash
 php artisan migrate --seed
-php artisan storage:link
 php artisan serve
 ```
 
@@ -79,13 +82,28 @@ L'application est disponible sur `http://localhost:4200`.
 
 ## Comptes de démonstration
 
-La commande `php artisan migrate --seed` crée trois comptes, à n'utiliser qu'en local :
+`php artisan migrate --seed` crée une petite entreprise fictive. Mot de passe commun : `password123`.
 
-| Rôle | E-mail | Mot de passe |
-|---|---|---|
-| Administrateur | admin@admin.com | password123 |
-| RH | rh@rh.com | password123 |
-| Employé | employe@employe.com | password123 |
+| Rôle | E-mail |
+|---|---|
+| Administrateur | admin@admin.com |
+| RH | rh@rh.com |
+| Employé | employe@employe.com |
+
+Ces comptes sont publics : pour une vraie utilisation, installer sans `--seed` ou changer tous les mots de passe.
+
+## Tests
+
+```bash
+cd backend
+php artisan test
+```
+
+## Démonstration en ligne
+
+`Dockerfile` construit une seule image qui contient l'API et l'interface. `render.yaml` la décrit pour [Render](https://render.com) (offre gratuite) : *New > Blueprint*, puis choisir ce dépôt.
+
+Avec `APP_DEMO=true`, la base est recréée à chaque démarrage puis toutes les six heures, les comptes de démonstration s'affichent sur la page de connexion, et le changement des mots de passe comme l'envoi de documents sont bloqués.
 
 ## Auteur
 

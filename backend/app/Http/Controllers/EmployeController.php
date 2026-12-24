@@ -41,7 +41,7 @@ class EmployeController extends Controller
             $employe->update($d);
             // Le compte de connexion suit la fiche
             $employe->user?->update([
-                'name' => $d['user_name'] ?? $employe->user->name, 'first_name' => $employe->prenom, 'last_name' => $employe->nom,
+                'name' => ($d['user_name'] ?? '') ?: "$employe->prenom $employe->nom", 'first_name' => $employe->prenom, 'last_name' => $employe->nom,
                 'email' => $employe->email, 'department_id' => $employe->department_id, 'post_id' => $employe->post_id,
             ]);
         });

@@ -8,6 +8,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MosaiqueComponent } from '../../shared/mosaique/mosaique.component';
 import { FriseMoisComponent } from '../../shared/frise-mois/frise-mois.component';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 import { AuthService, AuthResponse } from '../../core/services/auth.service';
 
 @Component({
@@ -31,18 +33,27 @@ export class LoginComponent implements OnInit {
   isLoading = false;
   hidePassword = true;
   erreur = '';
+  demo: { mot_de_passe: string | null; comptes: { role: string; email: string }[] } = { mot_de_passe: null, comptes: [] };
 
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private http: HttpClient
   ) {}
 
   ngOnInit(): void {
+    // Vide hors démonstration publique : la page reste celle d'une vraie connexion
+    this.http.get<typeof this.demo>(`${environment.apiUrl}/demo`).subscribe({ next: demo => this.demo = demo, error: () => {} });
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]]
     });
+  }
+
+  essayer(email: string): void {
+    this.loginForm.setValue({ email, password: this.demo.mot_de_passe });
+    this.onSubmit();
   }
 
   onSubmit(): void {

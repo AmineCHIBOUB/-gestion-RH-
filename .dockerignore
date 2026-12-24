@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/vendor
+**/dist
+**/.angular
+**/.env
+backend/storage/logs/*
+backend/storage/app/*
+backend/database/*.sqlite
+backend/tests

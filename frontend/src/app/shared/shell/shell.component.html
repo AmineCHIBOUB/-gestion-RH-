@@ -28,7 +28,7 @@
         </button>
         <ul [id]="'groupe-' + i" [hidden]="groupeOuvert !== g.titre">
           <li *ngFor="let l of g.liens">
-            <a class="sous-entree" [routerLink]="l.route" routerLinkActive="actif" ariaCurrentWhenActive="page">{{ l.titre }}</a>
+            <a class="sous-entree" [routerLink]="l.route" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">{{ l.titre }}</a>
           </li>
         </ul>
       </ng-container>
@@ -36,9 +36,11 @@
   </ul>
 
   <div class="pied">
+    <button type="button" class="entree" (click)="voirNotifications()"><mat-icon>notifications_none</mat-icon>Notifications<b class="compteur" *ngIf="nonLues()">{{ nonLues() }}</b></button>
     <a *ngIf="autreEspace" class="entree" [routerLink]="autreEspace.route"><mat-icon>swap_horiz</mat-icon>{{ autreEspace.nom }}</a>
     <div class="compte" *ngIf="utilisateur$ | async as u">
       <div><strong>{{ u.name }}</strong><span>{{ u.email }}</span></div>
+      <a routerLink="/compte/mot-de-passe" title="Changer mon mot de passe"><mat-icon>key</mat-icon><span class="masque">Changer mon mot de passe</span></a>
       <button type="button" (click)="deconnexion()" title="Se déconnecter"><mat-icon>logout</mat-icon><span class="masque">Se déconnecter</span></button>
     </div>
   </div>
@@ -47,3 +49,12 @@
 <main #contenu id="contenu" tabindex="-1">
   <div class="page"><router-outlet /></div>
 </main>
+
+<app-fenetre *ngIf="ouvertes()" titre="Notifications" (fermer)="ouvertes.set(false)">
+  <div class="modal-body">
+    <ul class="lignes" *ngIf="notifications().length; else rien">
+      <li *ngFor="let n of notifications()"><a [routerLink]="n.data?.lien || '/'" (click)="ouvertes.set(false)"><span>{{ n.title }}<small>{{ n.message }}</small></span><small>{{ n.created_at | date:'d MMM' }}</small></a></li>
+    </ul>
+    <ng-template #rien><p class="vide">Aucune notification.</p></ng-template>
+  </div>
+</app-fenetre>

@@ -212,6 +212,7 @@ class ModulesRhTest extends TestCase
         $this->assertFalse(Hash::check('0612345678', $user->password));
         $this->assertTrue(Hash::check($r->json('mot_de_passe_provisoire'), $user->password));
 
+        $this->assertSame('Zoé Petit', $user->name);
         $id = $r->json('employe.id');
         $this->putJson("/api/admin/employes/$id", ['email' => 'zoe.petit@example.com'])->assertOk();
         $this->assertSame('zoe.petit@example.com', $user->fresh()->email);
@@ -261,5 +262,55 @@ class ModulesRhTest extends TestCase
             $this->assertNotEmpty($this->get("/api/admin/donnees/export/$type")->assertOk()->streamedContent());
         }
         $this->getJson('/api/rh/rapports/finances')->assertNotFound(); // rapport réservé à l'administrateur
+    }
+
+    public function test_la_demonstration_publique_protege_ses_comptes(): void
+    {
+        $this->getJson('/api/demo')->assertOk()->assertJsonPath('mot_de_passe', null)->assertJsonCount(0, 'comptes');
+        config(['app.demo' => true]);
+        $this->getJson('/api/demo')->assertJsonCount(3, 'comptes');
+        Sanctum::actingAs(User::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => 'x', 'role' => 'admin']));
+        $this->putJson('/api/auth/change-password', [])->assertForbidden();
+        $this->deleteJson("/api/admin/users/{$this->lea->id}")->assertForbidden();
+        $this->postJson('/api/rh/documents', [])->assertForbidden();
+        $this->getJson('/api/admin/employes')->assertOk();
+        $this->assertDatabaseMissing('audit_logs', ['ip_address' => '127.0.0.1']);
+    }
+
+    public function test_une_demande_de_conge_ne_compte_que_les_jours_travailles(): void
+    {
+        $this->travelTo('2027-03-01');
+        Sanctum::actingAs($this->lea);
+        $demande = fn (string $du, string $au, array $plus = []) => $this->postJson('/api/admin/conges', $plus + ['type_conge' => 'conge_paye', 'date_debut' => $du, 'date_fin' => $au]);
+        // Du vendredi 26 au mardi 30 mars 2027 : le week-end et le lundi de Pâques ne comptent pas
+        $demande('2027-03-26', '2027-03-30', ['employe_id' => $this->tom->employe->id])->assertCreated()->assertJsonPath('conge.nombre_jours', 2)
+            ->assertJsonPath('conge.employe_id', $this->lea->employe->id); // jamais au nom d'un collègue
+        $demande('2027-03-30', '2027-04-02')->assertStatus(422); // chevauchement
+        $demande('2027-04-05', '2027-04-05')->assertCreated()->assertJsonPath('conge.nombre_jours', 1);
+        $demande('2027-04-10', '2027-04-11')->assertStatus(422); // un week-end
+    }
+
+    public function test_l_administrateur_gere_les_comptes_sans_se_bloquer(): void
+    {
+        $admin = User::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => 'x', 'role' => 'admin']);
+        Sanctum::actingAs($admin);
+        $base = ['first_name' => 'Iris', 'last_name' => 'Noir', 'email' => 'iris@example.com'];
+        $this->postJson('/api/admin/users', $base + ['role' => 'employe'])->assertStatus(422);
+        $r = $this->postJson('/api/admin/users', $base + ['role' => 'rh'])->assertCreated();
+        $iris = User::find($r->json('id'));
+        $this->assertTrue(Hash::check($r->json('mot_de_passe_provisoire'), $iris->password));
+        $iris->createToken('x');
+        $mdp = $this->patchJson("/api/admin/users/$iris->id/reset-password")->assertOk()->json('mot_de_passe_provisoire');
+        $this->assertTrue(Hash::check($mdp, $iris->fresh()->password));
+        $this->assertSame(0, $iris->tokens()->count());
+
+        $this->putJson("/api/admin/users/{$this->lea->id}", ['first_name' => 'Léa', 'last_name' => 'Test', 'email' => 'lea.test@example.com', 'role' => 'employe'])->assertNoContent();
+        $this->assertSame('lea.test@example.com', $this->lea->employe->fresh()->email);
+        $this->deleteJson("/api/admin/users/{$this->lea->id}")->assertStatus(409);
+        $this->deleteJson("/api/admin/users/$iris->id")->assertNoContent();
+
+        $this->patchJson("/api/admin/users/$admin->id/toggle-status")->assertStatus(422);
+        $this->deleteJson("/api/admin/users/$admin->id")->assertStatus(422);
+        $this->putJson("/api/admin/users/$admin->id", ['first_name' => 'Admin', 'email' => 'admin@example.com', 'role' => 'rh'])->assertStatus(422);
     }
 }

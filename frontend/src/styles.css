@@ -1,7 +1,6 @@
 @import '@fontsource-variable/hanken-grotesk/index.css';
 @import '@fontsource-variable/bricolage-grotesque/index.css';
 @import 'material-icons/iconfont/filled.css';
-@import '../node_modules/angular-calendar/css/angular-calendar.css';
 
 /* ==========================================================================
    Système visuel. Les composants ne contiennent que leur mise en page :
@@ -275,6 +274,11 @@ html .mat-mdc-icon-button.mat-warn { --mat-icon-button-icon-color: var(--rouge);
 .btn-primary:hover:not(:disabled) { background: var(--petrole-fonce); }
 .btn-danger { color: var(--rouge); }
 
+a.btn { text-decoration: none; }
+.btn .mat-icon { width: 20px; height: 20px; font-size: 20px; }
+.btn-icone { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--texte-doux); vertical-align: middle; cursor: pointer; }
+.btn-icone:hover { background: var(--brume); color: var(--petrole); }
+
 /* --- Tableaux -------------------------------------------------------------- */
 
 .table-container, .table-wrapper {
@@ -301,6 +305,13 @@ html :is(.mat-mdc-row, tbody tr):hover { background: var(--fond); }
 html :is(.mat-mdc-row, tbody tr):last-child > td { border-bottom: 0; }
 html .mat-mdc-cell > .mat-mdc-icon-button { margin: -4px 0; }
 html .mat-mdc-paginator { border-top: 1px solid var(--trait); background: none; }
+:is(th, td).nombre { text-align: right; white-space: nowrap; }
+td.fin { text-align: right; white-space: nowrap; }
+.header-actions > .form-control { width: auto; }
+app-import { display: block; margin-top: 24px; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.page > router-outlet + * > div > .entete + .table-container { margin-top: 12px; }
 .sortable, .sortable-header { cursor: pointer; }
 
 .employee-info, .employe-info { display: flex; align-items: center; gap: 10px; }
@@ -456,16 +467,3 @@ html .bandeau .mdc-button:is(.mat-primary, .mat-mdc-outlined-button) {
   .chiffre b { font-size: 1.625rem; }
   .chiffre .mat-icon { position: static; width: 36px; height: 36px; margin-bottom: 10px; font-size: 20px; }
 }
-
-/* --- Calendrier des congés --------------------------------------------------- */
-
-.cal-month-view, .cal-week-view, .cal-day-view { background: var(--papier); }
-.cal-month-view .cal-header .cal-cell { padding: 10px 4px; color: var(--texte-doux); font-weight: 600; }
-.cal-month-view .cal-day-cell { min-height: 92px; }
-.cal-month-view .cal-days, .cal-month-view .cal-cell-row .cal-day-cell:not(:last-child), .cal-month-view .cal-days .cal-cell-row { border-color: var(--trait); }
-.cal-month-view .cal-day-number { font: 600 0.9375rem var(--texte); opacity: 1; }
-.cal-month-view .cal-day-cell.cal-weekend { background: repeating-linear-gradient(-45deg, var(--brume) 0 4px, transparent 4px 8px); }
-.cal-month-view .cal-day-cell.cal-weekend .cal-day-number { color: var(--texte-doux); }
-.cal-month-view .cal-day-cell.cal-today { background: var(--mimosa); }
-.cal-month-view .cal-day-cell.cal-today .cal-day-number { font-size: 0.9375rem; }
-.cal-day-badge { background: var(--petrole); }

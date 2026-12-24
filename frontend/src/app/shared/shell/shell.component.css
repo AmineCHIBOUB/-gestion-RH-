@@ -71,13 +71,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .actif { background: #17596c; color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 var(--mimosa); }
 
 .pied { padding: 12px; border-top: 1px solid #1f5f73; }
+.compteur { margin-left: auto; padding: 1px 8px; border-radius: 10px; background: var(--mimosa); color: var(--encre); font-size: 0.8125rem; }
 .compte { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 4px 4px 12px; }
-.compte div { min-width: 0; }
+.compte div { flex: 1; min-width: 0; }
 .compte strong, .compte span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .compte strong { color: #fff; font-weight: 600; }
 .compte div span { font-size: 0.8125rem; color: #a9c8d2; }
 
-.compte button,
+.compte button, .compte > a,
 .barre button {
   display: grid;
   place-items: center;
@@ -90,7 +91,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: inherit;
   cursor: pointer;
 }
-.compte button:hover { background: #135468; color: #fff; }
+.compte :is(button, a):hover { background: #135468; color: #fff; }
 
 nav :focus-visible,
 .barre :focus-visible { outline: 2px solid var(--mimosa); outline-offset: -2px; }

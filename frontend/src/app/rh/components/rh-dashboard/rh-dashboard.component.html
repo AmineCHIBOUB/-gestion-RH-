@@ -13,26 +13,27 @@
 
   <ng-container *ngIf="!loading">
     <div class="stats-grid">
-      <a class="chiffre" routerLink="/rh/conges/validation" [class.a-faire]="statistiques.demandesCongesEnAttente"><mat-icon>beach_access</mat-icon><b>{{ statistiques.demandesCongesEnAttente }}</b> {{ statistiques.demandesCongesEnAttente > 1 ? 'congés à valider' : 'congé à valider' }}</a>
+      <a class="chiffre" routerLink="/rh/conges" [class.a-faire]="statistiques.demandesCongesEnAttente"><mat-icon>beach_access</mat-icon><b>{{ statistiques.demandesCongesEnAttente }}</b> {{ statistiques.demandesCongesEnAttente > 1 ? 'congés à valider' : 'congé à valider' }}</a>
       <a class="chiffre" routerLink="/rh/pointage"><mat-icon>how_to_reg</mat-icon><b>{{ statistiques.pointagesAujourdhui }} sur {{ statistiques.employesActifs }}</b> pointés aujourd’hui</a>
       <a class="chiffre" routerLink="/rh/employes"><mat-icon>group</mat-icon><b>{{ statistiques.totalEmployes }}</b> {{ statistiques.totalEmployes > 1 ? 'employés' : 'employé' }}
         <small>{{ statistiques.employesActifs }} actifs</small></a>
+      <a class="chiffre" routerLink="/rh/presences/feuilles-temps"><mat-icon>schedule</mat-icon><b>{{ statistiques.feuilles }}</b> {{ statistiques.feuilles > 1 ? 'feuilles de temps à valider' : 'feuille de temps à valider' }}</a>
     </div>
 
     <div class="colonnes">
       <section>
         <h2>Congés à valider</h2>
         <ul class="lignes" *ngIf="congesAValider.length; else aucun">
-          <li *ngFor="let c of congesAValider; index as i"><i class="initiales ton-{{ i % 5 }}" aria-hidden="true">{{ c.employe?.prenom?.[0] }}{{ c.employe?.nom?.[0] }}</i><span>{{ c.employe?.prenom }} {{ c.employe?.nom }}<small>{{ c.type }}</small></span><small>du {{ c.date_debut | date:'d MMM' }} au {{ c.date_fin | date:'d MMM' }}</small></li>
+          <li *ngFor="let c of congesAValider; index as i"><i class="initiales ton-{{ i % 5 }}" aria-hidden="true">{{ c.employe?.prenom?.[0] }}{{ c.employe?.nom?.[0] }}</i><span>{{ c.employe?.prenom }} {{ c.employe?.nom }}<small>{{ c.nombre_jours }} {{ c.nombre_jours > 1 ? 'jours' : 'jour' }}</small></span><small>du {{ c.date_debut | date:'d MMM' }} au {{ c.date_fin | date:'d MMM' }}</small></li>
         </ul>
         <ng-template #aucun><p class="vide">Aucune demande n’attend votre réponse.</p></ng-template>
-        <a routerLink="/rh/conges/validation">Ouvrir les demandes</a>
+        <a routerLink="/rh/conges">Ouvrir les demandes</a>
       </section>
       <section>
         <h2>Raccourcis</h2>
         <ul class="lignes">
           <li><a routerLink="/rh/employes/nouveau"><mat-icon>person_add</mat-icon><span>Ajouter un employé<small>Créer sa fiche et son compte</small></span></a></li>
-          <li><a routerLink="/rh/gestion-paie/calcul-paie"><mat-icon>payments</mat-icon><span>Générer les bulletins<small>Calculer la paie du mois</small></span></a></li>
+          <li><a routerLink="/rh/paie"><mat-icon>payments</mat-icon><span>Générer les bulletins<small>Calculer la paie du mois</small></span></a></li>
           <li><a routerLink="/rh/conges/calendrier"><mat-icon>calendar_month</mat-icon><span>Calendrier des congés<small>Voir qui est absent, et quand</small></span></a></li>
         </ul>
       </section>

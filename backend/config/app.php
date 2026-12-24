@@ -71,6 +71,10 @@ return [
 
     'timezone' => 'UTC',
 
+    // Démonstration publique : comptes affichés à la connexion, actions sensibles bloquées
+    'proxies' => env('TRUSTED_PROXIES'),
+    'demo' => (bool) env('APP_DEMO', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
@@ -195,7 +199,6 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-        Maatwebsite\Excel\ExcelServiceProvider::class,
     ],
 
     'aliases' => [
