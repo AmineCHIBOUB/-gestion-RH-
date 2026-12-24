@@ -42,8 +42,9 @@ import { AuthService } from '../../../../core/services/auth.service'; // Chemin 
   styleUrls: ['./conges-list.component.css']
 })
 export class CongesListComponent implements OnInit {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  // Rebranchés à chaque fois que le tableau est recréé
+  @ViewChild(MatPaginator) set paginator(paginator: MatPaginator) { this.dataSource.paginator = paginator; }
+  @ViewChild(MatSort) set sort(sort: MatSort) { this.dataSource.sort = sort; }
 
   dataSource = new MatTableDataSource<any>();
   displayedColumns = ['dateDebut', 'dateFin', 'typeConge', 'nbJours', 'statut', 'dateCreation', 'actions'];
@@ -92,8 +93,6 @@ export class CongesListComponent implements OnInit {
         // Fix: Use response.conges instead of response.data
         this.dataSource.data = response.conges || response.data || response;
         this.totalConges = response.total || response.length;
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
         this.loading = false;
       },
       error: (error) => {

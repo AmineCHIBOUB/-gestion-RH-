@@ -5,11 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\DB;
+use App\Models\AuditLog;
 use App\Models\User;
-use Laravel\Sanctum\PersonalAccessToken;
-use Illuminate\Validation\ValidationException;
 use App\Http\Requests\ChangePasswordRequest;
 
 class AuthController extends Controller
@@ -24,46 +21,28 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
     
-        // Vérifier le domaine email
+        $user = User::where('email', $request->email)->first();
 
-    
-        if (Auth::attempt($request->only('email', 'password'))) {
-            $user = Auth::user();
-            
+        // Pas de Auth::attempt : il ouvrirait aussi une session, qui resterait valable après l'expiration du jeton
+        if ($user && Hash::check($request->password, $user->password)) {
+            if (!$user->is_active) {
+                return response()->json(['message' => 'Ce compte est désactivé.'], 403);
+            }
+
             // Load the employee relation
             $user->load('employe');
             
-            try {
-                // Solution simple : création directe du token dans la base
-                $tokenName = 'auth-token';
-                $plainTextToken = \Illuminate\Support\Str::random(40);
-                $hashedToken = hash('sha256', $plainTextToken);
-                
-                // Insérer le token directement dans la table
-                DB::table('personal_access_tokens')->insert([
-                    'tokenable_type' => 'App\\Models\\User',
-                    'tokenable_id' => $user->id,
-                    'name' => $tokenName,
-                    'token' => $hashedToken,
-                    'abilities' => json_encode(['*']),
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-                
-                return response()->json([
-                    'message' => 'Connexion réussie',
-                    'user' => $user,
-                    'token' => $plainTextToken,
-                    'redirect_path' => $this->getRedirectPath($user->role)
-                ]);
-            } catch (\Exception $e) {
-                Log::error('Token creation error: ' . $e->getMessage());
-                return response()->json([
-                    'message' => 'Erreur lors de la création du token: ' . $e->getMessage()
-                ], 500);
-            }
+            $token = $user->createToken('auth-token')->plainTextToken;
+            AuditLog::enregistrer($request, $user, 'LOGIN', 'auth');
+
+            return response()->json([
+                'message' => 'Connexion réussie',
+                'user' => $user,
+                'token' => $token,
+                'redirect_path' => $this->getRedirectPath($user->role)
+            ]);
         }
-    
+
         return response()->json([
             'message' => 'Identifiants incorrects'
         ], 401);
@@ -74,61 +53,14 @@ class AuthController extends Controller
      */
     public function logout(Request $request)
     {
+        AuditLog::enregistrer($request, $request->user(), 'LOGOUT', 'auth');
+
         // Supprimer le token actuel
         $request->user()->currentAccessToken()->delete();
     
         return response()->json([
             'message' => 'Déconnexion réussie'
         ]);
-    }
-
-    /**
-     * Inscription d'un nouvel utilisateur
-     */
-    public function register(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
-
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            // L'inscription publique crée toujours un employé, les autres rôles sont attribués par un admin
-            'role' => 'employe',
-        ]);
-
-        try {
-            // Solution simple : création directe du token dans la base
-            $tokenName = 'auth-token';
-            $plainTextToken = \Illuminate\Support\Str::random(40);
-            $hashedToken = hash('sha256', $plainTextToken);
-            
-            // Insérer le token directement dans la table
-            DB::table('personal_access_tokens')->insert([
-                'tokenable_type' => 'App\\Models\\User',
-                'tokenable_id' => $user->id,
-                'name' => $tokenName,
-                'token' => $hashedToken,
-                'abilities' => json_encode(['*']),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-            
-            return response()->json([
-                'message' => 'Inscription réussie',
-                'user' => $user,
-                'token' => $plainTextToken
-            ], 201);
-        } catch (\Exception $e) {
-            Log::error('Token creation error during registration: ' . $e->getMessage());
-            return response()->json([
-                'message' => 'Erreur lors de la création du token: ' . $e->getMessage()
-            ], 500);
-        }
     }
 
     /**
@@ -160,6 +92,9 @@ class AuthController extends Controller
             $user = User::findOrFail($userId);
             $user->password = $validatedData['new_password'];
             $user->save();
+
+            // Les autres appareils connectés doivent se reconnecter
+            $user->tokens()->whereKeyNot($request->user()->currentAccessToken()->id ?? 0)->delete();
 
             return response()->json([
                 'message' => 'Mot de passe modifié avec succès',

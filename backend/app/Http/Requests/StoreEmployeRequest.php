@@ -27,17 +27,16 @@ class StoreEmployeRequest extends FormRequest
         return [
             'nom' => 'required|string|max:255|regex:/^[a-zA-ZÀ-ÿ\s\-\']+$/',
             'prenom' => 'required|string|max:255|regex:/^[a-zA-ZÀ-ÿ\s\-\']+$/',
-            'email' => 'required|email:rfc,dns|unique:employes,email|max:255',
+            'email' => 'required|email|unique:employes,email|unique:users,email|max:255',
             'telephone' => 'nullable|string|max:20|regex:/^[+]?[0-9\s\-\.\(\)]+$/',
             'adresse' => 'nullable|string|max:500',
-            // Fix: Change from hardcoded strings to foreign key validation
             'post_id' => 'required|exists:posts,id',
             'department_id' => 'required|exists:departments,id',
             'salaire' => 'required|numeric|min:1000|max:200000',
             'date_embauche' => 'required|date|before_or_equal:today|after:1900-01-01',
             'numero_securite_sociale' => 'required|string|regex:/^[0-9]{13,15}$/|unique:employes,numero_securite_sociale',
             'statut' => 'nullable|in:actif,inactif,suspendu',
-            'user_name' => 'required|string|max:255|min:2|unique:users,name',
+            'user_name' => 'nullable|string|max:255|min:2',
         ];
     }
 
@@ -73,13 +72,6 @@ class StoreEmployeRequest extends FormRequest
             'numero_securite_sociale.regex' => 'Le numéro de sécurité sociale doit contenir entre 13 et 15 chiffres.',
             'numero_securite_sociale.unique' => 'Ce numéro de sécurité sociale est déjà utilisé.',
             'statut.in' => 'Le statut sélectionné n\'est pas valide.',
-            'user_name.required' => 'Le nom d\'utilisateur est obligatoire.',
-            'user_name.min' => 'Le nom d\'utilisateur doit contenir au moins 2 caractères.',
-            'user_name.unique' => 'Ce nom d\'utilisateur est déjà utilisé.',
-            'user_password.required' => 'Le mot de passe est obligatoire.',
-            'user_password.min' => 'Le mot de passe doit contenir au moins 8 caractères.',
-            'user_password.confirmed' => 'La confirmation du mot de passe ne correspond pas.',
-            'user_password_confirmation.required' => 'La confirmation du mot de passe est obligatoire.'
         ];
     }
 

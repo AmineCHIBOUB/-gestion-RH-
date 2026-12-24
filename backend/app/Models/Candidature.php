@@ -12,30 +12,34 @@ class Candidature extends Model
 
     protected $fillable = [
         'offre_emploi_id',
-        'candidat_id',
-        'statut',
-        'date_candidature',
+        'nom_candidat',
+        'prenom_candidat',
+        'email_candidat',
+        'telephone_candidat',
         'lettre_motivation',
         'cv_path',
-        'commentaire',
-        'note',
-        'date_entretien'
+        'statut',
+        'date_candidature',
+        'date_entretien',
+        'notes_rh',
     ];
 
     protected $casts = [
-        'date_candidature' => 'datetime',
-        'date_entretien' => 'datetime',
-        'note' => 'integer'
+        'date_candidature' => 'date:Y-m-d',
+        'date_entretien' => 'datetime:Y-m-d\TH:i',
     ];
+
+    protected $hidden = ['cv_path'];
+    protected $appends = ['a_un_cv'];
+
+    public function getAUnCvAttribute(): bool
+    {
+        return (bool) $this->cv_path;
+    }
 
     // Relations
     public function offreEmploi(): BelongsTo
     {
         return $this->belongsTo(OffreEmploi::class);
-    }
-
-    public function candidat(): BelongsTo
-    {
-        return $this->belongsTo(Candidat::class);
     }
 }

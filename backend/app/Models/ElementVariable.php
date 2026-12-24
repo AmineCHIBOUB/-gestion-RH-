@@ -15,11 +15,13 @@ class ElementVariable extends Model
     protected $fillable = [
         'employe_id',
         'bulletin_paie_id',
+        'nom',
+        'description',
         'type',
-        'libelle',
         'montant',
-        'periode',
-        'description'
+        'mois',
+        'annee',
+        'statut',
     ];
 
     protected $casts = [

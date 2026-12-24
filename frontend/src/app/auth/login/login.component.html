@@ -1,48 +1,43 @@
-<div class="login-container">
-  <mat-card class="login-card">
-    <mat-card-header>
-      <mat-card-title>Connexion</mat-card-title>
-      <mat-card-subtitle>Connectez-vous à votre espace</mat-card-subtitle>
-    </mat-card-header>
-    
-    <mat-card-content>
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Email</mat-label>
-          <input matInput 
-                 type="email" 
-                 formControlName="email"
-                 placeholder="utilisateur@admin / @rh / @employe">
-          <mat-icon matSuffix>email</mat-icon>
-          <mat-error>{{ getEmailErrorMessage() }}</mat-error>
-        </mat-form-field>
+<main class="connexion">
+  <section class="presentation">
+    <app-mosaique [colonnes]="6" [lignes]="3" />
+    <div class="texte">
+      <h1>Congés, pointages, bulletins&nbsp;: tout le mois au même endroit.</h1>
+      <app-frise-mois [sombre]="true" />
+    </div>
+  </section>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Mot de passe</mat-label>
-          <input matInput 
-                 [type]="hidePassword ? 'password' : 'text'"
-                 formControlName="password">
-          <button mat-icon-button 
-                  matSuffix 
-                  type="button"
-                  (click)="hidePassword = !hidePassword">
-            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-          </button>
-          <mat-error>{{ getPasswordErrorMessage() }}</mat-error>
-        </mat-form-field>
+  <section class="acces">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <strong class="marque">Gestion RH</strong>
+      <h2>Se connecter</h2>
 
-        <div class="login-actions">
-          <button mat-raised-button 
-                  color="primary" 
-                  type="submit"
-                  [disabled]="!loginForm.valid || isLoading"
-                  class="login-button">
-            <mat-icon [style.display]="isLoading ? 'inline' : 'none'">hourglass_empty</mat-icon>
-            <span [style.display]="!isLoading ? 'inline' : 'none'">Se connecter</span>
-            <span [style.display]="isLoading ? 'inline' : 'none'">Connexion...</span>
-          </button>
-        </div>
-      </form>
-    </mat-card-content>
-  </mat-card>
-</div>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Adresse e-mail</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="username">
+        <mat-error>{{ getEmailErrorMessage() }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" autocomplete="current-password">
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword"
+                [attr.aria-label]="hidePassword ? 'Afficher le mot de passe' : 'Masquer le mot de passe'">
+          <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+        </button>
+        <mat-error>{{ getPasswordErrorMessage() }}</mat-error>
+      </mat-form-field>
+
+      <p class="erreur" role="alert" *ngIf="erreur">{{ erreur }}</p>
+
+      <button mat-flat-button color="primary" type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Connexion…' : 'Se connecter' }}
+      </button>
+
+      <div class="demo" *ngIf="demo.comptes.length">
+        <p><strong>Démonstration</strong> : entreprise fictive, remise à zéro régulièrement. Ne saisissez aucune vraie donnée.</p>
+        <button type="button" class="btn" *ngFor="let c of demo.comptes" [disabled]="isLoading" (click)="essayer(c.email)">{{ c.role }}</button>
+      </div>
+    </form>
+  </section>
+</main>

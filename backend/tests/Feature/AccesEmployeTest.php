@@ -35,7 +35,7 @@ class AccesEmployeTest extends TestCase
     {
         return BulletinPaie::create([
             'employe_id' => $user->employe->id, 'mois' => 1, 'annee' => 2026,
-            'salaire_base' => 2000, 'salaire_net' => 1600,
+            'salaire_base' => 2000, 'salaire_net' => 1600, 'statut' => 'valide',
         ]);
     }
 
@@ -70,11 +70,8 @@ class AccesEmployeTest extends TestCase
     public function test_un_compte_sans_fiche_employe_n_accede_a_aucun_bulletin(): void
     {
         $bulletin = $this->bulletin($this->utilisateur('employe'));
-        $this->postJson('/api/auth/register', [
-            'name' => 'Inconnu', 'email' => 'inconnu@example.com',
-            'password' => 'motdepasse', 'password_confirmation' => 'motdepasse',
-        ])->assertCreated();
-        Sanctum::actingAs(User::firstWhere('email', 'inconnu@example.com'));
+        $this->postJson('/api/auth/register', ['name' => 'Inconnu'])->assertNotFound(); // pas d'inscription libre
+        Sanctum::actingAs(User::factory()->create(['role' => 'employe']));
 
         $this->getJson("/api/bulletins/$bulletin->id/download")->assertNotFound();
     }
@@ -125,8 +122,48 @@ class AccesEmployeTest extends TestCase
     {
         Sanctum::actingAs($this->utilisateur('employe'));
 
-        foreach (['/api/admin/users', '/api/admin/employes', '/api/admin/conges', '/api/bulletins/all'] as $url) {
+        foreach (['/api/admin/users', '/api/admin/employes', '/api/admin/conges', '/api/rh/paie', '/api/rh/documents', '/api/rh/recrutement/candidatures', '/api/rh/rapports/paie', '/api/rh/presences'] as $url) {
             $this->getJson($url)->assertForbidden();
         }
+    }
+
+    public function test_un_employe_se_cree_sans_l_ancien_champ_poste(): void
+    {
+        $employe = Employe::create([
+            'nom' => 'Durand', 'prenom' => 'Léa', 'email' => 'lea@example.com', 'salaire' => 2000,
+            'date_embauche' => '2026-01-01', 'numero_securite_sociale' => 'TEST-1', 'statut' => 'actif',
+        ]);
+
+        $this->assertDatabaseHas('employes', ['id' => $employe->id, 'poste' => null]);
+    }
+
+    public function test_le_rapport_de_paie_additionne_les_bulletins_du_mois(): void
+    {
+        $this->bulletin($this->utilisateur('employe'))->update(['primes' => 150]);
+        $this->bulletin($this->utilisateur('employe'));
+        Sanctum::actingAs($this->utilisateur('rh'));
+
+        $this->getJson('/api/rh/rapports/paie?debut=2026-01-01&fin=2026-01-31')->assertOk()
+            ->assertJsonPath('chiffres.0.valeur', 4150)
+            ->assertJsonPath('chiffres.1.valeur', 3200)
+            ->assertJsonPath('chiffres.2.valeur', 2);
+        $this->getJson('/api/rh/rapports/paie?debut=2026-02-01&fin=2026-02-28')->assertOk()->assertJsonPath('chiffres.2.valeur', 0);
+    }
+
+    public function test_un_employe_consulte_la_liste_et_le_total_de_ses_bulletins(): void
+    {
+        $user = $this->utilisateur('employe');
+        $this->bulletin($user)->update(['primes' => 100]);
+        $this->bulletin($this->utilisateur('employe'));
+        Sanctum::actingAs($user);
+
+        $this->getJson('/api/bulletins/my-bulletins?page=1&limit=12&annee=2026')->assertOk()
+            ->assertJsonCount(1, 'bulletins')
+            ->assertJsonPath('bulletins.0.periode', 'Janvier 2026')
+            ->assertJsonPath('bulletins.0.salaireBrut', 2100);
+        $this->getJson('/api/bulletins/my-bulletins?annee=2025')->assertOk()->assertJsonCount(0, 'bulletins');
+        $this->getJson('/api/bulletins/stats/2026')->assertOk()
+            ->assertJsonPath('nombreBulletins', 1)->assertJsonPath('totalBrut', 2100)->assertJsonPath('moyenneNet', 1600);
+        $this->getJson('/api/bulletins/stats/2025')->assertOk()->assertJsonPath('totalBrut', 0);
     }
 }

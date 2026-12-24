@@ -46,7 +46,8 @@ return [
     |
     */
 
-    'expiration' => null,
+    // En minutes : 8 heures par défaut, une journée de travail
+    'expiration' => (int) env('SANCTUM_EXPIRATION', 480),
 
     /*
     |--------------------------------------------------------------------------

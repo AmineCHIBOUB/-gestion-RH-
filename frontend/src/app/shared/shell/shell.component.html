@@ -1,0 +1,60 @@
+<a class="evitement" href="#contenu" (click)="$event.preventDefault(); contenu.focus()">Aller au contenu</a>
+
+<header class="barre">
+  <button #bascule type="button" (click)="menuMobile = !menuMobile" [attr.aria-expanded]="menuMobile" aria-controls="menu">
+    <mat-icon>{{ menuMobile ? 'close' : 'menu' }}</mat-icon>
+    <span class="masque">Menu</span>
+  </button>
+  <strong>Gestion RH</strong>
+</header>
+
+<div class="voile" *ngIf="menuMobile" (click)="menuMobile = false"></div>
+
+<nav id="menu" [class.ouvert]="menuMobile" aria-label="Menu principal">
+  <div class="marque">
+    <strong>Gestion RH</strong>
+    <span>{{ espace.nom }}</span>
+  </div>
+
+  <ul class="menu">
+    <li *ngFor="let g of espace.menu; index as i">
+      <a *ngIf="g.route" class="entree" [routerLink]="g.route" routerLinkActive="actif" ariaCurrentWhenActive="page">
+        <mat-icon>{{ g.icone }}</mat-icon>{{ g.titre }}
+      </a>
+      <ng-container *ngIf="g.liens">
+        <button type="button" class="entree" (click)="basculer(g)" [attr.aria-expanded]="groupeOuvert === g.titre" [attr.aria-controls]="'groupe-' + i">
+          <mat-icon>{{ g.icone }}</mat-icon>{{ g.titre }}
+          <mat-icon class="chevron">expand_more</mat-icon>
+        </button>
+        <ul [id]="'groupe-' + i" [hidden]="groupeOuvert !== g.titre">
+          <li *ngFor="let l of g.liens">
+            <a class="sous-entree" [routerLink]="l.route" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">{{ l.titre }}</a>
+          </li>
+        </ul>
+      </ng-container>
+    </li>
+  </ul>
+
+  <div class="pied">
+    <button type="button" class="entree" (click)="voirNotifications()"><mat-icon>notifications_none</mat-icon>Notifications<b class="compteur" *ngIf="nonLues()">{{ nonLues() }}</b></button>
+    <a *ngIf="autreEspace" class="entree" [routerLink]="autreEspace.route"><mat-icon>swap_horiz</mat-icon>{{ autreEspace.nom }}</a>
+    <div class="compte" *ngIf="utilisateur$ | async as u">
+      <div><strong>{{ u.name }}</strong><span>{{ u.email }}</span></div>
+      <a routerLink="/compte/mot-de-passe" title="Changer mon mot de passe"><mat-icon>key</mat-icon><span class="masque">Changer mon mot de passe</span></a>
+      <button type="button" (click)="deconnexion()" title="Se déconnecter"><mat-icon>logout</mat-icon><span class="masque">Se déconnecter</span></button>
+    </div>
+  </div>
+</nav>
+
+<main #contenu id="contenu" tabindex="-1">
+  <div class="page"><router-outlet /></div>
+</main>
+
+<app-fenetre *ngIf="ouvertes()" titre="Notifications" (fermer)="ouvertes.set(false)">
+  <div class="modal-body">
+    <ul class="lignes" *ngIf="notifications().length; else rien">
+      <li *ngFor="let n of notifications()"><a [routerLink]="n.data?.lien || '/'" (click)="ouvertes.set(false)"><span>{{ n.title }}<small>{{ n.message }}</small></span><small>{{ n.created_at | date:'d MMM' }}</small></a></li>
+    </ul>
+    <ng-template #rien><p class="vide">Aucune notification.</p></ng-template>
+  </div>
+</app-fenetre>

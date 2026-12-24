@@ -1,128 +1,41 @@
 <div class="admin-dashboard">
-  <!-- Header -->
-  <div class="dashboard-header">
-    <h1>Tableau de bord Administrateur</h1>
-    <div class="header-actions">
-      <button mat-raised-button color="primary" (click)="refreshData()" [disabled]="loading">
-        <mat-icon>refresh</mat-icon>
-        Actualiser
-      </button>
+  <div class="bandeau">
+    <div class="bandeau-texte">
+      <h1>Tableau de bord</h1>
+      <button mat-stroked-button (click)="refreshData()" [disabled]="loading"><mat-icon>refresh</mat-icon>Actualiser</button>
     </div>
+    <app-mosaique [colonnes]="6" [lignes]="1" [depart]="0" />
   </div>
 
-  <!-- Loading -->
-  <div *ngIf="loading" class="loading-container">
-    <mat-spinner></mat-spinner>
-    <p>Chargement des données...</p>
-  </div>
+  <app-frise-mois />
 
-  <!-- Content -->
-  <div *ngIf="!loading" class="dashboard-content">
-    <!-- Statistiques principales -->
+  <div *ngIf="loading" class="loading-container"><mat-spinner diameter="36" /><p>Chargement des chiffres…</p></div>
+
+  <ng-container *ngIf="!loading">
     <div class="stats-grid">
-      <mat-card class="stat-card users">
-        <mat-card-content>
-          <div class="stat-content">
-            <div class="stat-info">
-              <div class="stat-number">{{ stats.totalUsers }}</div>
-              <div class="stat-label">Utilisateurs totaux</div>
-              <div class="stat-detail">
-                <span class="active">{{ stats.activeUsers }} actifs</span>
-                <span class="inactive">{{ stats.inactiveUsers }} inactifs</span>
-              </div>
-            </div>
-            <mat-icon class="stat-icon">people</mat-icon>
-          </div>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card class="stat-card departments">
-        <mat-card-content>
-          <div class="stat-content">
-            <div class="stat-info">
-              <div class="stat-number">{{ stats.totalDepartments }}</div>
-              <div class="stat-label">Départements</div>
-            </div>
-            <mat-icon class="stat-icon">business</mat-icon>
-          </div>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card class="stat-card posts">
-        <mat-card-content>
-          <div class="stat-content">
-            <div class="stat-info">
-              <div class="stat-number">{{ stats.totalPosts }}</div>
-              <div class="stat-label">Postes totaux</div>
-              <div class="stat-detail">
-                <span class="active">{{ stats.activePosts }} actifs</span>
-                <span class="inactive">{{ stats.inactivePosts }} inactifs</span>
-              </div>
-            </div>
-            <mat-icon class="stat-icon">work</mat-icon>
-          </div>
-        </mat-card-content>
-      </mat-card>
-
-      <mat-card class="stat-card roles">
-        <mat-card-content>
-          <div class="stat-content">
-            <div class="stat-info">
-              <div class="stat-number">{{ stats.totalRoles }}</div>
-              <div class="stat-label">Rôles disponibles</div>
-            </div>
-            <mat-icon class="stat-icon">assignment_ind</mat-icon>
-          </div>
-        </mat-card-content>
-      </mat-card>
+      <a class="chiffre" routerLink="/admin/users"><mat-icon>group</mat-icon><b>{{ stats.totalUsers }}</b> {{ stats.totalUsers > 1 ? 'utilisateurs' : 'utilisateur' }}
+        <small>{{ stats.activeUsers }} actifs, {{ stats.inactiveUsers }} désactivés</small></a>
+      <a class="chiffre" routerLink="/admin/departments"><mat-icon>domain</mat-icon><b>{{ stats.totalDepartments }}</b> {{ stats.totalDepartments > 1 ? 'départements' : 'département' }}</a>
+      <a class="chiffre" routerLink="/admin/posts"><mat-icon>work_outline</mat-icon><b>{{ stats.totalPosts }}</b> {{ stats.totalPosts > 1 ? 'postes' : 'poste' }}
+        <small>{{ stats.activePosts }} actifs, {{ stats.inactivePosts }} fermés</small></a>
+      <a class="chiffre" routerLink="/admin/roles"><mat-icon>admin_panel_settings</mat-icon><b>{{ stats.totalRoles }}</b> rôles</a>
     </div>
 
-    <!-- Actions rapides -->
-    <mat-card class="quick-actions-card">
-      <mat-card-header>
-        <mat-card-title>Actions rapides</mat-card-title>
-        <mat-card-subtitle>Accès direct aux fonctionnalités principales</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <div class="quick-actions-grid">
-          <mat-card *ngFor="let action of quickActions" class="action-card" (click)="navigateToAction(action.route)" [class]="action.color">
-            <mat-card-content>
-              <mat-icon [color]="action.color">{{ action.icon }}</mat-icon>
-              <div class="action-content">
-                <h3>{{ action.title }}</h3>
-                <p>{{ action.description }}</p>
-              </div>
-            </mat-card-content>
-          </mat-card>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <!-- Activités récentes -->
-    <mat-card class="recent-activities-card">
-      <mat-card-header>
-        <mat-card-title>Activités récentes</mat-card-title>
-        <mat-card-subtitle>Dernières actions effectuées sur la plateforme</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <div *ngIf="stats.recentActivities.length === 0" class="no-activities">
-          <mat-icon>info</mat-icon>
-          <p>Aucune activité récente</p>
-        </div>
-        <mat-list *ngIf="stats.recentActivities.length > 0">
-          <mat-list-item *ngFor="let activity of stats.recentActivities">
-            <mat-icon matListItemIcon [class]="'activity-icon ' + activity.type">{{ activity.icon }}</mat-icon>
-            <div matListItemTitle>{{ activity.description }}</div>
-            <div matListItemLine>{{ activity.user }} - {{ activity.timestamp | date:'short' }}</div>
-          </mat-list-item>
-        </mat-list>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-button routerLink="/admin/logs/audit">
-          <mat-icon>history</mat-icon>
-          Voir tous les logs
-        </button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
+    <div class="colonnes">
+      <section>
+        <h2>Activité récente</h2>
+        <ul class="lignes" *ngIf="stats.recentActivities.length; else rien">
+          <li *ngFor="let a of stats.recentActivities"><span>{{ a.description }}</span><small>{{ a.user }}, {{ a.timestamp | date:'d MMM à HH:mm' }}</small></li>
+        </ul>
+        <ng-template #rien><p class="vide">Les prochaines actions de l’équipe apparaîtront ici.</p></ng-template>
+        <a routerLink="/admin/logs/audit">Voir toutes les actions</a>
+      </section>
+      <section>
+        <h2>Raccourcis</h2>
+        <ul class="lignes">
+          <li *ngFor="let action of quickActions"><a [routerLink]="action.route"><mat-icon>{{ action.icon }}</mat-icon><span>{{ action.title }}<small>{{ action.description }}</small></span></a></li>
+        </ul>
+      </section>
+    </div>
+  </ng-container>
 </div>

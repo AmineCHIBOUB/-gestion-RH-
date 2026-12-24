@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
@@ -12,7 +12,6 @@ import { MatSelectModule } from '@angular/material/select'; // Module manquant p
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCardModule } from '@angular/material/card';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { LogService } from '../../../services/log.service';
@@ -35,15 +34,19 @@ import { AuditLog, AuditFilters } from '../../../interfaces/admin.interfaces';
     MatProgressSpinnerModule,
     MatCardModule,
     MatDatepickerModule,
-    MatNativeDateModule,
     MatChipsModule
   ],
   templateUrl: './audit-logs.component.html',
   styleUrls: ['./audit-logs.component.css']
 })
-export class AuditLogsComponent implements OnInit, AfterViewInit {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+export class AuditLogsComponent implements OnInit {
+  // Le tableau est recréé après chaque chargement : on rebranche pagination et tri à ce moment-là
+  @ViewChild(MatPaginator) set paginator(paginator: MatPaginator) {
+    this.dataSource.paginator = paginator;
+  }
+  @ViewChild(MatSort) set sort(sort: MatSort) {
+    this.dataSource.sort = sort;
+  }
 
   displayedColumns: string[] = ['timestamp', 'user', 'action', 'resource', 'details', 'ipAddress'];
   dataSource = new MatTableDataSource<AuditLog>();
@@ -65,11 +68,6 @@ export class AuditLogsComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.loadAuditLogs();
-  }
-
-  ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
   }
 
   // La méthode getActionColor existe déjà

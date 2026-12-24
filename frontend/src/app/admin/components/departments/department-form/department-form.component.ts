@@ -51,7 +51,7 @@ export class DepartmentFormComponent implements OnInit {
   createForm(): FormGroup {
     return this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]], // Changé de 'nom' à 'name'
-      description: ['', Validators.required],
+      description: [''],
       code: [''], // Ajouté le champ code qui existe dans le modèle
       manager_id: [null] // Changé de 'manager' à 'manager_id' pour correspondre au modèle
     });

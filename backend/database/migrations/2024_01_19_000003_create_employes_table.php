@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('telephone')->nullable();
             $table->text('adresse')->nullable();
-            $table->string('poste');
+            $table->string('poste')->nullable();
             $table->decimal('salaire', 10, 2);
             $table->date('date_embauche');
             $table->string('numero_securite_sociale')->unique();

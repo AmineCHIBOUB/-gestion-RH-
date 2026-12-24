@@ -14,6 +14,12 @@ class TrustProxies extends Middleware
      */
     protected $proxies;
 
+    public function __construct()
+    {
+        // Chez un hébergeur, l'adresse du visiteur est transmise par son proxy
+        $this->proxies = config('app.proxies');
+    }
+
     /**
      * The headers that should be used to detect proxies.
      *

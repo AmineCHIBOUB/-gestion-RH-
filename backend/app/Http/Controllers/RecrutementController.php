@@ -2,354 +2,115 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\OffreEmploi;
 use App\Models\Candidature;
-use App\Models\Candidat;
-use Illuminate\Http\JsonResponse;
+use App\Models\OffreEmploi;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class RecrutementController extends Controller
 {
-    /**
-     * Liste des offres d'emploi
-     */
-    public function offres(Request $request): JsonResponse
+    public function offres()
     {
-        $query = OffreEmploi::with('candidatures');
-        
-        if ($request->statut) {
-            $query->where('statut', $request->statut);
-        }
-        
-        if ($request->departement) {
-            $query->where('departement', $request->departement);
-        }
-        
-        $offres = $query->orderBy('created_at', 'desc')->paginate(20);
-        
-        return response()->json($offres);
+        return OffreEmploi::withCount('candidatures')->orderByDesc('id')->get();
     }
-    
-    /**
-     * Liste des offres (alias pour compatibilité frontend)
-     */
-    public function getOffres(Request $request): JsonResponse
+
+    public function creerOffre(Request $request)
     {
-        return $this->offres($request);
+        return response()->json(OffreEmploi::create($this->offre($request) + ['created_by' => $request->user()->id, 'date_publication' => today()]), 201);
     }
-    
-    /**
-     * Détail d'une offre d'emploi
-     */
-    public function getOffre($id): JsonResponse
-    {
-        $offre = OffreEmploi::with('candidatures.candidat')
-                           ->findOrFail($id);
-        
-        return response()->json(['data' => $offre]);
-    }
-    
-    /**
-     * Créer une offre d'emploi
-     */
-    public function creerOffre(Request $request): JsonResponse
-    {
-        $request->validate([
-            'titre' => 'required|string|max:255',
-            'description' => 'required|string',
-            'departement' => 'required|string',
-            'type_contrat' => 'required|in:CDI,CDD,Stage,Freelance',
-            'salaire_min' => 'nullable|numeric|min:0',
-            'salaire_max' => 'nullable|numeric|min:0',
-            'date_limite' => 'required|date|after:today'
-        ]);
-        
-        $offre = OffreEmploi::create(array_merge($request->all(), [
-            'statut' => 'active',
-            'date_publication' => now()
-        ]));
-        
-        return response()->json([
-            'data' => $offre,
-            'message' => 'Offre d\'emploi créée avec succès'
-        ]);
-    }
-    
-    /**
-     * Créer une offre (alias pour compatibilité frontend)
-     */
-    public function createOffre(Request $request): JsonResponse
-    {
-        return $this->creerOffre($request);
-    }
-    
-    /**
-     * Modifier une offre d'emploi
-     */
-    public function updateOffre(Request $request, $id): JsonResponse
+
+    public function modifierOffre(Request $request, int $id)
     {
         $offre = OffreEmploi::findOrFail($id);
-        
-        $request->validate([
-            'titre' => 'sometimes|string|max:255',
-            'description' => 'sometimes|string',
-            'departement' => 'sometimes|string',
-            'type_contrat' => 'sometimes|in:CDI,CDD,Stage,Freelance',
-            'salaire_min' => 'nullable|numeric|min:0',
-            'salaire_max' => 'nullable|numeric|min:0',
-            'date_limite' => 'sometimes|date|after:today'
-        ]);
-        
-        $offre->update($request->all());
-        
-        return response()->json([
-            'data' => $offre,
-            'message' => 'Offre d\'emploi modifiée avec succès'
-        ]);
+        $d = $this->offre($request);
+        if ($offre->statut === 'brouillon' && $d['statut'] === 'publiee') {
+            $d['date_publication'] = today();
+        }
+        $offre->update($d);
+
+        return $offre;
     }
-    
-    /**
-     * Supprimer une offre d'emploi
-     */
-    public function deleteOffre($id): JsonResponse
+
+    public function supprimerOffre(int $id)
     {
-        $offre = OffreEmploi::findOrFail($id);
+        $offre = OffreEmploi::withCount('candidatures')->findOrFail($id);
+        abort_if($offre->candidatures_count > 0, 422, 'Cette offre a reçu des candidatures : fermez-la plutôt que de la supprimer.');
         $offre->delete();
-        
-        return response()->json([
-            'message' => 'Offre d\'emploi supprimée avec succès'
-        ]);
+
+        return response()->noContent();
     }
-    
-    /**
-     * Publier une offre d'emploi
-     */
-    public function publierOffre($id): JsonResponse
+
+    public function candidatures(Request $request)
     {
-        $offre = OffreEmploi::findOrFail($id);
-        $offre->update([
-            'statut' => 'publiee',
-            'date_publication' => now()
-        ]);
-        
-        return response()->json([
-            'data' => $offre,
-            'message' => 'Offre d\'emploi publiée avec succès'
-        ]);
+        return Candidature::with('offreEmploi:id,titre')
+            ->when($request->integer('offre'), fn ($q, $id) => $q->where('offre_emploi_id', $id))
+            ->orderByDesc('date_candidature')->orderByDesc('id')->limit(500)->get();
     }
-    
-    /**
-     * Fermer une offre d'emploi
-     */
-    public function fermerOffre($id): JsonResponse
+
+    public function creerCandidature(Request $request)
     {
-        $offre = OffreEmploi::findOrFail($id);
-        $offre->update([
-            'statut' => 'fermee',
-            'date_fermeture' => now()
-        ]);
-        
-        return response()->json([
-            'data' => $offre,
-            'message' => 'Offre d\'emploi fermée avec succès'
-        ]);
-    }
-    
-    /**
-     * Liste des candidatures
-     */
-    public function candidatures(Request $request): JsonResponse
-    {
-        $query = Candidature::with(['candidat', 'offreEmploi']);
-        
-        if ($request->offre_id || $request->offreId) {
-            $offreId = $request->offre_id ?? $request->offreId;
-            $query->where('offre_emploi_id', $offreId);
-        }
-        
-        if ($request->statut) {
-            $query->where('statut', $request->statut);
-        }
-        
-        $candidatures = $query->orderBy('created_at', 'desc')->paginate(20);
-        
-        return response()->json($candidatures);
-    }
-    
-    /**
-     * Liste des candidatures (alias pour compatibilité frontend)
-     */
-    public function getCandidatures(Request $request): JsonResponse
-    {
-        return $this->candidatures($request);
-    }
-    
-    /**
-     * Détail d'une candidature
-     */
-    public function getCandidature($id): JsonResponse
-    {
-        $candidature = Candidature::with(['candidat', 'offreEmploi', 'evaluations'])
-                                 ->findOrFail($id);
-        
-        return response()->json(['data' => $candidature]);
-    }
-    
-    /**
-     * Créer une candidature avec upload de fichiers
-     */
-    public function createCandidature(Request $request): JsonResponse
-    {
-        $request->validate([
+        $d = $request->validate([
             'offre_emploi_id' => 'required|exists:offres_emploi,id',
-            'nom' => 'required|string|max:255',
-            'prenom' => 'required|string|max:255',
-            'email' => 'required|email',
-            'telephone' => 'required|string|max:20',
-            'cv' => 'required|file|mimes:pdf,doc,docx|max:5120',
-            'lettre_motivation' => 'nullable|file|mimes:pdf,doc,docx|max:5120'
+            'nom_candidat' => 'required|string|max:100',
+            'prenom_candidat' => 'required|string|max:100',
+            'email_candidat' => 'required|email|max:255',
+            'telephone_candidat' => 'nullable|string|max:20',
+            'lettre_motivation' => 'nullable|string|max:5000',
+            'cv' => 'nullable|file|max:5120|mimes:pdf,doc,docx',
         ]);
-        
-        // Créer ou récupérer le candidat
-        $candidat = Candidat::firstOrCreate(
-            ['email' => $request->email],
-            $request->only(['nom', 'prenom', 'telephone'])
-        );
-        
-        // Upload des fichiers
-        $cvPath = null;
-        $lettreMotivationPath = null;
-        
-        if ($request->hasFile('cv')) {
-            $cvPath = $request->file('cv')->store('candidatures/cv', 'public');
-        }
-        
-        if ($request->hasFile('lettre_motivation')) {
-            $lettreMotivationPath = $request->file('lettre_motivation')
-                                          ->store('candidatures/lettres', 'public');
-        }
-        
-        // Créer la candidature
-        $candidature = Candidature::create([
-            'offre_emploi_id' => $request->offre_emploi_id,
-            'candidat_id' => $candidat->id,
-            'cv_path' => $cvPath,
-            'lettre_motivation_path' => $lettreMotivationPath,
-            'statut' => 'recu',
-            'date_candidature' => now()
+        abort_if(Candidature::where('offre_emploi_id', $d['offre_emploi_id'])->where('email_candidat', $d['email_candidat'])->exists(),
+            422, 'Ce candidat a déjà postulé à cette offre.');
+        unset($d['cv']);
+        $candidature = Candidature::create($d + [
+            'cv_path' => $request->file('cv')?->store('cv', 'local'), 'date_candidature' => today(), 'statut' => 'nouvelle',
         ]);
-        
-        return response()->json([
-            'data' => $candidature->load(['candidat', 'offreEmploi']),
-            'message' => 'Candidature créée avec succès'
-        ]);
+
+        return response()->json($candidature->load('offreEmploi:id,titre'), 201);
     }
-    
-    /**
-     * Mettre à jour le statut d'une candidature
-     */
-    public function mettreAJourCandidature(Request $request, $id): JsonResponse
+
+    public function modifierCandidature(Request $request, int $id)
     {
-        $request->validate([
-            'statut' => 'required|in:recu,en_cours,accepte,refuse',
-            'commentaire' => 'nullable|string',
-            'note' => 'nullable|string'
-        ]);
-        
         $candidature = Candidature::findOrFail($id);
-        $candidature->update($request->all());
-        
-        return response()->json([
-            'data' => $candidature->load(['candidat', 'offreEmploi']),
-            'message' => 'Candidature mise à jour avec succès'
-        ]);
+        $candidature->update($request->validate([
+            'statut' => 'sometimes|required|in:nouvelle,en_cours,acceptee,refusee',
+            'notes_rh' => 'sometimes|nullable|string|max:5000',
+            'date_entretien' => 'sometimes|nullable|date',
+        ]));
+
+        return $candidature->load('offreEmploi:id,titre');
     }
-    
-    /**
-     * Mettre à jour le statut (alias pour compatibilité frontend)
-     */
-    public function updateStatutCandidature(Request $request, $id): JsonResponse
+
+    public function supprimerCandidature(int $id)
     {
-        return $this->mettreAJourCandidature($request, $id);
-    }
-    
-    /**
-     * Planifier un entretien
-     */
-    public function planifierEntretien(Request $request, $id): JsonResponse
-    {
-        $request->validate([
-            'dateEntretien' => 'required|date|after:now'
-        ]);
-        
         $candidature = Candidature::findOrFail($id);
-        $candidature->update([
-            'date_entretien' => $request->dateEntretien,
-            'statut' => 'entretien_planifie'
-        ]);
-        
-        return response()->json([
-            'data' => $candidature->load(['candidat', 'offreEmploi']),
-            'message' => 'Entretien planifié avec succès'
-        ]);
+        if ($candidature->cv_path) {
+            Storage::disk('local')->delete($candidature->cv_path);
+        }
+        $candidature->delete();
+
+        return response()->noContent();
     }
-    
-    /**
-     * Ajouter une évaluation
-     */
-    public function ajouterEvaluation(Request $request, $candidatureId): JsonResponse
+
+    public function cv(int $id)
     {
-        $request->validate([
-            'note_technique' => 'required|integer|between:1,5',
-            'note_comportementale' => 'required|integer|between:1,5',
-            'commentaires' => 'nullable|string',
-            'recommandation' => 'required|in:embaucher,refuser,second_entretien'
-        ]);
-        
-        $candidature = Candidature::findOrFail($candidatureId);
-        
-        // Pour l'instant, on stocke l'évaluation dans la candidature
-        // TODO: Créer une table evaluations séparée si nécessaire
-        $candidature->update([
-            'note_technique' => $request->note_technique,
-            'note_comportementale' => $request->note_comportementale,
-            'note_globale' => ($request->note_technique + $request->note_comportementale) / 2,
-            'commentaires_evaluation' => $request->commentaires,
-            'recommandation' => $request->recommandation,
-            'date_evaluation' => now()
-        ]);
-        
-        return response()->json([
-            'data' => $candidature->load(['candidat', 'offreEmploi']),
-            'message' => 'Évaluation ajoutée avec succès'
-        ]);
+        $c = Candidature::whereNotNull('cv_path')->findOrFail($id);
+        $nom = preg_replace('/[^\p{L}\p{N} -]/u', '', "CV $c->prenom_candidat $c->nom_candidat");
+
+        return Storage::disk('local')->download($c->cv_path, $nom . '.' . pathinfo($c->cv_path, PATHINFO_EXTENSION));
     }
-    
-    /**
-     * Statistiques de recrutement
-     */
-    public function statistiques(): JsonResponse
+
+    private function offre(Request $request): array
     {
-        $stats = [
-            'offres_actives' => OffreEmploi::where('statut', 'active')->count(),
-            'candidatures_recues' => Candidature::where('statut', 'recu')->count(),
-            'candidatures_en_cours' => Candidature::where('statut', 'en_cours')->count(),
-            'candidatures_acceptees' => Candidature::where('statut', 'accepte')->count(),
-            'taux_conversion' => $this->calculerTauxConversion()
-        ];
-        
-        return response()->json($stats);
-    }
-    
-    /**
-     * Calculer le taux de conversion
-     */
-    private function calculerTauxConversion()
-    {
-        $totalCandidatures = Candidature::count();
-        $candidaturesAcceptees = Candidature::where('statut', 'accepte')->count();
-        
-        return $totalCandidatures > 0 ? ($candidaturesAcceptees / $totalCandidatures) * 100 : 0;
+        return $request->validate([
+            'titre' => 'required|string|max:150',
+            'description' => 'required|string|max:5000',
+            'exigences' => 'nullable|string|max:5000',
+            'lieu_travail' => 'required|string|max:150',
+            'type_contrat' => 'required|in:CDI,CDD,Stage,Freelance',
+            'salaire_min' => 'nullable|numeric|min:0|max:1000000',
+            'salaire_max' => 'nullable|numeric|max:1000000|gte:salaire_min',
+            'date_expiration' => 'nullable|date',
+            'statut' => 'required|in:brouillon,publiee,fermee,pourvue',
+        ]);
     }
 }

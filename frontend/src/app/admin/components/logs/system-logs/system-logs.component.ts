@@ -11,7 +11,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -35,7 +34,6 @@ import { SystemLog, LogFilters } from '../../../interfaces/admin.interfaces';
     MatInputModule,
     MatSelectModule,
     MatDatepickerModule,
-    MatNativeDateModule,
     MatProgressSpinnerModule,
     MatChipsModule,
     MatTooltipModule
@@ -44,8 +42,13 @@ import { SystemLog, LogFilters } from '../../../interfaces/admin.interfaces';
   styleUrls: ['./system-logs.component.css']
 })
 export class SystemLogsComponent implements OnInit {
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  // Le tableau est recréé après chaque chargement : on rebranche pagination et tri à ce moment-là
+  @ViewChild(MatPaginator) set paginator(paginator: MatPaginator) {
+    this.dataSource.paginator = paginator;
+  }
+  @ViewChild(MatSort) set sort(sort: MatSort) {
+    this.dataSource.sort = sort;
+  }
 
   displayedColumns: string[] = ['timestamp', 'level', 'service', 'message', 'details'];
   dataSource = new MatTableDataSource<SystemLog>();
@@ -66,11 +69,6 @@ export class SystemLogsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadSystemLogs();
-  }
-
-  ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
   }
 
   loadSystemLogs(): void {

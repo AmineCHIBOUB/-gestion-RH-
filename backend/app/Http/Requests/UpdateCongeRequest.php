@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Contracts\Validation\Validator;
-use Carbon\Carbon;
+use App\Support\JoursOuvres;
 use App\Models\Conge;
 
 class UpdateCongeRequest extends FormRequest
@@ -127,9 +127,7 @@ class UpdateCongeRequest extends FormRequest
         
         // Calculer le nombre de jours si les dates sont modifiées
         if (isset($validated['date_debut']) && isset($validated['date_fin'])) {
-            $dateDebut = Carbon::parse($validated['date_debut']);
-            $dateFin = Carbon::parse($validated['date_fin']);
-            $validated['nombre_jours'] = $dateDebut->diffInDays($dateFin) + 1;
+            $validated['nombre_jours'] = JoursOuvres::compter($validated['date_debut'], $validated['date_fin']);
         }
         
         return $validated;
@@ -175,9 +173,7 @@ class UpdateCongeRequest extends FormRequest
             
             // Vérifier les limites de durée pour certains types de congés
             if (isset($this->type_conge) && isset($this->date_debut) && isset($this->date_fin)) {
-                $dateDebut = Carbon::parse($this->date_debut);
-                $dateFin = Carbon::parse($this->date_fin);
-                $nombreJours = $dateDebut->diffInDays($dateFin) + 1;
+                $nombreJours = JoursOuvres::compter($this->date_debut, $this->date_fin);
                 
                 if ($this->type_conge === 'conge_paye' && $nombreJours > 25) {
                     $validator->errors()->add('date_fin', 'Un congé payé ne peut pas dépasser 25 jours.');

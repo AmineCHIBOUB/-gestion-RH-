@@ -13,6 +13,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return response()->json(['application' => 'API Gestion RH', 'status' => 'ok']);
+// En production, l'interface compilée est dans public/ : toute adresse inconnue lui revient.
+Route::fallback(function () {
+    $interface = public_path('index.html');
+
+    return is_file($interface)
+        ? response()->file($interface, ['Content-Type' => 'text/html; charset=UTF-8', 'Cache-Control' => 'no-cache'])
+        : response()->json(['application' => 'API Gestion RH', 'status' => 'ok']);
 });

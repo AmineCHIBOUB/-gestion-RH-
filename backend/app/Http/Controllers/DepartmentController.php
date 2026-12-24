@@ -82,6 +82,8 @@ class DepartmentController extends Controller
 
     public function destroy(Department $department): JsonResponse
     {
+        abort_if($department->employes()->exists(), 422, 'Ce département a encore des employés : déplacez-les d’abord.');
+
         try {
             $department->delete();
             return response()->json(['message' => 'Département supprimé avec succès']);

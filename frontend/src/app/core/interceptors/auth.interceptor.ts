@@ -11,16 +11,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   
   let authReq = req;
   if (token) {
+    // Pas de Content-Type forcé : Angular le choisit, et l'envoi de fichiers en dépend
     authReq = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}`,
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-      }
+      setHeaders: { Authorization: `Bearer ${token}`, Accept: 'application/json' }
     });
-    console.log('Auth Interceptor: Added Authorization header');
-  } else {
-    console.warn('Auth Interceptor: No token found');
   }
 
   return next(authReq).pipe(
@@ -32,8 +26,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       });
       
       if (error.status === 401) {
-        console.log('Auth Interceptor: 401 error, logging out');
-        authService.logout();
+        authService.clearSession();
         router.navigate(['/login']);
       }
       return throwError(() => error);

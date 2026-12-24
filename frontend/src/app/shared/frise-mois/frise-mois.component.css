@@ -1,0 +1,68 @@
+:host { display: block; }
+
+.frise header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+
+.frise h2 { margin: 0; font-size: 1.125rem; }
+.frise p { margin: 0; color: var(--texte-doux); }
+
+.frise ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(28px, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  background: var(--papier);
+}
+
+.frise li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.frise li + li { border-left: 1px solid var(--trait); }
+.frise li span { font-size: 0.75rem; color: var(--texte-doux); }
+.frise li b { font-weight: 600; }
+
+/* Hachures : jours non travaillés */
+.frise .repos {
+  background: repeating-linear-gradient(-45deg, var(--brume) 0 4px, transparent 4px 8px);
+}
+.frise .repos b { font-weight: 400; color: var(--texte-doux); }
+.frise .ferie b { font-weight: 700; color: var(--rouge); }
+
+.frise .aujourdhui { background: var(--mimosa); }
+.frise .aujourdhui span,
+.frise .aujourdhui b { color: var(--encre); font-weight: 700; }
+
+/* Connexion : le mois en semaines, du lundi au dimanche */
+.sombre h2 { font-size: 1.375rem; color: #fff; }
+.sombre p { color: #b9d3db; }
+.sombre ol {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  border: 0;
+  background: none;
+}
+.semaine { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; color: #b9d3db; font-size: 0.8125rem; text-align: center; }
+.sombre li { padding: 7px 0; border: 0; border-radius: 6px; background: #135468; }
+.sombre li + li { border: 0; }
+.sombre li span { display: none; }
+.sombre li b { color: #fff; }
+.sombre .repos { background: repeating-linear-gradient(-45deg, #135468 0 4px, #0f4c60 4px 8px); }
+.sombre .repos b { color: #b9d3db; }
+.sombre .ferie b { color: var(--mimosa); }
+.sombre .aujourdhui { background: var(--mimosa); }

@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OffreEmploi extends Model
 {
@@ -16,34 +15,27 @@ class OffreEmploi extends Model
     protected $fillable = [
         'titre',
         'description',
-        'departement',
+        'exigences',
+        'lieu_travail',
         'type_contrat',
         'salaire_min',
         'salaire_max',
-        'date_limite',
         'date_publication',
+        'date_expiration',
         'statut',
-        'competences_requises',
-        'experience_requise',
-        'lieu_travail'
+        'created_by',
     ];
 
     protected $casts = [
-        'date_limite' => 'date',
-        'date_publication' => 'date',
-        'salaire_min' => 'decimal:2',
-        'salaire_max' => 'decimal:2',
-        'competences_requises' => 'array'
+        'date_publication' => 'date:Y-m-d',
+        'date_expiration' => 'date:Y-m-d',
+        'salaire_min' => 'float',
+        'salaire_max' => 'float',
     ];
 
     // Relations
     public function candidatures(): HasMany
     {
         return $this->hasMany(Candidature::class);
-    }
-
-    public function department(): BelongsTo
-    {
-        return $this->belongsTo(Department::class, 'departement', 'nom');
     }
 }
