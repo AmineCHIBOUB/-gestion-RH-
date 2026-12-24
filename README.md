@@ -2,6 +2,12 @@
 
 Application web de gestion des ressources humaines : dossiers des employés, congés, pointage, bulletins de paie et rapports, avec un espace dédié à chaque profil (administrateur, RH, employé).
 
+## Voir le site
+
+**[gestion-rh-demo.onrender.com](https://gestion-rh-demo.onrender.com)**
+
+Sur la page de connexion, cliquer sur un des trois profils : administrateur, RH ou employé. Les données sont fictives. Après une période sans visite, le premier chargement prend environ une minute.
+
 ## Fonctionnalités
 
 **Espace employé**
